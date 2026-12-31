@@ -9,9 +9,11 @@ import fs from "node:fs/promises";
 // WordPress enqueues every file directly, so each one is built on its own as a
 // plain script: an IIFE bundle can only have a single entry.
 const SCRIPTS = {
-    frontend: ["dev/js/copy-to-clipboard-frontend.js", "js/copy-to-clipboard-frontend.js"],
-    builder: ["dev/builder/index.jsx", "js/copy-to-clipboard-builder.js"],
-    block: ["src/blocks/copy-to-clipboard/index.js", "blocks/copy-to-clipboard/index.js"],
+    frontend: ["dev/js/copy-to-clipboard-frontend.js", "assets/js/copy-to-clipboard-frontend.js"],
+    builder: ["dev/builder/index.jsx", "assets/js/copy-to-clipboard-builder.js"],
+    block: ["src/blocks/copy-to-clipboard/index.js", "assets/blocks/copy-to-clipboard/index.js"],
+    proEditor: ["dev/pro/editor.jsx", "Pro/assets/editor.js"],
+    proFrontend: ["dev/pro/frontend.js", "Pro/assets/frontend.js"],
 };
 
 const STYLES = {
@@ -24,12 +26,13 @@ const STYLES = {
 const BLOCK_JSON = "blocks/copy-to-clipboard/block.json";
 
 // Provided by WordPress at runtime, never bundled. Keep in step with the
-// wp_register_script() dependencies in Libs/Assets.php.
+// wp_register_script() dependencies in Libs/Assets.php and Pro/Coupon.php.
 const GLOBALS = {
     "@wordpress/block-editor": "wp.blockEditor",
     "@wordpress/blocks": "wp.blocks",
     "@wordpress/components": "wp.components",
     "@wordpress/element": "wp.element",
+    "@wordpress/hooks": "wp.hooks",
     "@wordpress/i18n": "wp.i18n",
 };
 
@@ -82,14 +85,14 @@ export default defineConfig(({ mode }) => {
                 {
                     consumer: "client",
                     build: {
-                        outDir: "assets",
+                        outDir: path.dirname(output),
                         emptyOutDir: false,
                         target: "es2020",
                         minify: isProduction ? "oxc" : false,
                         rolldownOptions: {
                             input: path.resolve(import.meta.dirname, input),
                             external: Object.keys(GLOBALS),
-                            output: { format: "iife", entryFileNames: output, globals: GLOBALS },
+                            output: { format: "iife", entryFileNames: path.basename(output), globals: GLOBALS },
                         },
                     },
                 },

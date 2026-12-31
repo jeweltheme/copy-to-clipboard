@@ -15,6 +15,22 @@ Copy To Clipboard is a WordPress plugin that makes it simple to copy & paste tex
 
 Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, or coupon on your WordPress website. Once a user clicks on the copy button, the text is automatically copied to their clipboard, making it easy for them to share the content with others.
 
+**Free features**
+
+* Copy buttons on all code blocks and quotes of your site, switched on with one checkbox under "Copy2Clipboard > Settings"
+* Block and shortcode, with a Builder that shows a live preview
+* Three layouts: field with button, text with button inside a sentence, or button only
+* Show a different text than the one that is copied, for example a short name for a long link
+* Colors, texts, button position and tooltip
+* Scripts and styles load only on pages with a copy button
+* Announces "Copied" to screen readers
+
+**[Pro features](https://pixarlabs.com/copy-to-clipboard)**
+
+* Copy buttons on any element of your site, by CSS selector and post type
+* Coupons: hide the code until it is copied and open a link, such as your shop, at the same time
+* Analytics: which texts are copied and on which page, with CSV export and without storing visitor data
+
 The plugin is fully customizable, allowing you to change the button text, button style, and button position to match your website's branding and design. You can also choose whether to include a tooltip or not, which will provide users with a message once they copy the text.
 
 Copy To Clipboard is perfect for bloggers, marketers, and website owners who want to make it easy for their users to share content. Whether you're sharing a discount code, a product description, or a quote, this plugin will help you streamline the sharing process and improve the user experience on your website.
@@ -60,6 +76,10 @@ To add the copy button, simply wrap the text you want to copy in the following s
 [copy2clip text_to_copied="copied text"]
 
 
+= How do I add copy buttons to all code blocks? =
+
+Go to "Copy2Clipboard > Settings", check "Code" and save. No post has to be edited.
+
 = Can I customize the button text and style? =
 
 Yes. The Builder in the "Copy2Clipboard" menu sets the texts, colors, button position and tooltip with a live preview and gives you the shortcode. The block has the same options in its sidebar.
@@ -76,6 +96,10 @@ Copy To Clipboard should be compatible with most WordPress themes. However, if y
 = 1.0.2 =
 * Added: Builder to create a shortcode with a live preview
 * Added: Copy To Clipboard block
+* Added: Automatic copy buttons for code and quotes
+* Added: Inline and button only layouts, and a separate text to show
+* Improved: Scripts and styles load only on pages with a copy button
+* Improved: Screen readers announce that the text was copied
 * Added: Options for colors, button position, copied text and tooltip
 * Fixed: Translations are no longer loaded too early
 * Fixed: With several copy buttons on a page, each now copies its own text

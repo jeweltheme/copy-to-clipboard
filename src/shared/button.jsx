@@ -1,5 +1,6 @@
 import { createElement, Fragment } from "@wordpress/element";
 import { SelectControl, TextControl, ToggleControl } from "@wordpress/components";
+import { applyFilters } from "@wordpress/hooks";
 import { __ } from "@wordpress/i18n";
 
 // Opt in to the current control sizes, older ones are deprecated in WordPress.
@@ -18,6 +19,20 @@ export function ButtonControls({ attributes, setAttributes }) {
     return (
         <>
             <TextControl label={__("Text to copy", "copy-to-clipboard")} {...field("text_to_copied")} />
+            <TextControl
+                label={__("Text shown, if different", "copy-to-clipboard")}
+                help={__("For example a short name for a long link.", "copy-to-clipboard")}
+                {...field("display_text")}
+            />
+            <SelectControl
+                label={__("Layout", "copy-to-clipboard")}
+                options={[
+                    { value: "", label: __("Field with button", "copy-to-clipboard") },
+                    { value: "inline", label: __("Text with button, for use in a sentence", "copy-to-clipboard") },
+                    { value: "button", label: __("Button only", "copy-to-clipboard") },
+                ]}
+                {...field("layout")}
+            />
             <TextControl
                 label={__("Button text", "copy-to-clipboard")}
                 placeholder={__("Copy", "copy-to-clipboard")}
@@ -55,6 +70,8 @@ export function ButtonControls({ attributes, setAttributes }) {
                 onChange={(checked) => setAttributes({ tooltip: checked ? "yes" : "" })}
                 __nextHasNoMarginBottom
             />
+            {/* Copy to Clipboard Pro adds its options here. */}
+            {applyFilters("copyToClipboard.controls", null, { attributes, setAttributes })}
         </>
     );
 }
@@ -63,31 +80,39 @@ export function ButtonControls({ attributes, setAttributes }) {
  * Same markup as Inc/Classes/Shortcode.php.
  */
 export function ButtonPreview({ attributes }) {
+    const { layout } = attributes;
+    const text = attributes.text_to_copied || __("Hello, this content will be copied", "copy-to-clipboard");
+    const shown = attributes.display_text || text;
     const position = attributes.btn_position ? ` copy2clip-${attributes.btn_position}` : "";
+    const Wrapper = layout ? "span" : "div";
 
     return (
-        <div
-            className={`copy-to-clipboard${position}`}
+        <Wrapper
+            className={`copy-to-clipboard${position}${layout ? ` copy2clip-layout-${layout}` : ""}`}
             style={{
                 "--copy2clip-bg": attributes.btn_bg_color || undefined,
                 "--copy2clip-color": attributes.btn_text_color || undefined,
             }}
         >
-            <input
-                className="copy2clip-btn-wrap"
-                type="text"
-                readOnly
-                aria-label={__("Text to copy", "copy-to-clipboard")}
-                value={attributes.text_to_copied || __("Hello, this content will be copied", "copy-to-clipboard")}
-            />
+            {layout === "inline" && <span className="copy2clip-text">{shown}</span>}
+            {!layout && (
+                <input
+                    className="copy2clip-btn-wrap"
+                    type="text"
+                    readOnly
+                    aria-label={__("Text to copy", "copy-to-clipboard")}
+                    value={shown}
+                />
+            )}
             <button
                 type="button"
                 className="copy2clip-btn"
+                data-clipboard-text={layout || attributes.display_text ? text : undefined}
                 data-copied-text={attributes.copied_text || __("Copied", "copy-to-clipboard")}
                 data-tooltip={attributes.tooltip || undefined}
             >
                 {attributes.btn_copy_text || __("Copy", "copy-to-clipboard")}
             </button>
-        </div>
+        </Wrapper>
     );
 }

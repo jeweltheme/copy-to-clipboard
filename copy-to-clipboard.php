@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Copy to Clipboard
- * Plugin URI:  https://jeweltheme.com/copy-to-clipboard
+ * Plugin URI:  https://pixarlabs.com/copy-to-clipboard
  * Description: Text Copy to Clipboard on WordPress way
  * Version:     1.0.2
  * Author:      Jewel Theme

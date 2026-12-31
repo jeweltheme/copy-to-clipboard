@@ -5,6 +5,7 @@ use COPYTOCLIPBOARD\Libs\Assets;
 use COPYTOCLIPBOARD\Libs\Helper;
 use COPYTOCLIPBOARD\Libs\Featured;
 use COPYTOCLIPBOARD\Inc\Classes\Recommended_Plugins;
+use COPYTOCLIPBOARD\Inc\Classes\Settings;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Notifications;
 use COPYTOCLIPBOARD\Inc\Classes\Pro_Upgrade;
 use COPYTOCLIPBOARD\Inc\Classes\Upgrade_Plugin;
@@ -147,6 +148,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 			new Feedback();
 			new Admin_Menu();
 			new Shortcode();
+			new Settings();
 		}
 
 

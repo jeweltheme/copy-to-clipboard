@@ -36,7 +36,7 @@ if ( ! class_exists( 'Assets' ) ) {
 			wp_register_script( 'copy-to-clipboard-frontend', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-frontend.js', array( 'clipboard' ), COPYTOCLIPBOARD_VER, true );
 
 			// Dependencies must match GLOBALS in vite.config.mjs.
-			wp_register_script( 'copy-to-clipboard-block', COPYTOCLIPBOARD_ASSETS . 'blocks/copy-to-clipboard/index.js', array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n' ), COPYTOCLIPBOARD_VER, true );
+			wp_register_script( 'copy-to-clipboard-block', COPYTOCLIPBOARD_ASSETS . 'blocks/copy-to-clipboard/index.js', array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n' ), COPYTOCLIPBOARD_VER, true );
 			wp_set_script_translations( 'copy-to-clipboard-block', 'copy-to-clipboard', COPYTOCLIPBOARD_PATH . 'languages' );
 
 			register_block_type(
@@ -60,12 +60,41 @@ if ( ! class_exists( 'Assets' ) ) {
 		 * @method wp_enqueue_scripts()
 		 */
 		public function copy_to_clipboard_enqueue_scripts() {
+			$selectors = array();
+			if ( copy_to_clipboard_option( 'copy_to_clipboard_settings', 'code' ) ) {
+				$selectors[] = 'pre';
+			}
+			if ( copy_to_clipboard_option( 'copy_to_clipboard_settings', 'quotes' ) ) {
+				$selectors[] = 'blockquote';
+			}
 
-			// CSS Files .
-			wp_enqueue_style( 'copy-to-clipboard-frontend' );
+			/**
+			 * Filter the CSS selectors of the elements that get a copy button automatically.
+			 *
+			 * @param string[] $selectors .
+			 */
+			$selectors = apply_filters( 'copy_to_clipboard_selectors', $selectors );
 
-			// JS Files .
-			wp_enqueue_script( 'copy-to-clipboard-frontend' );
+			if ( $selectors ) {
+				wp_add_inline_script(
+					'copy-to-clipboard-frontend',
+					'var copy2clipConfig = ' . wp_json_encode(
+						array(
+							'selectors' => array_values( $selectors ),
+							'copy'      => __( 'Copy', 'copy-to-clipboard' ),
+							'copied'    => __( 'Copied', 'copy-to-clipboard' ),
+						)
+					) . ';',
+					'before'
+				);
+			}
+
+			// Other pages stay free of our files: Shortcode::render() loads them when it is
+			// used elsewhere, this only gets the styles into the head for the usual case.
+			if ( $selectors || ( is_singular() && has_shortcode( get_post()->post_content, 'copy2clip' ) ) ) {
+				wp_enqueue_style( 'copy-to-clipboard-frontend' );
+				wp_enqueue_script( 'copy-to-clipboard-frontend' );
+			}
 		}
 
 
@@ -93,7 +122,7 @@ if ( ! class_exists( 'Assets' ) ) {
 
 			if ( 'toplevel_page_copy-to-clipboard' === $hook ) {
 				wp_enqueue_style( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-builder.css', array( 'wp-components', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER );
-				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-components', 'wp-element', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
+				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
 				wp_set_script_translations( 'copy-to-clipboard-builder', 'copy-to-clipboard', COPYTOCLIPBOARD_PATH . 'languages' );
 			}
 		}

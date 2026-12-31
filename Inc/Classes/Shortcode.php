@@ -28,6 +28,9 @@ class Shortcode {
 	 * @return string
 	 */
 	public static function render( $atts ) {
+		wp_enqueue_style( 'copy-to-clipboard-frontend' );
+		wp_enqueue_script( 'copy-to-clipboard-frontend' );
+
 		$atts = shortcode_atts(
 			array(
 				'text_to_copied' => __( 'Hello, this content will be copied', 'copy-to-clipboard' ),
@@ -38,6 +41,8 @@ class Shortcode {
 				'btn_bg_color'   => '',
 				'btn_text_color' => '',
 				'tooltip'        => '',
+				'layout'         => '',
+				'display_text'   => '',
 			),
 			$atts,
 			'copy2clip'
@@ -59,9 +64,47 @@ class Shortcode {
 			}
 		}
 
-		return '<div class="' . esc_attr( $class ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>
-				<input class="copy2clip-btn-wrap" type="text" aria-label="' . esc_attr__( 'Text to copy', 'copy-to-clipboard' ) . '" value="' . esc_attr( $atts['text_to_copied'] ) . '" />
-				<button type="button" class="copy2clip-btn" data-clipboard-action="' . esc_attr( $action ) . '" data-copied-text="' . esc_attr( $atts['copied_text'] ) . '"' . ( 'yes' === $atts['tooltip'] ? ' data-tooltip="yes"' : '' ) . '>' . esc_html( $atts['btn_copy_text'] ) . '</button>
+		$button = array(
+			'data-clipboard-action' => $action,
+			'data-copied-text'      => $atts['copied_text'],
+		);
+		if ( 'yes' === $atts['tooltip'] ) {
+			$button['data-tooltip'] = 'yes';
+		}
+
+		// Without a field holding the exact text, the button carries it.
+		$layout = in_array( $atts['layout'], array( 'inline', 'button' ), true ) ? $atts['layout'] : '';
+		if ( $layout || '' !== $atts['display_text'] ) {
+			$button['data-clipboard-text'] = $atts['text_to_copied'];
+		}
+
+		/**
+		 * Filter the attributes of the copy button. Values are HTML encoded like shortcode attributes.
+		 *
+		 * @param array $button Attribute name => value.
+		 * @param array $atts   Shortcode attributes.
+		 */
+		$button = apply_filters( 'copy_to_clipboard_button_attributes', $button, $atts );
+
+		$button_html = '<button type="button" class="copy2clip-btn"';
+		foreach ( $button as $name => $value ) {
+			$button_html .= ' ' . esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
+		}
+		$button_html .= '>' . esc_html( $atts['btn_copy_text'] ) . '</button>';
+
+		$shown = '' !== $atts['display_text'] ? $atts['display_text'] : $atts['text_to_copied'];
+		$style = $style ? ' style="' . esc_attr( $style ) . '"' : '';
+
+		// Spans, so that these two can be used inside a sentence.
+		if ( $layout ) {
+			return '<span class="' . esc_attr( $class . ' copy2clip-layout-' . $layout ) . '"' . $style . '>' .
+				( 'inline' === $layout ? '<span class="copy2clip-text">' . esc_html( $shown ) . '</span>' : '' ) .
+				$button_html . '</span>';
+		}
+
+		return '<div class="' . esc_attr( $class ) . '"' . $style . '>
+				<input class="copy2clip-btn-wrap" type="text" aria-label="' . esc_attr__( 'Text to copy', 'copy-to-clipboard' ) . '" value="' . esc_attr( $shown ) . '"' . ( '' !== $atts['display_text'] ? ' readonly' : '' ) . ' />
+				' . $button_html . '
 			</div>';
 	}
 

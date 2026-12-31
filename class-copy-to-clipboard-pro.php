@@ -54,6 +54,12 @@ final class Copy_To_Clipboard_Pro {
 		}
 
 		require_once COPYTOCLIPBOARD_PRO_DIR . 'Pro/License/manager.php';
+
+		if ( copy_to_clipboard_is_premium() ) {
+			new Selectors();
+			new Coupon();
+			new Analytics();
+		}
 	}
 
 	/**

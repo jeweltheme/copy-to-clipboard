@@ -15,7 +15,11 @@
         "btn_position": { "type": "string", "default": "" },
         "btn_bg_color": { "type": "string", "default": "" },
         "btn_text_color": { "type": "string", "default": "" },
-        "tooltip": { "type": "string", "default": "" }
+        "tooltip": { "type": "string", "default": "" },
+        "layout": { "type": "string", "default": "" },
+        "display_text": { "type": "string", "default": "" },
+        "link": { "type": "string", "default": "" },
+        "reveal": { "type": "string", "default": "" }
     },
     "supports": {
         "html": false

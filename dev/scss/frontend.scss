@@ -1,3 +1,30 @@
+.copy-to-clipboard .copy2clip-btn,
+.copy2clip-auto > .copy2clip-btn {
+    position: relative;
+    min-width: 78px;
+    padding: 0 12px;
+    background-color: var(--copy2clip-bg, #0882f6);
+    color: var(--copy2clip-color, #fff);
+    border: none;
+    border-radius: 0 3px 3px 0;
+    cursor: pointer;
+}
+
+.copy-to-clipboard .copy2clip-btn[data-tooltip].is-copied::after {
+    content: attr(data-copied-text);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: #1d2327;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
 .copy-to-clipboard {
     display: flex;
     min-width: 150px;
@@ -11,32 +38,6 @@
         color: #444;
         border-radius: 3px 0 0 3px;
         box-sizing: border-box;
-    }
-
-    .copy2clip-btn {
-        position: relative;
-        min-width: 78px;
-        padding: 0 12px;
-        background-color: var(--copy2clip-bg, #0882f6);
-        color: var(--copy2clip-color, #fff);
-        border: none;
-        border-radius: 0 3px 3px 0;
-        cursor: pointer;
-    }
-
-    .copy2clip-btn[data-tooltip].is-copied::after {
-        content: attr(data-copied-text);
-        position: absolute;
-        bottom: calc(100% + 6px);
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 4px 8px;
-        border-radius: 3px;
-        background: #1d2327;
-        color: #fff;
-        font-size: 12px;
-        line-height: 1.4;
-        white-space: nowrap;
     }
 
     &.copy2clip-left {
@@ -67,4 +68,70 @@
             border-radius: 3px;
         }
     }
+
+    &.copy2clip-layout-inline,
+    &.copy2clip-layout-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+
+        .copy2clip-btn {
+            min-width: 0;
+            border-radius: 3px;
+        }
+    }
+
+    &.copy2clip-layout-inline .copy2clip-btn {
+        padding: 2px 8px;
+        font-size: 0.8em;
+    }
+
+    &.copy2clip-layout-button .copy2clip-btn {
+        padding: 10px 16px;
+    }
+}
+
+// In block themes only block level elements line up with the content.
+.is-layout-constrained > :is(.copy2clip-layout-inline, .copy2clip-layout-button) {
+    display: flex;
+}
+
+// The admin body has the same class.
+body.copy-to-clipboard {
+    display: block;
+    min-width: 0;
+}
+
+.copy2clip-auto > .copy2clip-btn {
+    min-width: 0;
+    margin-inline-start: 8px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+blockquote.copy2clip-auto > .copy2clip-btn {
+    margin-inline-start: 0;
+}
+
+// Only code has room for a button on top, elsewhere it would cover text.
+.copy2clip-code {
+    position: relative;
+
+    > .copy2clip-btn {
+        position: absolute;
+        top: 8px;
+        inset-inline-end: 8px;
+    }
+}
+
+.copy2clip-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
