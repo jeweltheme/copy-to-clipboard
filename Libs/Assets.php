@@ -123,7 +123,8 @@ if ( ! class_exists( 'Assets' ) ) {
 
 			if ( 'toplevel_page_copy-to-clipboard' === $hook ) {
 				wp_enqueue_style( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-builder.css', array( 'wp-components', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER );
-				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
+				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-api-fetch', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
+				wp_add_inline_script( 'copy-to-clipboard-builder', 'window.copy2clipButtons = ' . wp_json_encode( \COPYTOCLIPBOARD\Inc\Classes\Buttons::all() ) . ';', 'before' );
 				wp_set_script_translations( 'copy-to-clipboard-builder', 'copy-to-clipboard', COPYTOCLIPBOARD_PATH . 'languages' );
 			}
 		}

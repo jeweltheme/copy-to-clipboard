@@ -31,6 +31,16 @@ class Shortcode {
 		wp_enqueue_style( 'copy-to-clipboard-frontend' );
 		wp_enqueue_script( 'copy-to-clipboard-frontend' );
 
+		// A button saved in the Builder, attributes given in the shortcode win.
+		$atts = (array) $atts;
+		if ( ! empty( $atts['id'] ) ) {
+			$saved = Buttons::get( (int) $atts['id'] );
+			if ( null === $saved ) {
+				return '';
+			}
+			$atts = array_merge( self::encode( $saved ), $atts );
+		}
+
 		$atts = shortcode_atts(
 			array(
 				'text_to_copied' => __( 'Hello, this content will be copied', 'copy-to-clipboard' ),
@@ -116,8 +126,18 @@ class Shortcode {
 	 * @return string
 	 */
 	public static function render_block( $attributes ) {
-		// Block values are raw text while shortcode values are HTML encoded, and
-		// esc_attr() keeps existing entities: without this "&lt;" would copy as "<".
+		return '<div ' . get_block_wrapper_attributes() . '>' . self::render( self::encode( $attributes ) ) . '</div>';
+	}
+
+	/**
+	 * Block and saved values are raw text while shortcode values are HTML encoded, and
+	 * esc_attr() keeps existing entities: without this "&lt;" would copy as "<".
+	 *
+	 * @param array $attributes Raw values.
+	 *
+	 * @return array
+	 */
+	private static function encode( $attributes ) {
 		$atts = array();
 		foreach ( $attributes as $name => $value ) {
 			if ( is_string( $value ) && '' !== $value ) {
@@ -125,6 +145,6 @@ class Shortcode {
 			}
 		}
 
-		return '<div ' . get_block_wrapper_attributes() . '>' . self::render( $atts ) . '</div>';
+		return $atts;
 	}
 }

@@ -9,6 +9,39 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    &__list {
+        margin: 0;
+
+        li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 16px;
+            margin: 0;
+            padding: 12px 0;
+            border-top: 1px solid #dcdcde;
+
+            &.is-current strong::after {
+                content: " \2190";
+            }
+        }
+
+        strong {
+            flex: 1 1 140px;
+        }
+    }
+
+    .components-notice {
+        margin: 0;
+    }
+
     &__output {
         display: grid;
         gap: 20px;

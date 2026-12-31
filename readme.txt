@@ -19,6 +19,7 @@ Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, o
 
 * Copy buttons on all code blocks and quotes of your site, switched on with one checkbox under "Copy2Clipboard > Settings"
 * Block and shortcode, with a Builder that shows a live preview
+* Save as many buttons as you need in the Builder and use each with a short shortcode like `[copy2clip id="1"]`: change a saved button once and it changes everywhere
 * Three layouts: field with button, text with button inside a sentence, or button only
 * Show a different text than the one that is copied, for example a short name for a long link
 * Colors, texts, button position and tooltip
@@ -108,6 +109,7 @@ Copy To Clipboard should be compatible with most WordPress themes. However, if y
 * Added: Automatic copy buttons for code and quotes
 * Added: Inline and button only layouts, and a separate text to show
 * Improved: Scripts and styles load only on pages with a copy button
+* New: Save multiple buttons in the Builder, each with its own short shortcode
 * Improved: No promotions are loaded from other servers, and forms say what they send
 * Improved: Screen readers announce that the text was copied
 * Added: Options for colors, button position, copied text and tooltip

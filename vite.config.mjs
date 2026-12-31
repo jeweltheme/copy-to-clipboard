@@ -28,6 +28,7 @@ const BLOCK_JSON = "blocks/copy-to-clipboard/block.json";
 // Provided by WordPress at runtime, never bundled. Keep in step with the
 // wp_register_script() dependencies in Libs/Assets.php and Pro/Coupon.php.
 const GLOBALS = {
+    "@wordpress/api-fetch": "wp.apiFetch",
     "@wordpress/block-editor": "wp.blockEditor",
     "@wordpress/blocks": "wp.blocks",
     "@wordpress/components": "wp.components",

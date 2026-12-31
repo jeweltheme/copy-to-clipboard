@@ -10,6 +10,7 @@ use COPYTOCLIPBOARD\Inc\Classes\Upgrade_Plugin;
 use COPYTOCLIPBOARD\Inc\Classes\Feedback;
 use COPYTOCLIPBOARD\Inc\Classes\Admin_Menu;
 use COPYTOCLIPBOARD\Inc\Classes\Shortcode;
+use COPYTOCLIPBOARD\Inc\Classes\Buttons;
 
 /**
  * Main Class
@@ -148,6 +149,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 			new Feedback();
 			new Admin_Menu();
 			new Shortcode();
+			new Buttons();
 			new Settings();
 		}
 
