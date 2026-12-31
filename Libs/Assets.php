@@ -1,6 +1,8 @@
 <?php
 namespace COPYTOCLIPBOARD\Libs;
 
+use COPYTOCLIPBOARD\Inc\Classes\Shortcode;
+
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,9 +30,19 @@ if ( ! class_exists( 'Assets' ) ) {
 			add_action('init', array($this, 'copy_to_clipboard_register_block'));
 		}
 
-		public function copy_to_clipboard_register_block(){
-            $asset_file = include(COPYTOCLIPBOARD_PATH . 'assets/blocks/copy-to-clipboard/index.asset.php');
-            wp_register_script('copy-to-clipboard-block', COPYTOCLIPBOARD_PATH . 'assets/blocks/copy-to-clipboard/index.js', $asset_file['dependencies'], $asset_file['version'], true);
+		public function copy_to_clipboard_register_block() {
+			// Registered on init so the block and the Builder can use the same handles.
+			wp_register_style( 'copy-to-clipboard-frontend', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-frontend.css', array(), COPYTOCLIPBOARD_VER );
+			wp_register_script( 'copy-to-clipboard-frontend', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-frontend.js', array( 'clipboard' ), COPYTOCLIPBOARD_VER, true );
+
+			// Dependencies must match GLOBALS in vite.config.mjs.
+			wp_register_script( 'copy-to-clipboard-block', COPYTOCLIPBOARD_ASSETS . 'blocks/copy-to-clipboard/index.js', array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n' ), COPYTOCLIPBOARD_VER, true );
+			wp_set_script_translations( 'copy-to-clipboard-block', 'copy-to-clipboard', COPYTOCLIPBOARD_PATH . 'languages' );
+
+			register_block_type(
+				COPYTOCLIPBOARD_PATH . 'assets/blocks/copy-to-clipboard',
+				array( 'render_callback' => array( Shortcode::class, 'render_block' ) )
+			);
 		}
 
 		/**
@@ -50,10 +62,10 @@ if ( ! class_exists( 'Assets' ) ) {
 		public function copy_to_clipboard_enqueue_scripts() {
 
 			// CSS Files .
-			wp_enqueue_style( 'copy-to-clipboard-frontend', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-frontend.css', COPYTOCLIPBOARD_VER, 'all' );
+			wp_enqueue_style( 'copy-to-clipboard-frontend' );
 
 			// JS Files .
-			wp_enqueue_script( 'copy-to-clipboard-frontend', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-frontend.js', array( 'jquery' ), COPYTOCLIPBOARD_VER, true );
+			wp_enqueue_script( 'copy-to-clipboard-frontend' );
 		}
 
 
@@ -62,12 +74,12 @@ if ( ! class_exists( 'Assets' ) ) {
 		 *
 		 * @method admin_enqueue_scripts()
 		 */
-		public function copy_to_clipboard_admin_enqueue_scripts() {
+		public function copy_to_clipboard_admin_enqueue_scripts( $hook ) {
 			// CSS Files .
-			wp_enqueue_style( 'copy-to-clipboard-admin', COPYTOCLIPBOARD_ASSETS . 'admin/css/copy-to-clipboard-admin.min.css', array( 'dashicons' ), COPYTOCLIPBOARD_VER, 'all' );
+			wp_enqueue_style( 'copy-to-clipboard-admin', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-admin.css', array( 'dashicons' ), COPYTOCLIPBOARD_VER, 'all' );
 
-			// JS Files .
-			wp_enqueue_script( 'copy-to-clipboard-admin', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-admin.js', array( 'jquery' ), COPYTOCLIPBOARD_VER, true );
+			// No file of its own, it only carries the data below .
+			wp_enqueue_script( 'copy-to-clipboard-admin', false, array( 'jquery' ), COPYTOCLIPBOARD_VER, true );
 			wp_localize_script(
 				'copy-to-clipboard-admin',
 				'COPYTOCLIPBOARDCORE',
@@ -78,6 +90,12 @@ if ( ! class_exists( 'Assets' ) ) {
 					'is_agency'         => copy_to_clipboard_license_client()->is_plan( 'agency' ) ? true : false,
 				)
 			);
+
+			if ( 'toplevel_page_copy-to-clipboard' === $hook ) {
+				wp_enqueue_style( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-builder.css', array( 'wp-components', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER );
+				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-components', 'wp-element', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
+				wp_set_script_translations( 'copy-to-clipboard-builder', 'copy-to-clipboard', COPYTOCLIPBOARD_PATH . 'languages' );
+			}
 		}
 	}
 }

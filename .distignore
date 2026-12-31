@@ -2,7 +2,8 @@
 .wordpress-org
 .distignore
 .editorconfig
-.babelrc
+dev
+src
 .eslintignore
 .eslintrc.json
 .stylelintrc.json
@@ -36,6 +37,6 @@ node_modules
 *.tar.gz
 *.zip
 backup
-webpack.config.js
+vite.config.mjs
 .gitattributes
 .php-cs-fixer.dist.php

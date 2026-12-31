@@ -10,6 +10,7 @@ use COPYTOCLIPBOARD\Inc\Classes\Pro_Upgrade;
 use COPYTOCLIPBOARD\Inc\Classes\Upgrade_Plugin;
 use COPYTOCLIPBOARD\Inc\Classes\Feedback;
 use COPYTOCLIPBOARD\Inc\Classes\Admin_Menu;
+use COPYTOCLIPBOARD\Inc\Classes\Shortcode;
 
 /**
  * Main Class
@@ -45,6 +46,8 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		public function __construct() {
 			$this->includes();
 			add_action( 'plugins_loaded', array( $this, 'copy_to_clipboard_plugins_loaded' ), 999 );
+			// Before anything on init translates a string.
+			add_action( 'init', array( $this, 'copy_to_clipboard_load_textdomain' ), 0 );
 			// Body Class.
 			add_filter( 'admin_body_class', array( $this, 'copy_to_clipboard_body_class' ) );
 			// This should run earlier .
@@ -143,16 +146,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 			new Featured();
 			new Feedback();
 			new Admin_Menu();
-		}
-
-
-		/**
-		 * Initialization
-		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
-		 */
-		public function copy_to_clipboard_init() {
-			$this->copy_to_clipboard_load_textdomain();
+			new Shortcode();
 		}
 
 
@@ -192,7 +186,6 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		public static function get_instance() {
 			if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Copy_To_Clipboard ) ) {
 				self::$instance = new Copy_To_Clipboard();
-				self::$instance->copy_to_clipboard_init();
 			}
 
 			return self::$instance;

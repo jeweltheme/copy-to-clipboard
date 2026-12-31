@@ -1,31 +1,27 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 2,
-  "name": "copy-to-clipboard/copy-to-clipboard",
-  "version": "1.0.0",
-  "title": "Copy To Clipboard",
-  "category": "embed",
-  "description": "Allows embed maps in your contents, good alternative to Google Maps without the need for api key",
-  "keywords": [
-    "copy to clipboard",
-    "clipboard"
-  ],
-  "attributes": {},
-  "supports": {
-    "html": false,
-    "align": [
-      "wide",
-      "full"
-    ],
-    "alignWide": true
-  },
-  "textdomain": "copy-to-clipboard",
-  "editorScript": "file:./index.js",
-  "editorStyle": "file:../../admin/css/copy-to-clipboard-editor.min.css",
-  "style": [
-    "copy-to-clipboard-block"
-  ],
-  "viewScript": [
-    "copy-to-clipboard-block"
-  ]
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "copy-to-clipboard/copy-to-clipboard",
+    "version": "1.0.0",
+    "title": "Copy To Clipboard",
+    "category": "widgets",
+    "icon": "clipboard",
+    "description": "Show a text with a button that copies it to the clipboard",
+    "keywords": ["copy to clipboard", "clipboard"],
+    "attributes": {
+        "text_to_copied": { "type": "string", "default": "" },
+        "btn_copy_text": { "type": "string", "default": "" },
+        "copied_text": { "type": "string", "default": "" },
+        "btn_position": { "type": "string", "default": "" },
+        "btn_bg_color": { "type": "string", "default": "" },
+        "btn_text_color": { "type": "string", "default": "" },
+        "tooltip": { "type": "string", "default": "" }
+    },
+    "supports": {
+        "html": false
+    },
+    "textdomain": "copy-to-clipboard",
+    "editorScript": "copy-to-clipboard-block",
+    "style": "copy-to-clipboard-frontend",
+    "viewScript": "copy-to-clipboard-frontend"
 }

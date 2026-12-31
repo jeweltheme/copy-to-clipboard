@@ -7,6 +7,12 @@ jobs:
   new_tag:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The action runs its own scripts next to our package.json: they need dotenv in
+      # devDependencies and break if package.json gets "type": "module".
       # Checks out the repo, builds, then writes built/<slug>-pro.zip and built/<slug>-free.zip
       - name: Clean up
         uses: jeweltheme/pixarlabs-free-pro-github-action@main

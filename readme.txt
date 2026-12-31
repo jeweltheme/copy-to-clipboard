@@ -1,22 +1,28 @@
 === Copy to Clipboard ===
 Contributors: litonice13
 Tags: clipboard, copy to clip, copy text clipboard, copy code to clipboard
-Requires at least: 4.0
-Tested up to: 6.4.2
+Requires at least: 5.8
+Tested up to: 7.2
 Stable tag: 1.0.2
 Requires PHP: 5.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-
+Copy to Clipboard WordPress plugin helps you to copy anything to clipboard from your landing page.
 
 == Description ==
+Copy To Clipboard is a WordPress plugin that makes it simple to copy & paste text, paragraphs, blockquotes, coupons codes and source codes from your WP website with a single click. It's an efficient way to save effort and time while navigating through your WordPress site content.
 
+Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, or coupon on your WordPress website. Once a user clicks on the copy button, the text is automatically copied to their clipboard, making it easy for them to share the content with others.
 
+The plugin is fully customizable, allowing you to change the button text, button style, and button position to match your website's branding and design. You can also choose whether to include a tooltip or not, which will provide users with a message once they copy the text.
+
+Copy To Clipboard is perfect for bloggers, marketers, and website owners who want to make it easy for their users to share content. Whether you're sharing a discount code, a product description, or a quote, this plugin will help you streamline the sharing process and improve the user experience on your website.
 
 == Installation ==
-
-
+1. Install the plugin from "Plugins > Add New", or upload the "copy-to-clipboard" folder to `/wp-content/plugins/`.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Add the "Copy To Clipboard" block to your content, or create a shortcode in the "Copy2Clipboard" menu and paste it in.
 
 ### Liked copy-to-clipboard Plugins?
 Rate us on [WordPress Forum](https://wordpress.org/support/plugin/copy-to-clipboard/reviews/#new-post) 🙂
@@ -47,12 +53,38 @@ If you like our copy-to-clipboard plugin then why not check some other plugins t
 
 
 == Frequently Asked Questions ==
+= How do I add the copy button to my website? =
 
+To add the copy button, simply wrap the text you want to copy in the following shortcode:
+
+[copy2clip text_to_copied="copied text"]
+
+
+= Can I customize the button text and style? =
+
+Yes. The Builder in the "Copy2Clipboard" menu sets the texts, colors, button position and tooltip with a live preview and gives you the shortcode. The block has the same options in its sidebar.
+
+= Is the plugin compatible with my theme? =
+
+Copy To Clipboard should be compatible with most WordPress themes. However, if you experience any issues with the plugin, please contact us for support.
 
 == Screenshots ==
-
+1. Shortcode - Gutenberg 
+2. Frontend - Copy to Clipboard
 
 == Changelog ==
+= 1.0.2 =
+* Added: Builder to create a shortcode with a live preview
+* Added: Copy To Clipboard block
+* Added: Options for colors, button position, copied text and tooltip
+* Fixed: Translations are no longer loaded too early
+* Fixed: With several copy buttons on a page, each now copies its own text
+* Fixed: Custom button text is restored after copying
 
+= 1.0.1 (25-5-2022) =
+* Compatiblity check with Gutenberg latest version
+
+= 1.0.0 (12-17-2022) =
+* Initial release of the plugin.
 
 == Upgrade Notice ==

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! function_exists( 'copy_to_clipboard_license_client' ) ) {
 	/**
 	 * License Client function
@@ -27,7 +31,7 @@ if ( ! function_exists( 'copy_to_clipboard_license_client' ) ) {
 						'icon_url'    => 'dashicons-image-filter',
 						'position'    => 40,
 						'menu_type'   => 'add_submenu_page', // 'add_submenu_page',
-                        'parent_slug' => '-settings',
+						'parent_slug' => 'copy-to-clipboard',
 						'menu_title'  => esc_html__( 'License', 'copy-to-clipboard' ),
 						'page_title'  => esc_html__( 'License Activation', 'copy-to-clipboard' ),
 					),
@@ -38,9 +42,19 @@ if ( ! function_exists( 'copy_to_clipboard_license_client' ) ) {
 		return $copy_to_clipboard_license_client;
 	}
 
-	// Init Copy_To_Clipboard_Wc_Client.
-	copy_to_clipboard_license_client();
+	/**
+	 * Start the license client and signal that it is ready
+	 */
+	function copy_to_clipboard_license_client_init() {
+		copy_to_clipboard_license_client();
+		do_action( 'copy_to_clipboard_license_client_loaded' );
+	}
 
-	// Signal that Copy_To_Clipboard_Wc_Client was initiated.
-	do_action( 'copy_to_clipboard_license_client_loaded' );
+	// The client translates strings, which is only allowed from init on.
+	if ( did_action( 'init' ) ) {
+		// Plugin activation includes this file after init.
+		copy_to_clipboard_license_client_init();
+	} else {
+		add_action( 'init', 'copy_to_clipboard_license_client_init', 1 );
+	}
 }

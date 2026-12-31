@@ -8,7 +8,7 @@
  * Author:      Jewel Theme
  * Author URI:  https://jeweltheme.com
  * Text Domain: copy-to-clipboard
- * Domain Path: languages/
+ * Domain Path: /languages
  * License:     GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *

@@ -1,0 +1,36 @@
+.copy-to-clipboard-builder {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+
+    @media (max-width: 782px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__output {
+        display: grid;
+        gap: 20px;
+    }
+
+    &__card {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #dcdcde;
+        border-radius: 4px;
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .components-base-control {
+            margin-bottom: 16px;
+        }
+
+        input[type="color"] {
+            width: 64px;
+            padding: 4px;
+        }
+    }
+}
