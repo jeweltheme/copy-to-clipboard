@@ -176,7 +176,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		*/
 		public static function copy_to_clipboard_activation_hook() {
 			if ( copy_to_clipboard_license_client()->is_free_plan() ) {
-				$plugin = 'copy-to-clipboard-pro/copy-to-clipboard.php';
+				$plugin = 'copy-to-clipboard-pro/copy-to-clipboard-pro.php';
 			} else {
 				$plugin = 'copy-to-clipboard/copy-to-clipboard.php';
 			}

@@ -31,8 +31,11 @@ README.md
 wp-cli.local.yml
 yarn.lock
 tests
-vendor
 node_modules
 *.sql
 *.tar.gz
 *.zip
+backup
+webpack.config.js
+.gitattributes
+.php-cs-fixer.dist.php

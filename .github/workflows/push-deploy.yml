@@ -1,40 +1,38 @@
-# https://github.com/marketplace/actions/wordpress-plugin-deploy
-name: Deploy to WordPress.org
-
-# on:
-#   push:
-#     branches:
-#       - main
-# on:
-#   push:
-#     tags:
-#     - "*"
-
+name: WordPress.org & Free/Pro Cleanup
 on:
   release:
     types: [published]
+
 jobs:
   new_tag:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      # Checks out the repo, builds, then writes built/<slug>-pro.zip and built/<slug>-free.zip
+      - name: Clean up
+        uses: jeweltheme/pixarlabs-free-pro-github-action@main
+        env:
+          SLUG: ${{ github.event.repository.name }}
+          # Old 1.0.1 code, must not ship
+          START_COMMAND: rm -rf backup
+          # Free build has no Libs/License, so its autoloader must not load manager.php
+          AFTER_PRO_ZIP_COMMAND: grep -v 'License/manager.php' composer.json > built/$SLUG-free/composer.json && (cd built/$SLUG-free && composer update) && cat built/$SLUG-free/vendor/composer/autoload_files.php
+          FUNCTION_NAME_IF_TRUE: "if ( copy_to_clipboard_license_client()->is_free_plan() )"
+          FUNCTION_NAME_ELSE_TRUE: "copy_to_clipboard_license_client()->is_plan( 'agency' ),copy_to_clipboard_license_client()->is_premium(),copy_to_clipboard_license_client()->can_use_premium_code(),if ( !copy_to_clipboard_license_client()->is_free_plan() )"
+          FUNCTION_NAME_TERNARY: "copy_to_clipboard_license_client()->is_premium() ?,copy_to_clipboard_license_client()->is_plan( 'agency' ) ?"
+          JS_COMMENT_START_END_PAIR: "/* js comment start /-:-/ js comment end /,/ another js comment start /-:-/ another js comment end */"
+          CSS_COMMENT_START_END_PAIR: "/* css comment start /-:-/ css comment end /, /! <copy_to_clipboard_license_is_premium> /-:-/! </copy_to_clipboard_license_is_premium> */"
 
-      - name: Run clean.sh to generate zip file
-        working-directory: ${{ github.workspace }}/
-        run: bash ./clean.sh
-
-      - name: Upload zip file
-        uses: actions/upload-artifact@v2
+      - name: Upload PRO version zip file
+        uses: actions/upload-artifact@v4
         with:
-          name: ${{ secrets.SLUG }}-pro
-          path: "built/${{ secrets.SLUG }}-pro.zip"
+          name: ${{ github.event.repository.name }}-pro
+          path: "built/${{ github.event.repository.name }}-pro.zip"
 
-      - name: Unzip the contents
-        run: unzip built/${{ secrets.SLUG }}-pro -d plugin
-
-      - name: Run code-spliter.js for search and replace
-        run: node code-spliter.js
+      - name: Upload FREE version zip file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-free
+          path: "built/${{ github.event.repository.name }}-free.zip"
 
       - name: WordPress Plugin Deploy
         id: deploy
@@ -45,29 +43,11 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: ${{ secrets.SLUG }} # optional, remove if GitHub repo name matches SVN slug, including capitalization
-          BUILD_DIR: built/${{ secrets.SLUG }}-free
+          BUILD_DIR: built/${{ github.event.repository.name }}-free
 
       - name: WordPress.org plugin asset/readme update
         uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          # ASSETS_DIR: .wordpress-org
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           IGNORE_OTHER_FILES: true
-
-
-      # - name: Upload release assets
-      #   uses: actions/upload-release-asset@v1
-      #   env:
-      #     GITHUB_TOKEN: {{ secrets.GITHUB_TOKEN }}
-      #   with:
-      #     upload_url: ${{ github.event.release.upload_url }}
-      #     asset_path: ${{ steps.deploy.outputs.zip-path }}
-      #     asset_name: ${{ github.event.repository.name }}.zip
-      #     asset_content_type: application/zip
-      - name: Upload Published zip file
-        uses: actions/upload-artifact@v2
-        with:
-          name: ${{ secrets.SLUG }}
-          path: ${{ steps.deploy.outputs.zip-path }}
