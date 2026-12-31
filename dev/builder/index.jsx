@@ -1,4 +1,4 @@
-import { createElement, createRoot, Fragment, render, useState } from "@wordpress/element";
+import { createElement, createRoot, render, useState } from "@wordpress/element";
 import apiFetch from "@wordpress/api-fetch";
 import { Button, Notice, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
@@ -71,100 +71,121 @@ function Builder() {
 
     return (
         <div className="copy-to-clipboard-builder">
-            <section className="copy-to-clipboard-builder__card">
-                <h2>
-                    {button.id ? __("Edit button", "copy-to-clipboard") : __("New button", "copy-to-clipboard")}
-                </h2>
-                <TextControl
-                    label={__("Name", "copy-to-clipboard")}
-                    help={__("Only you see it, in the list of saved buttons.", "copy-to-clipboard")}
-                    value={button.title}
-                    onChange={(title) => change({ title })}
-                    __next40pxDefaultSize
-                    __nextHasNoMarginBottom
-                />
-                <ButtonControls
-                    attributes={button.attributes}
-                    setAttributes={(changes) => change({ attributes: { ...button.attributes, ...changes } })}
-                />
-                <div className="copy-to-clipboard-builder__actions">
-                    <Button variant="primary" onClick={save} isBusy={busy} disabled={busy || (!dirty && !!button.id)}>
-                        {button.id ? __("Save changes", "copy-to-clipboard") : __("Save button", "copy-to-clipboard")}
-                    </Button>
-                    <Button variant="secondary" onClick={() => open(NEW)}>
-                        {button.id ? __("Add new", "copy-to-clipboard") : __("Reset", "copy-to-clipboard")}
-                    </Button>
-                </div>
-            </section>
-            <div className="copy-to-clipboard-builder__output">
-                {notice && (
-                    <Notice status={notice.status} onRemove={() => setNotice(null)}>
-                        {notice.text}
-                    </Notice>
+            <p className="copy-to-clipboard-builder__intro">
+                {__(
+                    "Set up a copy button, save it, then paste its shortcode into any post, page or widget.",
+                    "copy-to-clipboard"
                 )}
+            </p>
+            {notice && (
+                <Notice status={notice.status} onRemove={() => setNotice(null)}>
+                    {notice.text}
+                </Notice>
+            )}
+            <section className="copy-to-clipboard-builder__card">
+                <header className="copy-to-clipboard-builder__header">
+                    <h2>{__("Your buttons", "copy-to-clipboard")}</h2>
+                    <Button variant="secondary" onClick={() => open(NEW)}>
+                        {__("Add new button", "copy-to-clipboard")}
+                    </Button>
+                </header>
+                {!buttons.length && (
+                    <p>{__("No buttons saved yet. Set up your first one below.", "copy-to-clipboard")}</p>
+                )}
+                <ul className="copy-to-clipboard-builder__list">
+                    {buttons.map((item) => (
+                        <li key={item.id} className={item.id === button.id ? "is-current" : undefined}>
+                            <strong>
+                                {item.title}
+                                {item.id === button.id && <em>{__("Editing", "copy-to-clipboard")}</em>}
+                            </strong>
+                            <ButtonPreview attributes={{ text_to_copied: idShortcode(item.id), layout: "inline" }} />
+                            <span className="copy-to-clipboard-builder__actions">
+                                <Button variant="link" onClick={() => open(item)}>
+                                    {__("Edit", "copy-to-clipboard")}
+                                </Button>
+                                <Button
+                                    variant="link"
+                                    onClick={() =>
+                                        open({
+                                            ...item,
+                                            id: 0,
+                                            /* translators: %s: name of the copied button */
+                                            title: __("%s (copy)", "copy-to-clipboard").replace("%s", item.title),
+                                        })
+                                    }
+                                >
+                                    {__("Duplicate", "copy-to-clipboard")}
+                                </Button>
+                                <Button variant="link" isDestructive disabled={busy} onClick={() => remove(item)}>
+                                    {__("Delete", "copy-to-clipboard")}
+                                </Button>
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <div className="copy-to-clipboard-builder__editor">
                 <section className="copy-to-clipboard-builder__card">
-                    <h2>{__("Preview", "copy-to-clipboard")}</h2>
-                    <ButtonPreview attributes={button.attributes} />
+                    <h2>
+                        {button.id ? __("Edit button", "copy-to-clipboard") : __("New button", "copy-to-clipboard")}
+                    </h2>
+                    <div className="copy-to-clipboard-builder__name">
+                        <TextControl
+                            label={__("Name", "copy-to-clipboard")}
+                            help={__("Only you see it, in the list of your buttons.", "copy-to-clipboard")}
+                            value={button.title}
+                            onChange={(title) => change({ title })}
+                            __next40pxDefaultSize
+                            __nextHasNoMarginBottom
+                        />
+                    </div>
+                    <ButtonControls
+                        attributes={button.attributes}
+                        setAttributes={(changes) => change({ attributes: { ...button.attributes, ...changes } })}
+                    />
+                    {/* Stays in view: the form is longer than the screen. */}
+                    <div className="copy-to-clipboard-builder__actions copy-to-clipboard-builder__save">
+                        <Button
+                            variant="primary"
+                            onClick={save}
+                            isBusy={busy}
+                            disabled={busy || (!dirty && !!button.id)}
+                        >
+                            {button.id
+                                ? __("Save changes", "copy-to-clipboard")
+                                : __("Save button", "copy-to-clipboard")}
+                        </Button>
+                        {dirty && <span>{__("You have unsaved changes.", "copy-to-clipboard")}</span>}
+                    </div>
                 </section>
-                <section className="copy-to-clipboard-builder__card">
-                    <h2>{__("Shortcode", "copy-to-clipboard")}</h2>
-                    {button.id ? (
-                        <>
-                            <p>
-                                {__(
-                                    "Paste this into any post, page or widget. Changes you save here show everywhere it is used.",
-                                    "copy-to-clipboard"
-                                )}
-                            </p>
-                            <ButtonPreview attributes={{ text_to_copied: idShortcode(button.id) }} />
-                        </>
-                    ) : (
-                        <>
-                            <p>
-                                {__(
-                                    "Paste this into any post, page or widget. Or save the button: you get a short shortcode and can change the button later in one place.",
-                                    "copy-to-clipboard"
-                                )}
-                            </p>
-                            <ButtonPreview attributes={{ text_to_copied: buildShortcode(button.attributes) }} />
-                        </>
-                    )}
-                </section>
-                <section className="copy-to-clipboard-builder__card">
-                    <h2>{__("Saved buttons", "copy-to-clipboard")}</h2>
-                    {!buttons.length && <p>{__("No buttons saved yet.", "copy-to-clipboard")}</p>}
-                    <ul className="copy-to-clipboard-builder__list">
-                        {buttons.map((item) => (
-                            <li key={item.id} className={item.id === button.id ? "is-current" : undefined}>
-                                <strong>{item.title}</strong>
-                                <ButtonPreview
-                                    attributes={{ text_to_copied: idShortcode(item.id), layout: "inline" }}
-                                />
-                                <span className="copy-to-clipboard-builder__actions">
-                                    <Button variant="link" onClick={() => open(item)}>
-                                        {__("Edit", "copy-to-clipboard")}
-                                    </Button>
-                                    <Button
-                                        variant="link"
-                                        onClick={() =>
-                                            open({
-                                                ...item,
-                                                id: 0,
-                                                /* translators: %s: name of the copied button */
-                                                title: __("%s (copy)", "copy-to-clipboard").replace("%s", item.title),
-                                            })
-                                        }
-                                    >
-                                        {__("Duplicate", "copy-to-clipboard")}
-                                    </Button>
-                                    <Button variant="link" isDestructive disabled={busy} onClick={() => remove(item)}>
-                                        {__("Delete", "copy-to-clipboard")}
-                                    </Button>
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                <div className="copy-to-clipboard-builder__output">
+                    <section className="copy-to-clipboard-builder__card">
+                        <h2>{__("Preview", "copy-to-clipboard")}</h2>
+                        <div className="copy-to-clipboard-builder__stage">
+                            <ButtonPreview attributes={button.attributes} />
+                        </div>
+                    </section>
+                    <section className="copy-to-clipboard-builder__card">
+                        <h2>{__("Shortcode", "copy-to-clipboard")}</h2>
+                        <p>
+                            {button.id
+                                ? __(
+                                      "Paste this into any post, page or widget. Changes you save here show everywhere it is used.",
+                                      "copy-to-clipboard"
+                                  )
+                                : __(
+                                      "Paste this into any post, page or widget. Or save the button: you get a short shortcode and can change the button later in one place.",
+                                      "copy-to-clipboard"
+                                  )}
+                        </p>
+                        <ButtonPreview
+                            attributes={{
+                                text_to_copied: button.id ? idShortcode(button.id) : buildShortcode(button.attributes),
+                            }}
+                        />
+                    </section>
+                </div>
             </div>
         </div>
     );

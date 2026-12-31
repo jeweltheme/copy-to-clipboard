@@ -1,17 +1,49 @@
 .copy-to-clipboard-builder {
     display: grid;
-    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
     gap: 20px;
-    align-items: start;
-    margin-top: 20px;
+    max-width: 1200px;
 
-    @media (max-width: 782px) {
-        grid-template-columns: minmax(0, 1fr);
+    &__intro {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .components-notice {
+        margin: 0;
+    }
+
+    &__card {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #dcdcde;
+        border-radius: 4px;
+
+        h2 {
+            margin: 0 0 16px;
+        }
+
+        input[type="color"] {
+            width: 64px;
+            padding: 4px;
+        }
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+
+        h2 {
+            margin: 0;
+        }
     }
 
     &__actions {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 12px;
     }
 
@@ -24,46 +56,81 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px 16px;
-            margin: 0;
-            padding: 12px 0;
+            margin: 0 -20px;
+            padding: 12px 20px;
             border-top: 1px solid #dcdcde;
 
-            &.is-current strong::after {
-                content: " \2190";
+            &.is-current {
+                background: #f0f6fc;
             }
         }
 
         strong {
             flex: 1 1 140px;
         }
+
+        em {
+            margin-inline-start: 8px;
+            padding: 2px 8px;
+            border-radius: 9px;
+            background: #2271b1;
+            color: #fff;
+            font-size: 11px;
+            font-style: normal;
+            font-weight: 400;
+        }
     }
 
-    .components-notice {
-        margin: 0;
+    &__editor {
+        display: grid;
+        grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+
+        @media (max-width: 782px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &__name {
+        margin-bottom: 24px;
+    }
+
+    &__save {
+        position: sticky;
+        bottom: 0;
+        margin: 0 -20px -20px;
+        padding: 12px 20px;
+        background: #fff;
+        border-top: 1px solid #dcdcde;
+        border-radius: 0 0 4px 4px;
+        color: #646970;
     }
 
     &__output {
         display: grid;
         gap: 20px;
+
+        // Preview follows while the long form scrolls. 32px is the admin bar.
+        @media (min-width: 783px) {
+            position: sticky;
+            top: 52px;
+        }
     }
 
-    &__card {
-        padding: 20px;
-        background: #fff;
-        border: 1px solid #dcdcde;
+    // The button as it looks inside page content, not stretched over the screen.
+    &__stage {
+        padding: 32px 24px;
+        background: #f6f7f7;
         border-radius: 4px;
 
-        h2 {
-            margin-top: 0;
+        > * {
+            max-width: 480px;
+            margin-inline: auto;
         }
 
-        .components-base-control {
-            margin-bottom: 16px;
-        }
-
-        input[type="color"] {
-            width: 64px;
-            padding: 4px;
+        > span {
+            display: table;
         }
     }
 }
