@@ -55,18 +55,6 @@ if ( ! class_exists( 'Helper' ) ) {
 		}
 
 		/**
-		 * API Endpoint
-		 *
-		 * @return string
-		 */
-		public static function api_endpoint() {
-			$api_endpoint_url = 'https://bo.jeweltheme.com';
-			$api_endpoint     = apply_filters( 'copy_to_clipboard_endpoint', $api_endpoint_url );
-
-			return trailingslashit( $api_endpoint );
-		}
-
-		/**
 		 * CRM Endpoint
 		 *
 		 * @return string

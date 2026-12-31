@@ -11,34 +11,37 @@ jobs:
         with:
           node-version: 24
 
-      # The action runs its own scripts next to our package.json: they need dotenv in
-      # devDependencies and break if package.json gets "type": "module".
-      # Checks out the repo, builds, then writes built/<slug>-pro.zip and built/<slug>-free.zip
+      # Checks out the repo, builds, then writes to built/:
+      #   <slug>/      + <slug>-<version>.zip      free plugin
+      #   <slug>-pro/  + <slug>-pro-<version>.zip  Pro add-on, needs the free plugin
+      # Its scripts run next to our package.json: they need dotenv in devDependencies
+      # and break if package.json gets "type": "module".
       - name: Clean up
-        uses: jeweltheme/pixarlabs-free-pro-github-action@main
+        uses: jeweltheme/pixarlabs-free-pro-github-action@develop
         env:
           SLUG: ${{ github.event.repository.name }}
           # Old 1.0.1 code, must not ship
           START_COMMAND: rm -rf backup
-          # Free build has no Libs/License, so its autoloader must not load manager.php
-          AFTER_PRO_ZIP_COMMAND: grep -v 'License/manager.php' composer.json > built/$SLUG-free/composer.json && (cd built/$SLUG-free && composer update) && cat built/$SLUG-free/vendor/composer/autoload_files.php
-          FUNCTION_NAME_IF_TRUE: "if ( copy_to_clipboard_license_client()->is_free_plan() )"
-          FUNCTION_NAME_ELSE_TRUE: "copy_to_clipboard_license_client()->is_plan( 'agency' ),copy_to_clipboard_license_client()->is_premium(),copy_to_clipboard_license_client()->can_use_premium_code(),if ( !copy_to_clipboard_license_client()->is_free_plan() )"
-          FUNCTION_NAME_TERNARY: "copy_to_clipboard_license_client()->is_premium() ?,copy_to_clipboard_license_client()->is_plan( 'agency' ) ?"
-          JS_COMMENT_START_END_PAIR: "/* js comment start /-:-/ js comment end /,/ another js comment start /-:-/ another js comment end */"
-          CSS_COMMENT_START_END_PAIR: "/* css comment start /-:-/ css comment end /, /! <copy_to_clipboard_license_is_premium> /-:-/! </copy_to_clipboard_license_is_premium> */"
+          # Runs inside the Pro folder: everything here comes from the free plugin
+          BEFORE_PRO_ZIP_COMMAND: rm -rf vendor languages assets Inc Libs class-copy-to-clipboard.php vite.config.mjs
+          # Runs one level above the free folder
+          BEFORE_FREE_ZIP_COMMAND: rm -rf $SLUG/vite.config.mjs
+          # Keep true: the store upload script prints the store login to the log (base64).
+          # Once that is fixed, set BASE_URL, CONSUMER_KEY, CONSUMER_SECRET, APP_USER,
+          # APP_PASSWORD, PRODUCT_ID and VARIATION_IDS here and switch to false.
+          UPLOAD_DRY_RUN: true
 
       - name: Upload PRO version zip file
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-pro
-          path: "built/${{ github.event.repository.name }}-pro.zip"
+          name: ${{ github.event.repository.name }}-pro-${{ env.VERSION }}
+          path: "built/${{ github.event.repository.name }}-pro-${{ env.VERSION }}.zip"
 
       - name: Upload FREE version zip file
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-free
-          path: "built/${{ github.event.repository.name }}-free.zip"
+          name: ${{ github.event.repository.name }}-${{ env.VERSION }}
+          path: "built/${{ github.event.repository.name }}-${{ env.VERSION }}.zip"
 
       - name: WordPress Plugin Deploy
         id: deploy
@@ -49,7 +52,7 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          BUILD_DIR: built/${{ github.event.repository.name }}-free
+          BUILD_DIR: built/${{ github.event.repository.name }}
 
       - name: WordPress.org plugin asset/readme update
         uses: 10up/action-wordpress-plugin-asset-update@stable

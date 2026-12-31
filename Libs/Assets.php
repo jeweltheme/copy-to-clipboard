@@ -78,16 +78,17 @@ if ( ! class_exists( 'Assets' ) ) {
 			// CSS Files .
 			wp_enqueue_style( 'copy-to-clipboard-admin', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-admin.css', array( 'dashicons' ), COPYTOCLIPBOARD_VER, 'all' );
 
-			// No file of its own, it only carries the data below .
-			wp_enqueue_script( 'copy-to-clipboard-admin', false, array( 'jquery' ), COPYTOCLIPBOARD_VER, true );
+			// No file of its own, it only carries the data below. Enqueue alone does not register it then .
+			wp_register_script( 'copy-to-clipboard-admin', false, array( 'jquery' ), COPYTOCLIPBOARD_VER, true );
+			wp_enqueue_script( 'copy-to-clipboard-admin' );
 			wp_localize_script(
 				'copy-to-clipboard-admin',
 				'COPYTOCLIPBOARDCORE',
 				array(
 					'admin_ajax'        => admin_url( 'admin-ajax.php' ),
 					'recommended_nonce' => wp_create_nonce( 'copy_to_clipboard_recommended_nonce' ),
-					'is_premium'        => copy_to_clipboard_license_client()->is_premium() ? true : false,
-					'is_agency'         => copy_to_clipboard_license_client()->is_plan( 'agency' ) ? true : false,
+					'is_premium'        => copy_to_clipboard_is_premium(),
+					'is_agency'         => copy_to_clipboard_is_plan( 'agency' ),
 				)
 			);
 

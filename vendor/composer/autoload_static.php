@@ -7,14 +7,12 @@ namespace Composer\Autoload;
 class ComposerStaticInitced562d6c0f7e2cdd2f88dddfde1d6dc
 {
     public static $files = array (
-        '9d216ca19f8baa1b053aa8c7c1172e15' => __DIR__ . '/../..' . '/Libs/License/manager.php',
         'd5084d2cb7ff84787a2db3401760368b' => __DIR__ . '/../..' . '/Inc/functions.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'C' => 
         array (
-            'COPYTOCLIPBOARD\\Libs\\License\\' => 29,
             'COPYTOCLIPBOARD\\Libs\\' => 21,
             'COPYTOCLIPBOARD\\Inc\\Admin\\' => 26,
             'COPYTOCLIPBOARD\\Inc\\' => 20,
@@ -22,10 +20,6 @@ class ComposerStaticInitced562d6c0f7e2cdd2f88dddfde1d6dc
     );
 
     public static $prefixDirsPsr4 = array (
-        'COPYTOCLIPBOARD\\Libs\\License\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Libs/License',
-        ),
         'COPYTOCLIPBOARD\\Libs\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Libs',

@@ -1,5 +1,5 @@
 <?php
-namespace COPYTOCLIPBOARD\Libs\License;
+namespace COPYTOCLIPBOARD\Pro\License;
 
 use COPYTOCLIPBOARD\Libs\Helper;
 /*
@@ -122,18 +122,13 @@ if ( ! class_exists( 'Client' ) ) {
 			if ( $this->no_product_id ) {
 				$this->data_key = strtolower( str_ireplace( array( ' ', '_', '&', '?', '-' ), '_', $product_id ) );
 			} else {
-				$this->data_key = str_replace( '-', '_', COPYTOCLIPBOARD_SLUG ) . '_' . strtolower( str_ireplace( array( ' ', '_', '&', '?', '-' ), '_', $product_id ) );
+				$this->data_key = str_replace( '-', '_', COPYTOCLIPBOARD_PRO_SLUG ) . '_' . strtolower( str_ireplace( array( ' ', '_', '&', '?', '-' ), '_', $product_id ) );
 			}
 			$this->wc_am_activated_key = $this->data_key . '_activated';
 
 			if ( is_admin() ) {
-				if ( ! empty( $this->plugin_or_theme ) && 'theme' === $this->plugin_or_theme ) {
-					add_action( 'admin_init', array( $this, 'activation' ) );
-				}
-
-				if ( ! empty( $this->plugin_or_theme ) && 'plugin' === $this->plugin_or_theme ) {
-					register_activation_hook( $this->file, array( $this, 'activation' ) );
-				}
+				// Not on plugin activation: the client only starts once the free plugin is loaded.
+				add_action( 'admin_init', array( $this, 'activation' ) );
 
 				add_action( 'admin_menu', array( $this, 'register_menu' ), 99 );
 				add_action( 'admin_init', array( $this, 'load_settings' ) );
@@ -153,10 +148,11 @@ if ( ! class_exists( 'Client' ) ) {
 				$this->wc_am_activation_tab_key          = $this->data_key . '_dashboard';
 				$this->wc_am_deactivation_tab_key        = $this->data_key . '_deactivation';
 				$this->wc_am_auto_update_key             = $this->data_key . '_auto_update';
-				$this->wc_am_settings_title              = sprintf( __( '%s', 'copy-to-clipboard' ), ! empty( $this->menu['page_title'] ) ? $this->menu['page_title'] : $this->software_title . ' API Key Activation', 'copy-to-clipboard' );
-				$this->wc_am_settings_menu_title         = sprintf( __( '%s', 'copy-to-clipboard' ), ! empty( $this->menu['menu_title'] ) ? $this->menu['menu_title'] : $this->software_title . ' Activation', 'copy-to-clipboard' );
-				$this->wc_am_menu_tab_activation_title   = esc_html__( 'API Key Activation', 'copy-to-clipboard' );
-				$this->wc_am_menu_tab_deactivation_title = esc_html__( 'API Key Deactivation', 'copy-to-clipboard' );
+				// Runs before init, so nothing is translated here. Loader::register_menu() does.
+				$this->wc_am_settings_title              = $this->software_title . ' API Key Activation';
+				$this->wc_am_settings_menu_title         = $this->software_title . ' Activation';
+				$this->wc_am_menu_tab_activation_title   = 'API Key Activation';
+				$this->wc_am_menu_tab_deactivation_title = 'API Key Deactivation';
 
 				/*
 				 * Set all software update data here
@@ -1261,9 +1257,15 @@ if ( ! class_exists( 'Client' ) ) {
 				'object'       => $this->wc_am_domain,
 			);
 
-			$response = unserialize( $this->send_query( $args ) );
+			$body     = (string) $this->send_query( $args );
+			$response = json_decode( $body );
 
-			if ( isset( $response ) && is_object( $response ) && false !== $response ) {
+			if ( ! is_object( $response ) ) {
+				// Older API versions answer serialized, never create other classes from it.
+				$response = @unserialize( $body, array( 'allowed_classes' => array( 'stdClass' ) ) );
+			}
+
+			if ( is_object( $response ) ) {
 				return $response;
 			}
 

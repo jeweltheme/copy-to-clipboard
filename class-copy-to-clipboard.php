@@ -164,23 +164,6 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		}
 
 		/**
-		* Deactivate Pro Plugin if it's not already active
-		*
-		* @author Jewel Theme <support@jeweltheme.com>
-		*/
-		public static function copy_to_clipboard_activation_hook() {
-			if ( copy_to_clipboard_license_client()->is_free_plan() ) {
-				$plugin = 'copy-to-clipboard-pro/copy-to-clipboard-pro.php';
-			} else {
-				$plugin = 'copy-to-clipboard/copy-to-clipboard.php';
-			}
-			if ( is_plugin_active( $plugin ) ) {
-				deactivate_plugins( $plugin );
-			}
-		}
-
-
-		/**
 		 * Returns the singleton instance of the class.
 		 */
 		public static function get_instance() {

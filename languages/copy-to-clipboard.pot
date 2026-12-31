@@ -6,13 +6,25 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31 05:17+0000\n"
+"POT-Creation-Date: 2026-12-31 05:33+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../class-copy-to-clipboard-pro.php:70
+msgid "Install Copy to Clipboard"
+msgstr ""
+
+#: ../class-copy-to-clipboard-pro.php:66
+msgid "Activate Copy to Clipboard"
+msgstr ""
+
+#: ../class-copy-to-clipboard-pro.php:79
+msgid "Copy to Clipboard Pro needs the free Copy to Clipboard plugin to be installed and active."
+msgstr ""
 
 #: ../copy-to-clipboard.php:22
 msgid "You can't access this page"
@@ -230,7 +242,7 @@ msgstr ""
 msgid "Activate"
 msgstr ""
 
-#: ../Libs/Recommended.php:250, ../Libs/License/Client.php:668, ../Libs/License/Loader.php:503
+#: ../Libs/Recommended.php:250, ../Pro/License/Client.php:664, ../Pro/License/Loader.php:510
 msgid "Activated"
 msgstr ""
 
@@ -274,186 +286,182 @@ msgstr ""
 msgid "Install success"
 msgstr ""
 
-#: ../Libs/License/Client.php:156, ../Libs/License/Client.php:157, ../Libs/License/Client.php:268, ../Libs/License/Client.php:269
+#: ../Pro/License/Client.php:264, ../Pro/License/Client.php:265
 msgid "%s"
 msgstr ""
 
-#: ../Libs/License/Client.php:158, ../Libs/License/Client.php:623
-msgid "API Key Activation"
-msgstr ""
-
-#: ../Libs/License/Client.php:159
-msgid "API Key Deactivation"
-msgstr ""
-
-#: ../Libs/License/Client.php:393
+#: ../Pro/License/Client.php:389
 msgid "Auto-updates unavailable."
 msgstr ""
 
-#: ../Libs/License/Client.php:414
+#: ../Pro/License/Client.php:410
 msgid "Enable auto-updates"
 msgstr ""
 
-#: ../Libs/License/Client.php:410
+#: ../Pro/License/Client.php:406
 msgid "Disable auto-updates"
 msgstr ""
 
-#: ../Libs/License/Client.php:404
+#: ../Pro/License/Client.php:400
 msgid "Auto-updates disabled"
 msgstr ""
 
-#: ../Libs/License/Client.php:402
+#: ../Pro/License/Client.php:398
 msgid "Auto-updates enabled"
 msgstr ""
 
-#: ../Libs/License/Client.php:517
+#: ../Pro/License/Client.php:513
 msgid "The API Key could not be deactivated. Use the API Key Deactivation tab to manually deactivate the API Key before activating a new API Key. If all else fails, go to Plugins, then deactivate and reactivate this plugin, or if a theme change themes, then change back to this theme, then go to the Settings for this plugin/theme and enter the API Key information again to activate it. Also check the My Account dashboard to see if the API Key for this site was still active before the error message was displayed."
 msgstr ""
 
-#: ../Libs/License/Client.php:544, ../Libs/License/Loader.php:412
+#: ../Pro/License/Client.php:540, ../Pro/License/Loader.php:412
 msgid "The <strong>%1$s</strong> API Key has not been activated, so the %2$s is inactive! %3$sClick here%4$s to activate <strong>%5$s</strong>."
 msgstr ""
 
-#: ../Libs/License/Client.php:562
+#: ../Pro/License/Client.php:558
 msgid "<b>Warning!</b> You're blocking external requests which means you won't be able to get %1$s updates. Please add %2$s to %3$s."
 msgstr ""
 
-#: ../Libs/License/Client.php:602, ../Libs/License/Client.php:598
+#: ../Pro/License/Client.php:598, ../Pro/License/Client.php:594
 msgid "Save Changes"
 msgstr ""
 
-#: ../Libs/License/Client.php:624
+#: ../Pro/License/Client.php:619
+msgid "API Key Activation"
+msgstr ""
+
+#: ../Pro/License/Client.php:620
 msgid "API Key"
 msgstr ""
 
-#: ../Libs/License/Client.php:630, ../Libs/License/Loader.php:359, ../Libs/License/Loader.php:730
+#: ../Pro/License/Client.php:626, ../Pro/License/Loader.php:359, ../Pro/License/Loader.php:743
 msgid "Product ID"
 msgstr ""
 
-#: ../Libs/License/Client.php:642
+#: ../Pro/License/Client.php:638
 msgid "API Key Status"
 msgstr ""
 
-#: ../Libs/License/Client.php:643
+#: ../Pro/License/Client.php:639
 msgid "Activation Info"
 msgstr ""
 
-#: ../Libs/License/Client.php:647
+#: ../Pro/License/Client.php:643
 msgid "API Deactivation"
 msgstr ""
 
-#: ../Libs/License/Client.php:648
+#: ../Pro/License/Client.php:644
 msgid "Deactivate API Key"
 msgstr ""
 
-#: ../Libs/License/Client.php:673
+#: ../Pro/License/Client.php:669
 msgid "Deactivated"
 msgstr ""
 
-#: ../Libs/License/Client.php:754
+#: ../Pro/License/Client.php:750
 msgid "Previous activation attempt errors:"
 msgstr ""
 
-#: ../Libs/License/Client.php:881
+#: ../Pro/License/Client.php:877
 msgid "The API Key activation could not be completed due to an error on the store server or your server. See the Activation Error section below for details. The activation results were empty."
 msgstr ""
 
-#: ../Libs/License/Client.php:865, ../Libs/License/Loader.php:502
+#: ../Pro/License/Client.php:861, ../Pro/License/Loader.php:509
 msgid "%s activated. "
 msgstr ""
 
-#: ../Libs/License/Client.php:872
+#: ../Pro/License/Client.php:868
 msgid "Connection failed to the License Key API server. See the Activation Error section below for details. There may be a problem on your server preventing outgoing requests, or the store is blocking your request to activate the plugin/theme."
 msgstr ""
 
-#: ../Libs/License/Client.php:926
+#: ../Pro/License/Client.php:922
 msgid "The API Key activation could not be completed due to an unknown error possibly on the store server The activation results were empty."
 msgstr ""
 
-#: ../Libs/License/Client.php:915
+#: ../Pro/License/Client.php:911
 msgid "API Key deactivated. "
 msgstr ""
 
-#: ../Libs/License/Client.php:965
+#: ../Pro/License/Client.php:961
 msgid "Deactivates an API Key so it can be used on another blog."
 msgstr ""
 
-#: ../Libs/License/Client.php:989, ../Libs/License/Client.php:1036
+#: ../Pro/License/Client.php:985, ../Pro/License/Client.php:1032
 msgid "The API Key is missing from the deactivation request."
 msgstr ""
 
-#: ../Libs/License/Loader.php:349, ../Libs/License/Loader.php:720
-msgid "License Key Activation"
+#: ../Pro/License/Loader.php:252
+msgid "License Activation"
 msgstr ""
 
-#: ../Libs/License/Loader.php:354, ../Libs/License/Loader.php:331, ../Libs/License/Loader.php:725, ../Libs/License/Loader.php:702
-msgid "License Key"
-msgstr ""
-
-#: ../Libs/License/Loader.php:364, ../Libs/License/Loader.php:335, ../Libs/License/Loader.php:735, ../Libs/License/Loader.php:706
-msgid "License Status"
-msgstr ""
-
-#: ../Libs/License/Loader.php:371, ../Libs/License/Loader.php:614, ../Libs/License/Loader.php:742
-msgid "Activate License"
-msgstr ""
-
-#: ../Libs/License/Loader.php:322
-msgid "License Key Deactivation"
-msgstr ""
-
-#: ../Libs/License/Loader.php:325
-msgid "Deactivates an License Key Key so it can be used on another blog."
-msgstr ""
-
-#: ../Libs/License/Loader.php:342, ../Libs/License/Loader.php:612, ../Libs/License/Loader.php:713
-msgid "Deactivate License"
-msgstr ""
-
-#: ../Libs/License/Loader.php:442
-msgid "Oops! Security nonce is invalid."
-msgstr ""
-
-#: ../Libs/License/Loader.php:528, ../Libs/License/Loader.php:587
-msgid "The License Key activation could not be commpleted due to an unknown error possibly on the store server The activation results were empty."
-msgstr ""
-
-#: ../Libs/License/Loader.php:512
-msgid "Connection failed to the License Key API server. Try again later. There may be a problem on your server preventing outgoing requests, or the store is blocking your request to activate the plugin/theme."
-msgstr ""
-
-#: ../Libs/License/Loader.php:536
-msgid "License or Product ID is invalid."
-msgstr ""
-
-#: ../Libs/License/Loader.php:553
-msgid "The License Key is missing from the deactivation request."
-msgstr ""
-
-#: ../Libs/License/Loader.php:572
-msgid "License Key deactivated. "
-msgstr ""
-
-#: ../Libs/License/Loader.php:596
-msgid "The License Key is already deactivated."
-msgstr ""
-
-#: ../Libs/License/Loader.php:614, ../Libs/License/Loader.php:612
-msgid "Settings"
-msgstr ""
-
-#: ../Libs/License/Loader.php:693
-msgid "License Deactivation"
-msgstr ""
-
-#: ../Libs/License/Loader.php:696
-msgid "Deactivates an License Key so it can be used on another blog."
-msgstr ""
-
-#: ../Libs/License/manager.php:35
+#: ../Pro/License/Loader.php:253
 msgid "License"
 msgstr ""
 
-#: ../Libs/License/manager.php:36
-msgid "License Activation"
+#: ../Pro/License/Loader.php:349, ../Pro/License/Loader.php:733
+msgid "License Key Activation"
+msgstr ""
+
+#: ../Pro/License/Loader.php:354, ../Pro/License/Loader.php:331, ../Pro/License/Loader.php:738, ../Pro/License/Loader.php:715
+msgid "License Key"
+msgstr ""
+
+#: ../Pro/License/Loader.php:364, ../Pro/License/Loader.php:335, ../Pro/License/Loader.php:748, ../Pro/License/Loader.php:719
+msgid "License Status"
+msgstr ""
+
+#: ../Pro/License/Loader.php:371, ../Pro/License/Loader.php:623, ../Pro/License/Loader.php:755
+msgid "Activate License"
+msgstr ""
+
+#: ../Pro/License/Loader.php:322
+msgid "License Key Deactivation"
+msgstr ""
+
+#: ../Pro/License/Loader.php:325
+msgid "Deactivates an License Key Key so it can be used on another blog."
+msgstr ""
+
+#: ../Pro/License/Loader.php:342, ../Pro/License/Loader.php:621, ../Pro/License/Loader.php:726
+msgid "Deactivate License"
+msgstr ""
+
+#: ../Pro/License/Loader.php:439
+msgid "Oops! Security nonce is invalid."
+msgstr ""
+
+#: ../Pro/License/Loader.php:535, ../Pro/License/Loader.php:596
+msgid "The License Key activation could not be commpleted due to an unknown error possibly on the store server The activation results were empty."
+msgstr ""
+
+#: ../Pro/License/Loader.php:519
+msgid "Connection failed to the License Key API server. Try again later. There may be a problem on your server preventing outgoing requests, or the store is blocking your request to activate the plugin/theme."
+msgstr ""
+
+#: ../Pro/License/Loader.php:543
+msgid "License or Product ID is invalid."
+msgstr ""
+
+#: ../Pro/License/Loader.php:562
+msgid "The License Key is missing from the deactivation request."
+msgstr ""
+
+#: ../Pro/License/Loader.php:581
+msgid "License Key deactivated. "
+msgstr ""
+
+#: ../Pro/License/Loader.php:605
+msgid "The License Key is already deactivated."
+msgstr ""
+
+#: ../Pro/License/Loader.php:623, ../Pro/License/Loader.php:621
+msgid "Settings"
+msgstr ""
+
+#: ../Pro/License/Loader.php:706
+msgid "License Deactivation"
+msgstr ""
+
+#: ../Pro/License/Loader.php:709
+msgid "Deactivates an License Key so it can be used on another blog."
 msgstr ""

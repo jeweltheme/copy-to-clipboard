@@ -63,7 +63,7 @@ const staticFiles = (isProduction) => ({
                 destFile: "languages/copy-to-clipboard.pot",
                 domain: "copy-to-clipboard",
                 package: "Copy to Clipboard",
-                src: ["*.php", "Inc/**/*.php", "Libs/**/*.php"],
+                src: ["*.php", "Inc/**/*.php", "Libs/**/*.php", "Pro/**/*.php"],
             });
         }
     },

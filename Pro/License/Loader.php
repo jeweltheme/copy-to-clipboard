@@ -1,7 +1,7 @@
 <?php
-namespace COPYTOCLIPBOARD\Libs\License;
+namespace COPYTOCLIPBOARD\Pro\License;
 
-use COPYTOCLIPBOARD\Libs\Helper;
+use COPYTOCLIPBOARD\Pro\Helper_Pro;
 
 /*
  * @version       1.0.2
@@ -28,7 +28,7 @@ if ( ! class_exists( 'Loader' ) ) {
 				'plugin_root'      => null,
 				'software_version' => null,
 				'software_type'    => 'plugin',
-				'api_end_point'    => Helper::api_endpoint(),
+				'api_end_point'    => Helper_Pro::license_endpoint(),
 				'text_domain'      => '',
 				'software_title'   => '',
 				'product_id'       => '',
@@ -87,7 +87,7 @@ if ( ! class_exists( 'Loader' ) ) {
 			// Fire refresh event .
 			add_action( self::get_prefixed( 'refresh_event' ), array( $this, 'refresh' ) );
 			// clear the schedule event on deactivation .
-			register_deactivation_hook( COPYTOCLIPBOARD_FILE, array( get_class( $this ), 'clear_refresh_event' ) );
+			register_deactivation_hook( COPYTOCLIPBOARD_PRO_FILE, array( get_class( $this ), 'clear_refresh_event' ) );
 			// register the schedule event.
 			if ( ! wp_next_scheduled( self::get_prefixed( 'refresh_event' ) ) ) {
 				wp_schedule_event( time(), 'daily', self::get_prefixed( 'refresh_event' ) );
@@ -249,8 +249,8 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
 		public function register_menu() {
-			$page_title = $this->wc_am_settings_title;
-			$menu_title = $this->wc_am_settings_menu_title;
+			$page_title = esc_html__( 'License Activation', 'copy-to-clipboard' );
+			$menu_title = esc_html__( 'License', 'copy-to-clipboard' );
 
 			$capability  = ! empty( $this->menu['capability'] ) ? $this->menu['capability'] : 'manage_options';
 			$menu_slug   = ! empty( $this->menu['menu_slug'] ) ? $this->menu['menu_slug'] : dirname( self::$plugin_basename ) . '-license-activation';
@@ -428,24 +428,31 @@ if ( ! class_exists( 'Loader' ) ) {
 		}
 
 		/**
-		 * License Active
-		 *
-		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * Stop an AJAX request without a valid nonce or from a user who may not manage the license
 		 */
-		public function activate_license() {
+		private function verify_request() {
 			$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
-			if ( ! wp_verify_nonce( $nonce, self::get_prefixed( 'admin-notice-nonce' ) ) ) {
+			if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $nonce, self::get_prefixed( 'admin-notice-nonce' ) ) ) {
 				wp_send_json_error(
 					array(
 						'message' => esc_html__( 'Oops! Security nonce is invalid.', 'copy-to-clipboard' ),
 					)
 				);
 			}
+		}
+
+		/**
+		 * License Active
+		 *
+		 * @return void
+		 * @author Jewel Theme <support@jeweltheme.com>
+		 */
+		public function activate_license() {
+			$this->verify_request();
 
 			// Load existing options, validate, and update with changes from input before returning .
-			$license_key                         = isset( $_REQUEST['license_key'] ) ?  $_REQUEST['license_key'] : '';
+			$license_key                         = isset( $_REQUEST['license_key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['license_key'] ) ) : '';
 			$options                             = $this->data;
 			$api_key                             = trim( $license_key );
 			$options[ $this->wc_am_api_key_key ] = $api_key;
@@ -544,6 +551,8 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
 		public function deactivate_license() {
+			$this->verify_request();
+
 			$activation_status = get_option( $this->wc_am_activated_key );
 			$api_key           = ! empty( $this->data[ $this->wc_am_api_key_key ] ) ? $this->data[ $this->wc_am_api_key_key ] : '';
 
@@ -662,6 +671,10 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
 		public function view_license_popup() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
 			$is_license_active = $this->get_api_key_status();
 			$current_api_key   = ! empty( $this->data[ $this->wc_am_api_key_key ] ) ? $this->data[ $this->wc_am_api_key_key ] : '';
 			$product_id        = empty( $this->product_id ) ? '' : $this->product_id;

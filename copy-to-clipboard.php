@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	wp_die( esc_html__( 'You can\'t access this page', 'copy-to-clipboard' ) );
 }
 
+//start_free
 $copy_to_clipboard_plugin_data = get_file_data(
 	__FILE__,
 	array(
@@ -101,9 +102,39 @@ if ( ! class_exists( '\\COPYTOCLIPBOARD\\Copy_To_Clipboard' ) ) {
 	// Instantiate Copy_To_Clipboard Class.
 	include_once COPYTOCLIPBOARD_DIR . '/class-copy-to-clipboard.php';
 }
+//end_free
 
-// Activation and Deactivation hooks.
-if ( class_exists( '\\COPYTOCLIPBOARD\\Copy_To_Clipboard' ) ) {
-	register_activation_hook( COPYTOCLIPBOARD_FILE, array( '\\COPYTOCLIPBOARD\\Copy_To_Clipboard', 'copy_to_clipboard_activation_hook' ) );
-	// register_deactivation_hook( COPYTOCLIPBOARD_FILE, array( '\\COPYTOCLIPBOARD\\Copy_To_Clipboard', 'copy_to_clipboard_deactivation_hook' ) );
+//start_pro
+$copy_to_clipboard_pro_plugin_data = get_file_data(
+	__FILE__,
+	array(
+		'Version'     => 'Version',
+		'Plugin Name' => 'Plugin Name',
+	),
+	false
+);
+
+if ( ! defined( 'COPYTOCLIPBOARD_PRO' ) ) {
+	define( 'COPYTOCLIPBOARD_PRO', $copy_to_clipboard_pro_plugin_data['Plugin Name'] );
 }
+
+if ( ! defined( 'COPYTOCLIPBOARD_PRO_VER' ) ) {
+	define( 'COPYTOCLIPBOARD_PRO_VER', $copy_to_clipboard_pro_plugin_data['Version'] );
+}
+
+if ( ! defined( 'COPYTOCLIPBOARD_PRO_FILE' ) ) {
+	define( 'COPYTOCLIPBOARD_PRO_FILE', __FILE__ );
+}
+
+if ( ! defined( 'COPYTOCLIPBOARD_PRO_SLUG' ) ) {
+	define( 'COPYTOCLIPBOARD_PRO_SLUG', dirname( plugin_basename( __FILE__ ) ) );
+}
+
+if ( ! defined( 'COPYTOCLIPBOARD_PRO_DIR' ) ) {
+	define( 'COPYTOCLIPBOARD_PRO_DIR', plugin_dir_path( __FILE__ ) );
+}
+
+if ( ! class_exists( '\\COPYTOCLIPBOARD\\Pro\\Copy_To_Clipboard_Pro' ) ) {
+	require_once COPYTOCLIPBOARD_PRO_DIR . 'class-copy-to-clipboard-pro.php';
+}
+//end_pro

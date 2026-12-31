@@ -4,11 +4,9 @@
         "psr-4": {
             "COPYTOCLIPBOARD\\Inc\\": "Inc/",
             "COPYTOCLIPBOARD\\Inc\\Admin\\": "Inc/Admin",
-            "COPYTOCLIPBOARD\\Libs\\": "Libs/",
-            "COPYTOCLIPBOARD\\Libs\\License\\": "Libs/License/"
+            "COPYTOCLIPBOARD\\Libs\\": "Libs/"
         },
         "files": [
-            "Libs/License/manager.php",
             "Inc/functions.php"
         ]
     },
