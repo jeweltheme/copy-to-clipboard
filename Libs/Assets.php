@@ -86,7 +86,6 @@ if ( ! class_exists( 'Assets' ) ) {
 				'COPYTOCLIPBOARDCORE',
 				array(
 					'admin_ajax'        => admin_url( 'admin-ajax.php' ),
-					'recommended_nonce' => wp_create_nonce( 'copy_to_clipboard_recommended_nonce' ),
 					'is_premium'        => copy_to_clipboard_is_premium(),
 					'is_agency'         => copy_to_clipboard_is_plan( 'agency' ),
 				)

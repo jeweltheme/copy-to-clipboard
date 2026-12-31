@@ -1,6 +1,5 @@
 @use "../common/variables" as *;
 
-/* Recommended */
 /* Review */
 /* Popup */
 /* Subscribe form */
@@ -27,70 +26,6 @@
 
     #plugin-information-scrollable {
         height: calc(100% - 65px) !important;
-    }
-
-    .copy-to-clipboard-recommended-wrapper {
-        .mr-0 {
-            margin: 0 !important;
-        }
-
-        .plugin-card {
-            .name {
-                margin-left: 148px;
-                margin-right: inherit !important;
-            }
-
-            .desc {
-                margin-left: 148px;
-                margin-right: inherit !important;
-            }
-        }
-
-        .button {
-            &:not(.update-now).updating-message {
-                &:before {
-                    margin: 6px 10px 0px -3px !important;
-                }
-            }
-
-            &:not(.update-now).updated-message {
-                &:before {
-                    margin: 6px 10px 0px -3px !important;
-                }
-            }
-
-            &:not(.update-now).installed {
-                &:before {
-                    margin: 6px 10px 0px -3px !important;
-                }
-            }
-
-            &:not(.update-now).installing {
-                &:before {
-                    margin: 6px 10px 0px -3px !important;
-                }
-            }
-        }
-
-        .plugin-status-active {
-            color: $admin_color;
-        }
-
-        .plugin-status-inactive {
-            color: $admin_plg_status_color;
-        }
-
-        .plugin-status-not-install {
-            color: $admin_plg_status_not_install_color;
-        }
-
-        .plugin-status {
-            line-height: 34px;
-        }
-
-        .hide {
-            display: none;
-        }
     }
 
     #wpbody-content {
