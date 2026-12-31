@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31 11:02+0000\n"
+"POT-Creation-Date: 2026-12-31 11:13+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -26,8 +26,16 @@ msgstr ""
 msgid "Copy to Clipboard Pro needs the free Copy to Clipboard plugin to be installed and active."
 msgstr ""
 
-#: ../copy-to-clipboard.php:22, ../Pro/Analytics.php:279
+#: ../copy-to-clipboard.php:22, ../Inc/Classes/Notifications/Subscribe.php:42, ../Inc/Classes/Notifications/What_We_Collect.php:43, ../Pro/Analytics.php:279
 msgid "You can't access this page"
+msgstr ""
+
+#: ../Inc/functions.php:89
+msgid "Activate your license"
+msgstr ""
+
+#: ../Inc/functions.php:92
+msgid "See the Pro add-on"
 msgstr ""
 
 #: ../Inc/Classes/Admin_Menu.php:29, ../Inc/Classes/Admin_Menu.php:41, ../Inc/Classes/Admin_Menu.php:51
@@ -42,99 +50,77 @@ msgstr ""
 msgid "Builder"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:86
+#: ../Inc/Classes/Feedback.php:85
 msgid "I no longer need the plugin"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:90
+#: ../Inc/Classes/Feedback.php:89
 msgid "I found a better plugin"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:91
+#: ../Inc/Classes/Feedback.php:90
 msgid "Please share which plugin"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:94
+#: ../Inc/Classes/Feedback.php:93
 msgid "I couldn't get the plugin to work"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:98
+#: ../Inc/Classes/Feedback.php:97
 msgid "It's a temporary deactivation"
 msgstr ""
 
+#. translators: %1$s: plugin name
 #: ../Inc/Classes/Feedback.php:102
 msgid "I have %1$s Pro"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:104
+#. translators: %1$s: plugin name
+#: ../Inc/Classes/Feedback.php:105
 msgid "Wait! Don't deactivate %1$s. You have to activate both %1$s and %1$s Pro in order for the plugin to work."
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:107
+#: ../Inc/Classes/Feedback.php:108
 msgid "I need better design and presets"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:108
+#: ../Inc/Classes/Feedback.php:109
 msgid "Let us know your thoughts"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:111
+#: ../Inc/Classes/Feedback.php:112
 msgid "Other"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:112
+#: ../Inc/Classes/Feedback.php:113
 msgid "Please share the reason"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:133
+#: ../Inc/Classes/Feedback.php:134
 msgid "- Feedback"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:137
+#: ../Inc/Classes/Feedback.php:138
 msgid "If you have a moment, please share why you are deactivating"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:151
+#: ../Inc/Classes/Feedback.php:139
+msgid "Submitting sends your answer, name and email address to Jewel Theme."
+msgstr ""
+
+#: ../Inc/Classes/Feedback.php:140, ../Inc/Classes/Notifications/Subscribe.php:123
+msgid "Privacy Policy"
+msgstr ""
+
+#: ../Inc/Classes/Feedback.php:154
 msgid "Submit &amp; Deactivate"
 msgstr ""
 
-#: ../Inc/Classes/Feedback.php:152
+#: ../Inc/Classes/Feedback.php:155
 msgid "Skip & Deactivate"
 msgstr ""
 
-#: ../Inc/Classes/Pro_Upgrade.php:61
-msgid "copy-to-clipboard News & Updates"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:167, ../Inc/Classes/Pro_Upgrade.php:176, ../Inc/Classes/Pro_Upgrade.php:185
-msgid "(opens in a new window)"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:435
-msgid "Notice:"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:438
-msgid "Offer Ends In"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:442, ../Inc/Classes/Notifications/Notifications.php:176
-msgid "Days"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:447, ../Inc/Classes/Notifications/Notifications.php:181
-msgid "Hours"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:452, ../Inc/Classes/Notifications/Notifications.php:186
-msgid "Minutes"
-msgstr ""
-
-#: ../Inc/Classes/Pro_Upgrade.php:457, ../Inc/Classes/Notifications/Notifications.php:191
-msgid "Seconds"
-msgstr ""
-
-#: ../Inc/Classes/Settings.php:33, ../Inc/Classes/Settings.php:97
+#: ../Inc/Classes/Settings.php:33, ../Inc/Classes/Settings.php:130
 msgid "Copy to Clipboard Settings"
 msgstr ""
 
@@ -166,24 +152,44 @@ msgstr ""
 msgid "Add a copy button to quotes"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:107
-msgid "Copy to Clipboard Pro"
+#: ../Inc/Classes/Settings.php:89, ../Inc/Classes/Settings.php:90, ../Pro/Selectors.php:52
+msgid "Other elements"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:108
-msgid "Automatic buttons on any element, by CSS selector and post type"
+#: ../Inc/Classes/Settings.php:90
+msgid "Add buttons to any element by CSS selector."
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:109
-msgid "Coupons: hide the code until it is copied and open the shop at the same time"
+#: ../Inc/Classes/Settings.php:92, ../Pro/Selectors.php:53, ../Pro/Selectors.php:74
+msgid "Show only on"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:110
-msgid "Analytics: see which texts get copied and on which page, with CSV export"
+#: ../Inc/Classes/Settings.php:93
+msgid "Posts"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:111
-msgid "See Pro"
+#: ../Inc/Classes/Settings.php:93
+msgid "Pages"
+msgstr ""
+
+#: ../Inc/Classes/Settings.php:93
+msgid "Choose the post types that get automatic buttons."
+msgstr ""
+
+#: ../Inc/Classes/Settings.php:95, ../Pro/Analytics.php:224
+msgid "Analytics"
+msgstr ""
+
+#: ../Inc/Classes/Settings.php:96
+msgid "Count which texts are copied and on which page, with CSV export"
+msgstr ""
+
+#: ../Inc/Classes/Settings.php:103
+msgid "Pro"
+msgstr ""
+
+#: ../Inc/Classes/Settings.php:141
+msgid "Options marked \"Pro\" are part of Copy to Clipboard Pro, a separate add-on. It also has coupons that stay hidden until they are copied."
 msgstr ""
 
 #: ../Inc/Classes/Shortcode.php:36
@@ -202,28 +208,28 @@ msgstr ""
 msgid "Text to copy"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Ask_For_Rating.php:22, ../Inc/Classes/Notifications/Subscribe.php:92, ../Inc/Classes/Notifications/What_We_Collect.php:64, ../Inc/Classes/Notifications/What_We_Collect.php:88
+#: ../Inc/Classes/Notifications/Ask_For_Rating.php:27, ../Inc/Classes/Notifications/Subscribe.php:92, ../Inc/Classes/Notifications/What_We_Collect.php:69, ../Inc/Classes/Notifications/What_We_Collect.php:95
 msgid "copy-to-clipboard"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Ask_For_Rating.php:23
+#: ../Inc/Classes/Notifications/Ask_For_Rating.php:28
 msgid "A positive rating will keep us motivated to continue supporting and improving this free plugin, and will help spread its popularity.<br> Your help is greatly appreciated!"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Ask_For_Rating.php:44, ../Inc/Classes/Notifications/Subscribe.php:140
+#: ../Inc/Classes/Notifications/Ask_For_Rating.php:49, ../Inc/Classes/Notifications/Subscribe.php:149
 msgid "Rate Now"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Ask_For_Rating.php:47, ../Inc/Classes/Notifications/Subscribe.php:143
+#: ../Inc/Classes/Notifications/Ask_For_Rating.php:52, ../Inc/Classes/Notifications/Subscribe.php:152
 msgid "Later"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Ask_For_Rating.php:50, ../Inc/Classes/Notifications/Subscribe.php:146
+#: ../Inc/Classes/Notifications/Ask_For_Rating.php:55, ../Inc/Classes/Notifications/Subscribe.php:155
 msgid "I already did"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/Notifications.php:172
-msgid "Deal Ends In"
+#: ../Inc/Classes/Notifications/Subscribe.php:49
+msgid "Please enter a valid email address."
 msgstr ""
 
 #: ../Inc/Classes/Notifications/Subscribe.php:106
@@ -234,23 +240,30 @@ msgstr ""
 msgid "Get Discount"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/What_We_Collect.php:74
+#. translators: %s: link to the privacy policy
+#: ../Inc/Classes/Notifications/Subscribe.php:122
+msgid "Your name and email address are sent to Jewel Theme. %s"
+msgstr ""
+
+#: ../Inc/Classes/Notifications/What_We_Collect.php:79
 msgid "what we collect"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/What_We_Collect.php:87
-msgid "Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information."
-msgstr ""
-
+#. translators: %1$s: plugin name
 #: ../Inc/Classes/Notifications/What_We_Collect.php:94
-msgid "Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Number of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address etc. No sensitive data is tracked. Learn more about our <a href=\"%1$s\" target=\"_blank\">Privacy Policy</a>, how we handle and collects your data."
+msgid "Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect diagnostic data and usage information."
 msgstr ""
 
-#: ../Inc/Classes/Notifications/What_We_Collect.php:120
+#. translators: %1$s: URL of the privacy policy
+#: ../Inc/Classes/Notifications/What_We_Collect.php:105
+msgid "Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Theme and list of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address. It is sent once to Jewel Theme. The IP address is looked up at icanhazip.com. Learn more about our <a href=\"%1$s\" target=\"_blank\">Privacy Policy</a>, how we handle and collects your data."
+msgstr ""
+
+#: ../Inc/Classes/Notifications/What_We_Collect.php:133
 msgid "Allow"
 msgstr ""
 
-#: ../Inc/Classes/Notifications/What_We_Collect.php:123
+#: ../Inc/Classes/Notifications/What_We_Collect.php:136
 msgid "No Thanks"
 msgstr ""
 
@@ -260,10 +273,6 @@ msgstr ""
 
 #: ../Pro/Analytics.php:223, ../Pro/Analytics.php:255
 msgid "Copy Analytics"
-msgstr ""
-
-#: ../Pro/Analytics.php:224
-msgid "Analytics"
 msgstr ""
 
 #: ../Pro/Analytics.php:239
@@ -293,14 +302,6 @@ msgstr ""
 
 #: ../Pro/Analytics.php:262
 msgid "Nothing has been copied yet."
-msgstr ""
-
-#: ../Pro/Selectors.php:52
-msgid "Other elements"
-msgstr ""
-
-#: ../Pro/Selectors.php:53, ../Pro/Selectors.php:74
-msgid "Show only on"
 msgstr ""
 
 #: ../Pro/Selectors.php:64

@@ -103,40 +103,6 @@ if ( ! class_exists( 'Helper' ) ) {
 		}
 
 		/**
-		 * Get Merged Data
-		 *
-		 * @param [type] $data .
-		 * @param string $start_date .
-		 * @param string $end_data .
-		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
-		 */
-		public static function get_merged_data( $data, $start_date = '', $end_data = '' ) {
-			$_data = shortcode_atts(
-				array(
-					'image_url'        => COPYTOCLIPBOARD_IMAGES . '/promo-image.png',
-					'start_date'       => $start_date,
-					'end_date'         => $end_data,
-					'counter_time'     => '',
-					'is_campaign'      => 'false',
-					'button_text'      => 'Get Premium',
-					'button_url'       => 'https://jeweltheme.com',
-					'btn_color'        => '#CC22FF',
-					'notice'           => '',
-					'notice_timestamp' => '',
-				),
-				$data
-			);
-
-			if ( empty( $_data['image_url'] ) ) {
-				$_data['image_url'] = COPYTOCLIPBOARD_IMAGES . '/promo-image.png';
-			}
-
-			return $_data;
-		}
-
-
-		/**
 		 * wp_kses attributes map
 		 *
 		 * @param array $attrs .

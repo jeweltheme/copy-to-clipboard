@@ -3,9 +3,8 @@ import { TextControl, ToggleControl } from "@wordpress/components";
 import { addFilter } from "@wordpress/hooks";
 import { __ } from "@wordpress/i18n";
 
-addFilter("copyToClipboard.controls", "copy-to-clipboard-pro", (controls, { attributes, setAttributes }) => (
+addFilter("copyToClipboard.controls", "copy-to-clipboard-pro", (preview, { attributes, setAttributes }) => (
     <>
-        {controls}
         <TextControl
             type="url"
             label={__("Link to open after copying", "copy-to-clipboard")}

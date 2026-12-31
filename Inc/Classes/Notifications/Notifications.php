@@ -35,7 +35,6 @@ class Notifications {
 		add_action( 'admin_notices', array( $this, 'setup_notifications' ) );
 
 		add_action( 'copy_to_clipboard_display_notice', array( $this, 'display_notice' ), 10, 2 );
-		add_action( 'copy_to_clipboard_display_popup', array( $this, 'display_popup' ), 10, 2 );
 
 		add_action( 'wp_ajax_copy_to_clipboard_notification_action', array( $this, 'notification_action' ) );
 	}
@@ -47,6 +46,9 @@ class Notifications {
 	 */
 	public function notification_action() {
 		check_ajax_referer( 'copy_to_clipboard_notification_nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$action_type       = ! empty( $_REQUEST['action_type'] ) ? sanitize_key( $_REQUEST['action_type'] ) : '';
 		$notification_type = ! empty( $_REQUEST['notification_type'] ) ? sanitize_key( $_REQUEST['notification_type'] ) : '';
@@ -118,8 +120,10 @@ class Notifications {
 	 * @author Jewel Theme <support@jeweltheme.com>
 	 */
 	public function setup_notifications() {
-		$this->setup_notifications_by_type( 'notice' );
-		$this->setup_notifications_by_type( 'popup' );
+		// They are about the plugin as a whole, other users cannot act on them.
+		if ( current_user_can( 'manage_options' ) ) {
+			$this->setup_notifications_by_type( 'notice' );
+		}
 	}
 
 
@@ -139,93 +143,5 @@ class Notifications {
 		$notice->notice_footer();
 
 		$notice->core_script( $trigger_time );
-	}
-
-	/**
-	 * Display Popup
-	 *
-	 * @param [type] $popup .
-	 * @param [type] $trigger_time .
-	 *
-	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
-	 */
-	public function display_popup( $popup, $trigger_time ) {
-		$image_url = $popup->get_content( 'image_url' );
-
-		?>
-
-		<div class="copy-to-clipboard-popup" id="copy-to-clipboard-popup" data-plugin="<?php echo esc_attr( $this->slug ); ?>" tabindex="1">
-
-			<div class="copy-to-clipboard-popup-overlay"></div>
-
-			<div class="copy-to-clipboard-popup-modal" style="background-image: url('<?php echo esc_url( $image_url ); ?>'); --copy-to-clipboard-popup-color: <?php echo esc_attr( $popup->get_content( 'btn_color' ) ); ?>;">
-
-				<!-- close  -->
-				<div class="copy-to-clipboard-popup-modal-close popup-dismiss">×</div>
-
-				<!-- content section  -->
-				<div class="copy-to-clipboard-popup-modal-footer">
-
-					<!-- countdown  -->
-					<div class="copy-to-clipboard-popup-countdown" style="display: none;">
-						<span class="copy-to-clipboard-popup-countdown-text"><?php echo esc_html__( 'Deal Ends In', 'copy-to-clipboard' ); ?></span>
-						<div class="copy-to-clipboard-popup-countdown-time">
-							<div>
-								<span data-counter="days">00</span>
-								<span><?php echo esc_html__( 'Days', 'copy-to-clipboard' ); ?></span>
-							</div>
-							<span>:</span>
-							<div>
-								<span data-counter="hours">00</span>
-								<span><?php echo esc_html__( 'Hours', 'copy-to-clipboard' ); ?></span>
-							</div>
-							<span>:</span>
-							<div>
-								<span data-counter="minutes">00</span>
-								<span><?php echo esc_html__( 'Minutes', 'copy-to-clipboard' ); ?></span>
-							</div>
-							<span>:</span>
-							<div>
-								<span data-counter="seconds">00</span>
-								<span><?php echo esc_html__( 'Seconds', 'copy-to-clipboard' ); ?></span>
-							</div>
-						</div>
-					</div>
-
-					<!-- button  -->
-					<a class="copy-to-clipboard-popup-button" target="_blank" href="<?php echo esc_url( $popup->get_content( 'button_url' ) ); ?>"><?php echo esc_html( $popup->get_content( 'button_text' ) ); ?></a>
-				</div>
-			</div>
-		</div>
-
-		<script>
-			function copy_to_clipboard_popup_action(evt, $this, $action_type) {
-
-				evt.preventDefault();
-
-				$this.closest('.copy-to-clipboard-popup').fadeOut(200);
-
-				jQuery.post('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', {
-					action: 'copy_to_clipboard_notification_action',
-					_wpnonce: '<?php echo esc_js( wp_create_nonce( 'copy_to_clipboard_notification_nonce' ) ); ?>',
-					action_type: $action_type,
-					notification_type: 'popup',
-					trigger_time: '<?php echo esc_attr( $trigger_time ); ?>'
-				});
-			}
-
-			// Notice Dismiss
-			jQuery('body').on('click', '.copy-to-clipboard-popup .popup-dismiss', function(evt) {
-				copy_to_clipboard_popup_action(evt, jQuery(this), 'dismiss');
-			});
-
-			// Notice Disable
-			jQuery('body').on('click', '.copy-to-clipboard-popup .popup-disable', function(evt) {
-				copy_to_clipboard_popup_action(evt, jQuery(this), 'disable');
-			});
-		</script>
-
-		<?php
 	}
 }

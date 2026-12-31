@@ -1,13 +1,9 @@
 @use "../common/variables" as *;
 
 /* Review */
-/* Popup */
 /* Subscribe form */
 /*---- badge ---*/
 /* Disable Field */
-/* Start of Overlay Upgrade Popup  */
-/* responsive  */
-/* End of Overlay Upgrade Popup  */
 .copy-to-clipboard {
     .mt0 {
         margin-top: 0;
@@ -78,147 +74,6 @@
         }
     }
 
-    .upgrade-pro-popup {
-        gap: 15px;
-        background: #fff;
-        padding: 40px !important;
-
-        .upst-body {
-            display: flex;
-
-            .content-body {
-                color: $admin_content_body;
-
-                h4 {
-                    display: flex;
-                    color: $admin_heading_color;
-                    margin-bottom: 10px;
-                    letter-spacing: 1px;
-                    gap: 10px;
-                    font-size: 22px;
-                    line-height: 32px;
-                }
-
-                h3 {
-                    color: $admin_heading_h3_color;
-                    letter-spacing: 1px;
-                    font-size: 28px;
-
-                    span {
-                        color: $admin_heading_h3_span;
-                    }
-                }
-
-                p {
-                    font-weight: normal !important;
-                    line-height: 22px !important;
-                    font-size: 16px !important;
-                }
-
-                ul {
-                    li {
-                        margin: 10px 0;
-                        line-height: 22px;
-                        padding-left: 30px;
-
-                        &:before {
-                            color: $admin_badge_color;
-                            top: 2px;
-                            left: 1px;
-                            font-size: 17px;
-                        }
-
-                        &:after {
-                            position: absolute;
-                            content: "";
-                            background: #00ba88;
-                            border-radius: 50px;
-                            width: 18px;
-                            height: 18px;
-                            top: 3px !important;
-                            left: 1px;
-                        }
-
-                        span {
-                            color: $admin_heading_h3_color !important;
-                        }
-                    }
-                }
-
-                .upgrade-btn {
-                    background: #0347ff;
-                    color: $admin_badge_color;
-                    font-size: 18px;
-                    border: 0 !important;
-                    border-radius: 7px;
-                    padding: 5px 25px;
-                }
-            }
-        }
-
-        .col {
-            &:nth-child(1) {
-                padding-right: 20px;
-                padding-top: 120px;
-
-                img {
-                    max-width: 100%;
-                }
-            }
-
-            flex-basis: 50%;
-
-            &:nth-child(2) {
-                padding-left: 20px;
-            }
-        }
-
-        ul {
-            li {
-                &:before {
-                    position: absolute;
-                    content: "\f15e";
-                    font-family: $admin_fntfamly_one;
-                    font-size: 19px;
-                    left: 0;
-                    top: 0;
-                    z-index: 1;
-                }
-
-                position: relative;
-                list-style: none;
-                padding-left: 25px;
-                position: relative;
-                list-style: none;
-                padding-left: 25px;
-            }
-        }
-
-        .upst-footer {
-            ul {
-                display: flex;
-                padding-top: 60px;
-                width: 70%;
-                margin: 0 auto;
-                justify-content: space-between;
-
-                li {
-                    a {
-                        color: $admin_content_body !important;
-
-                        &:hover {
-                            color: $admin_footer_hover !important;
-                        }
-                    }
-
-                    &:before {
-                        font-size: 22px;
-                        color: $admin_color;
-                    }
-                }
-            }
-        }
-    }
 
     .copy-to-clipboard-notice-plugin-popup {
         .copy-to-clipboard-notice-dismiss {
@@ -236,19 +91,6 @@
         }
     }
 
-    body.copy-to-clipboard-popup-overlay {
-        position: relative;
-        height: auto;
-
-        &:before {
-            position: absolute;
-            content: "";
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 9999;
-        }
-    }
 
     .copy-to-clipboard-notice-subscribe {
         img {
@@ -282,10 +124,20 @@
     }
 
     .copy-to-clipboard-badge-pro {
-        &:after {
-            content: "Pro";
-            background: darkorange;
-        }
+        display: inline-block;
+        margin-inline-start: 4px;
+        padding: 0 7px;
+        border-radius: 3px;
+        background: darkorange;
+        color: #1d2327;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 18px;
+        text-transform: none;
+    }
+
+    .copy-to-clipboard-pro-row :disabled {
+        cursor: not-allowed;
     }
 
     .copy-to-clipboard-badge-ultimate {
@@ -345,192 +197,6 @@
         }
     }
 
-    &:root {
-        --copy-to-clipboard-popup-color: #ff631a;
-    }
-
-    .copy-to-clipboard-popup {
-        * {
-            all: initial;
-            font-family: $admin_fntfamly_two;
-        }
-
-        position: fixed;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        top: 0;
-        left: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 99999999 !important;
-    }
-
-    .copy-to-clipboard-popup-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.2);
-    }
-
-    .copy-to-clipboard-popup-modal {
-        width: 600px;
-        max-width: 600px !important;
-        height: 600px;
-        max-height: 600px !important;
-        color: $admin_popup_color;
-        background: #222;
-        background-position: center;
-        background-size: cover;
-        background-repeat: no-repeat;
-        padding: 0;
-        margin: 0;
-        transform: scale(0.9);
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        border-radius: 3px;
-        box-shadow: 0 0 10px 0 rgb(0 0 0 / 50%);
-    }
-
-    .copy-to-clipboard-popup-modal-close {
-        position: absolute;
-        top: 5px;
-        right: 10px;
-        font-size: 50px;
-        cursor: pointer;
-        color: $admin_popup_close;
-        transition: 0.3s;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        margin: 0;
-        opacity: 0.5;
-
-        &:hover {
-            opacity: 1;
-        }
-    }
-
-    .copy-to-clipboard-popup-modal-footer {
-        width: 100%;
-        height: 225px;
-        max-height: 225px !important;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 15px 0;
-    }
-
-    .copy-to-clipboard-popup-countdown {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        gap: 10px;
-    }
-
-    .copy-to-clipboard-popup-countdown-text {
-        font-size: 14px;
-        font-weight: 600;
-        color: $admin_popup_color;
-        position: relative;
-        line-height: 1.2;
-    }
-
-    .copy-to-clipboard-popup-countdown-time {
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        gap: 10px;
-
-        > div {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-evenly;
-            gap: 5px;
-
-            > span {
-                font-size: 20px;
-                font-weight: 600;
-                color: $admin_popup_color;
-
-                &:nth-child(1) {
-                    border: 2px solid rgba(255, 255, 255, 0.6);
-                    height: 40px;
-                    width: 45px;
-                    font-size: 22px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 5px;
-                }
-
-                &:nth-child(2) {
-                    font-size: 12px;
-                    font-weight: 500;
-                    color: $admin_countdown_color;
-                }
-            }
-        }
-
-        > span {
-            font-size: 50px;
-            color: $admin_popup_color;
-            margin-top: -25px;
-        }
-    }
-
-    .copy-to-clipboard-popup-button {
-        height: 50px;
-        background: var(--copy-to-clipboard-popup-color);
-        color: $admin_popup_button;
-        font-size: 18px;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 0;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: 0.3s;
-        color: $admin_popup_color;
-        padding: 0 30px;
-        margin: 20px 0;
-        transition: 0.2s;
-        position: relative;
-        text-decoration: none;
-
-        &:after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: 0.3s;
-        }
-
-        &:hover {
-            color: $admin_popup_color;
-
-            &:after {
-                width: 100%;
-            }
-        }
-    }
 
     .copy-to-clipboard-wwc {
         > p {
@@ -545,9 +211,4 @@
         color: $admin_wwc_color;
     }
 
-    @media (max-width: 576px) {
-        .copy-to-clipboard-popup-countdown {
-            transform: scale(0.99);
-        }
-    }
 }

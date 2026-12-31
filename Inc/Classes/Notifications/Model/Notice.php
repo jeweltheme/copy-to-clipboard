@@ -66,7 +66,7 @@ abstract class Notice extends Notification {
 	public function notice_footer() {
 		?>
 			</div>
-			<?php echo  $this->footer_content(); ?>
+			<?php $this->footer_content(); ?>
 		</div>
 		<?php
 	}

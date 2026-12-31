@@ -117,6 +117,7 @@ if ( ! class_exists( 'Assets' ) ) {
 					'admin_ajax'        => admin_url( 'admin-ajax.php' ),
 					'is_premium'        => copy_to_clipboard_is_premium(),
 					'is_agency'         => copy_to_clipboard_is_plan( 'agency' ),
+					'pro_link'          => copy_to_clipboard_pro_link(),
 				)
 			);
 

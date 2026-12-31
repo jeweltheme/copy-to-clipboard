@@ -195,84 +195,65 @@ trait User_Data {
 	}
 
 	/**
-	 * Get Collection Data
+	 * Send the diagnostic data listed in the "what we collect" notice, only after the user allowed it
 	 *
-	 * @return void
+	 * @param array $contact Name and email address.
+	 *
+	 * @return array|\WP_Error
 	 * @author Jewel Theme <support@jeweltheme.com>
 	 */
-	public function get_collect_data( $user_id, $arr = [] ){
+	public function send_diagnostic_data( $contact ) {
+		$all_plugins = $this->get_plugins_list();
 
-		$billing_phone     = '';
-		$billing_company   = '';
-		$billing_address_1 = '';
-		$billing_address_2 = '';
-		$billing_city      = '';
-		$billing_postcode  = '';
-		$billing_country   = '';
-		$billing_state     = '';
+		return $this->send_to_crm(
+			array_merge(
+				$contact,
+				array(
+					'server'                  => $this->get_server_info(),
+					'wp'                      => $this->get_wp_info(),
+					'number_of_users'         => $this->get_user_counts(),
+					'site_language'           => \get_bloginfo( 'language' ),
+					'active_inactive_plugins' => $all_plugins['active_plugins'] . $all_plugins['deactivated_plugins'],
+					'site_name'               => $this->get_site_name(),
+					'is_local'                => $this->is_local_server(),
+					'ip_address'              => $this->get_user_ip_address(),
+					'site_url'                => \get_site_url(),
+				)
+			)
+		);
+	}
 
-		// WooCommerce .
-		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-			$billing_phone     = get_user_meta( $user_id, 'billing_phone', true );
-			$billing_company   = get_user_meta( $user_id, 'billing_company', true );
-			$billing_address_1 = get_user_meta( $user_id, 'billing_address_1', true );
-			$billing_address_2 = get_user_meta( $user_id, 'billing_address_2', true );
-			$billing_city      = get_user_meta( $user_id, 'billing_city', true );
-			$billing_postcode  = get_user_meta( $user_id, 'billing_postcode', true );
-			$billing_country   = get_user_meta( $user_id, 'billing_country', true );
-			$billing_state     = get_user_meta( $user_id, 'billing_state', true );
-		}
-
-		$all_plugins               = $this->get_plugins_list();
-		$active_deactivate_plugins = $all_plugins['active_plugins'] . $all_plugins['deactivated_plugins'];
-
-		$data = array(
-			'phone'                   => $billing_phone,
-			'company'                 => $billing_company,
-			'address_1'               => $billing_address_1,
-			'address_2'               => $billing_address_2,
-			'city'                    => $billing_city,
-			'postcode'                => $billing_postcode,
-			'country'                 => $billing_country,
-			'state'                   => $billing_state,
-			'list_id'                 => [3],
-			'tag_id'                  => [35, 40, ],
-			'server'                  => $this->get_server_info(),
-			'wp'                      => $this->get_wp_info(),
-			'number_of_users'         => $this->get_user_counts(),
-			'site_language'           => \get_bloginfo( 'language' ),
-			'active_inactive_plugins' => $active_deactivate_plugins,
-			'site_name'               => $this->get_site_name(),
-			'site_source'             => 'https://jeweltheme.com',
-			'is_local'                => $this->is_local_server(),
-			'ip_address'              => $this->get_user_ip_address(),
-			'site_url'                => \get_site_url(), // custom field end / need to be create this in .
-			'is_active_product'		  => 1,
-			'installed_product_slug'  => COPYTOCLIPBOARD_SLUG,
+	/**
+	 * Send data to our CRM. Pass only what the user was told about: guideline 7 of WordPress.org
+	 *
+	 * @param array $data .
+	 *
+	 * @return array|\WP_Error
+	 * @author Jewel Theme <support@jeweltheme.com>
+	 */
+	public function send_to_crm( $data ) {
+		$data = array_merge(
+			$data,
+			array(
+				'list_id'                => array( 3 ),
+				'tag_id'                 => array( 35, 40 ),
+				'site_source'            => 'https://jeweltheme.com',
+				'is_active_product'      => 1,
+				'installed_product_slug' => COPYTOCLIPBOARD_SLUG,
+			)
 		);
 
-		$payload_data =  array_merge( $arr, $data );
-		$endpoint_url = \COPYTOCLIPBOARD\Libs\Helper::crm_endpoint();
+		$args = array(
+			'body'    => $data,
+			'timeout' => 100,
+		);
+
 		if ( 'local' === wp_get_environment_type() ) {
-			$response     = wp_remote_post(
-				$endpoint_url,
-				array(
-					'body'      => $payload_data,
-					'timeout'   => 100,
-					'sslverify' => false,
-				)
-			);
-		} else {
-			// 'production' === wp_get_environment_type() .
-			$response     = wp_safe_remote_post(
-				$endpoint_url,
-				array(
-					'body'      => $payload_data,
-					'timeout'   => 100,
-				)
-			);
+			$args['sslverify'] = false;
+
+			return wp_remote_post( \COPYTOCLIPBOARD\Libs\Helper::crm_endpoint(), $args );
 		}
 
-		return $response;
+		return wp_safe_remote_post( \COPYTOCLIPBOARD\Libs\Helper::crm_endpoint(), $args );
 	}
 }

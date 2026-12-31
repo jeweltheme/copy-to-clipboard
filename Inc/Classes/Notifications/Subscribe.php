@@ -4,6 +4,11 @@ namespace COPYTOCLIPBOARD\Inc\Classes\Notifications;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Base\User_Data;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Model\Notice;
 
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'Subscribe' ) ) {
 	/**
 	 * Subscribe Class
@@ -33,28 +38,23 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		 */
 		public function copy_to_clipboard_subscribe() {
 			check_ajax_referer( 'copy_to_clipboard_subscribe_nonce' );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( esc_html__( 'You can\'t access this page', 'copy-to-clipboard' ), 403 );
+			}
 
 			$name  = ! empty( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 			$email = ! empty( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 
 			if ( ! is_email( $email ) ) {
-				$email = get_bloginfo( 'admin_email' );
+				wp_send_json_error( esc_html__( 'Please enter a valid email address.', 'copy-to-clipboard' ) );
 			}
 
-			$author_obj = get_user_by( 'email', get_bloginfo( 'admin_email' ) );
-			$user_id    = $author_obj->ID;
-
-			// First Name & Last name .
-			if ( ! empty( $name ) ) {
-				$full_name = $name;
-			} else {
-				$full_name = $author_obj->display_name;
-			}
-
-			$response = $this->get_collect_data( $user_id, array(
-				'first_name'              => $full_name,
-				'email'                   => $email,
-			) );
+			$response = $this->send_to_crm(
+				array(
+					'first_name' => $name,
+					'email'      => $email,
+				)
+			);
 
 			if ( ! is_wp_error( $response ) && 200 === $response['response']['code'] && 'OK' === $response['response']['message'] ) {
 				wp_send_json_success( 'Thanks for Subscribe!' );
@@ -115,6 +115,15 @@ if ( ! class_exists( 'Subscribe' ) ) {
 						</div>
 						<button type="submit" class="button button-primary copy-to-clipboard-subscribe-btn"><?php esc_html_e( 'Get Discount', 'copy-to-clipboard' ); ?></button>
 					</form>
+					<p class="description">
+						<?php
+						printf(
+							/* translators: %s: link to the privacy policy */
+							esc_html__( 'Your name and email address are sent to Jewel Theme. %s', 'copy-to-clipboard' ),
+							'<a href="https://jeweltheme.com/privacy-policy" target="_blank" rel="noopener">' . esc_html__( 'Privacy Policy', 'copy-to-clipboard' ) . '</a>'
+						);
+						?>
+					</p>
 				</div>
 			</div>
 			<?php

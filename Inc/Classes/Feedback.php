@@ -48,7 +48,7 @@ class Feedback {
 
     public function admin_suvery_scripts($handle){
         if('plugins.php' === $handle){
-            wp_enqueue_style( 'copy-to-clipboard-survey' , COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-survey.css' );
+            wp_enqueue_style( 'copy-to-clipboard-survey' , COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-survey.css', array(), COPYTOCLIPBOARD_VER );
         }
     }
 
@@ -57,6 +57,9 @@ class Feedback {
      */
     public function copy_to_clipboard_deactivation_survey(){
         check_ajax_referer( 'copy_to_clipboard_deactivation_nonce' );
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            wp_die( -1, 403 );
+        }
 
         $deactivation_reason  = ! empty( $_POST['deactivation_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['deactivation_reason'] ) ) : '';
 
@@ -64,14 +67,10 @@ class Feedback {
             return;
         }
 
-        $email = get_bloginfo( 'admin_email' );
-        $author_obj = get_user_by( 'email', $email );
-        $user_id    = $author_obj->ID;
-        $full_name  = $author_obj->display_name;
-
-        $response = $this->get_collect_data( $user_id, array(
-            'first_name'              => $full_name,
-            'email'                   => $email,
+        $user     = wp_get_current_user();
+        $response = $this->send_to_crm( array(
+            'first_name'              => $user->display_name,
+            'email'                   => $user->user_email,
             'deactivation_reason'     => $deactivation_reason,
         ) );
 
@@ -99,8 +98,10 @@ class Feedback {
 				'input_placeholder' => '',
 			],
 			'copy_to_clipboard_pro' => [
+				/* translators: %1$s: plugin name */
 				'title' => sprintf( esc_html__( 'I have %1$s Pro', 'copy-to-clipboard' ), COPYTOCLIPBOARD ),
 				'input_placeholder' => '',
+				/* translators: %1$s: plugin name */
 				'alert' => sprintf( esc_html__( 'Wait! Don\'t deactivate %1$s. You have to activate both %1$s and %1$s Pro in order for the plugin to work.', 'copy-to-clipboard' ), COPYTOCLIPBOARD ),
 			],
 			'need_better_design' => [
@@ -130,17 +131,19 @@ class Feedback {
             <header>
                 <div class="copy-to-clipboard-deactivate-survey-header">
                     <img src="<?php echo esc_url(COPYTOCLIPBOARD_IMAGES . '/menu-icon.png'); ?>" />
-                    <h3><?php echo wp_sprintf( '%1$s %2$s', COPYTOCLIPBOARD, esc_html__( '- Feedback', 'copy-to-clipboard' ) ); ?></h3>
+                    <h3><?php echo wp_sprintf( '%1$s %2$s', esc_html( COPYTOCLIPBOARD ), esc_html__( '- Feedback', 'copy-to-clipboard' ) ); ?></h3>
                 </div>
             </header>
             <div class="copy-to-clipboard-deactivate-info">
-                <?php echo wp_sprintf( '%1$s %2$s', esc_html__( 'If you have a moment, please share why you are deactivating', 'copy-to-clipboard' ), COPYTOCLIPBOARD ); ?>
+                <?php echo wp_sprintf( '%1$s %2$s.', esc_html__( 'If you have a moment, please share why you are deactivating', 'copy-to-clipboard' ), esc_html( COPYTOCLIPBOARD ) ); ?>
+                <?php esc_html_e( 'Submitting sends your answer, name and email address to Jewel Theme.', 'copy-to-clipboard' ); ?>
+                <a href="https://jeweltheme.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy Policy', 'copy-to-clipboard' ); ?></a>
             </div>
             <div class="copy-to-clipboard-deactivate-content-wrapper">
                 <form action="#" class="copy-to-clipboard-deactivate-form-wrapper">
                     <?php foreach($this->get_survey_questions() as $reason_key => $reason){ ?>
                         <div class="copy-to-clipboard-deactivate-input-wrapper">
-                            <input id="copy-to-clipboard-deactivate-feedback-<?php echo esc_attr($reason_key); ?>" class="copy-to-clipboard-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="<?php echo $reason_key; ?>">
+                            <input id="copy-to-clipboard-deactivate-feedback-<?php echo esc_attr($reason_key); ?>" class="copy-to-clipboard-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="<?php echo esc_attr( $reason_key ); ?>">
                             <label for="copy-to-clipboard-deactivate-feedback-<?php echo esc_attr($reason_key); ?>" class="copy-to-clipboard-deactivate-feedback-dialog-label"><?php echo esc_html( $reason['title'] ); ?></label>
 							<?php if ( ! empty( $reason['input_placeholder'] ) ) : ?>
 								<input class="copy-to-clipboard-deactivate-feedback-text" type="text" name="reason_<?php echo esc_attr( $reason_key ); ?>" placeholder="<?php echo esc_attr( $reason['input_placeholder'] ); ?>" />

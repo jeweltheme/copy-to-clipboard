@@ -3,6 +3,11 @@ namespace COPYTOCLIPBOARD\Inc\Classes;
 
 use COPYTOCLIPBOARD\Libs\Recommended;
 
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'Recommended_Plugins' ) ) {
 	/**
 	 * Recommended Plugins class

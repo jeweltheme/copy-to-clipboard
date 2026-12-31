@@ -3,6 +3,11 @@ namespace COPYTOCLIPBOARD\Inc\Classes;
 
 use COPYTOCLIPBOARD\Libs\Upgrader;
 
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'Upgrade_Plugin' ) ) {
 	/**
 	 * Upgrade Plugin Class

@@ -44,6 +44,15 @@ Copy To Clipboard is perfect for bloggers, marketers, and website owners who wan
 Rate us on [WordPress Forum](https://wordpress.org/support/plugin/copy-to-clipboard/reviews/#new-post) 🙂
 
 
+== External services ==
+The plugin works without contacting any server. Only when you choose so, it sends data to Jewel Theme (`bo.jeweltheme.com`), the author of this plugin:
+
+* **Discount form:** the name and email address you enter, when you submit the form.
+* **Deactivation survey:** your answer, name and email address, when you click "Submit & Deactivate". "Skip" sends nothing.
+* **Diagnostic data:** when you click "Allow" in the notice, once: server, PHP, MySQL and WordPress versions, theme, list of plugins, number of users, site language, name and URL, your name and email address, and the IP address of the server. The IP address is looked up at [icanhazip.com](https://icanhazip.com/), a service of [Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
+[Privacy Policy](https://jeweltheme.com/privacy-policy)
+
 == Source Code ==
 [Source Code](https://github.com/litonarefin/copy-to-clipboard)
 
@@ -99,6 +108,7 @@ Copy To Clipboard should be compatible with most WordPress themes. However, if y
 * Added: Automatic copy buttons for code and quotes
 * Added: Inline and button only layouts, and a separate text to show
 * Improved: Scripts and styles load only on pages with a copy button
+* Improved: No promotions are loaded from other servers, and forms say what they send
 * Improved: Screen readers announce that the text was copied
 * Added: Options for colors, button position, copied text and tooltip
 * Fixed: Translations are no longer loaded too early

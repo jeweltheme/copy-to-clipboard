@@ -3,6 +3,11 @@ namespace COPYTOCLIPBOARD\Inc\Classes\Notifications;
 
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Model\Notice;
 
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'Ask_For_Rating' ) ) {
 	/**
 	 * Ask For Rating Class
@@ -20,7 +25,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 			printf(
 				'<h2 style="margin:0">Enjoying %1$s?</h2><p>%2$s</p>',
 				esc_html__( 'copy-to-clipboard', 'copy-to-clipboard' ),
-				__( 'A positive rating will keep us motivated to continue supporting and improving this free plugin, and will help spread its popularity.<br> Your help is greatly appreciated!', 'copy-to-clipboard' )
+				wp_kses_post( __( 'A positive rating will keep us motivated to continue supporting and improving this free plugin, and will help spread its popularity.<br> Your help is greatly appreciated!', 'copy-to-clipboard' ) )
 			);
 		}
 
@@ -30,7 +35,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
 		public function plugin_rate_url() {
-			return '' ;
+			return 'https://wordpress.org/support/plugin/copy-to-clipboard/reviews/#new-post';
 		}
 
 		/**

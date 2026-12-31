@@ -74,6 +74,39 @@ class Settings {
 				self::PAGE
 			);
 		}
+
+		if ( ! copy_to_clipboard_is_premium() ) {
+			$this->register_pro_previews();
+		}
+	}
+
+	/**
+	 * Show what the Pro add-on would add here. These are pictures of its fields: they have no
+	 * name and do nothing, because WordPress.org does not allow locked features in the code.
+	 */
+	private function register_pro_previews() {
+		$previews = array(
+			__( 'Other elements', 'copy-to-clipboard' ) => function () {
+				echo '<textarea rows="3" class="large-text code" placeholder=".coupon-code" aria-label="' . esc_attr__( 'Other elements', 'copy-to-clipboard' ) . '" disabled></textarea><p class="description">' . esc_html__( 'Add buttons to any element by CSS selector.', 'copy-to-clipboard' ) . '</p>';
+			},
+			__( 'Show only on', 'copy-to-clipboard' )   => function () {
+				echo '<label><input type="checkbox" disabled> ' . esc_html__( 'Posts', 'copy-to-clipboard' ) . '</label><br><label><input type="checkbox" disabled> ' . esc_html__( 'Pages', 'copy-to-clipboard' ) . '</label><p class="description">' . esc_html__( 'Choose the post types that get automatic buttons.', 'copy-to-clipboard' ) . '</p>';
+			},
+			__( 'Analytics', 'copy-to-clipboard' )      => function () {
+				echo '<label><input type="checkbox" disabled> ' . esc_html__( 'Count which texts are copied and on which page, with CSV export', 'copy-to-clipboard' ) . '</label>';
+			},
+		);
+
+		foreach ( $previews as $title => $callback ) {
+			add_settings_field(
+				'copy_to_clipboard_pro_' . md5( $title ),
+				esc_html( $title ) . ' <span class="copy-to-clipboard-badge-pro">' . esc_html__( 'Pro', 'copy-to-clipboard' ) . '</span>',
+				$callback,
+				self::PAGE,
+				self::PAGE,
+				array( 'class' => 'copy-to-clipboard-pro-row' )
+			);
+		}
 	}
 
 	/**
@@ -104,11 +137,8 @@ class Settings {
 		echo '</form>';
 
 		if ( ! copy_to_clipboard_is_premium() ) {
-			echo '<div class="card"><h2>' . esc_html__( 'Copy to Clipboard Pro', 'copy-to-clipboard' ) . '</h2><ul class="ul-disc">
-				<li>' . esc_html__( 'Automatic buttons on any element, by CSS selector and post type', 'copy-to-clipboard' ) . '</li>
-				<li>' . esc_html__( 'Coupons: hide the code until it is copied and open the shop at the same time', 'copy-to-clipboard' ) . '</li>
-				<li>' . esc_html__( 'Analytics: see which texts get copied and on which page, with CSV export', 'copy-to-clipboard' ) . '</li>
-				</ul><p><a class="button" href="https://pixarlabs.com/copy-to-clipboard" target="_blank" rel="noopener">' . esc_html__( 'See Pro', 'copy-to-clipboard' ) . '</a></p></div>';
+			list( $url, $label ) = copy_to_clipboard_pro_link();
+			echo '<p>' . esc_html__( 'Options marked "Pro" are part of Copy to Clipboard Pro, a separate add-on. It also has coupons that stay hidden until they are copied.', 'copy-to-clipboard' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></p>';
 		}
 
 		echo '</div>';

@@ -7,6 +7,41 @@ import { __ } from "@wordpress/i18n";
 const size = { __next40pxDefaultSize: true, __nextHasNoMarginBottom: true };
 
 /**
+ * What the Pro add-on has here: disabled fields without any function behind them.
+ */
+function ProPreview() {
+    const [url, label] = window.COPYTOCLIPBOARDCORE.pro_link;
+    const withBadge = (text) => (
+        <>
+            {text} <span className="copy-to-clipboard-badge-pro">{__("Pro", "copy-to-clipboard")}</span>
+        </>
+    );
+
+    return (
+        <div className="copy-to-clipboard-pro-row">
+            <TextControl
+                label={withBadge(__("Link to open after copying", "copy-to-clipboard"))}
+                placeholder="https://"
+                value=""
+                onChange={() => {}}
+                disabled
+                {...size}
+            />
+            <ToggleControl
+                label={withBadge(__("Hide the text until it is copied", "copy-to-clipboard"))}
+                checked={false}
+                onChange={() => {}}
+                disabled
+                __nextHasNoMarginBottom
+            />
+            <p>
+                <a href={url}>{label}</a>
+            </p>
+        </div>
+    );
+}
+
+/**
  * Option fields, used by the Builder page and the block sidebar.
  */
 export function ButtonControls({ attributes, setAttributes }) {
@@ -70,8 +105,8 @@ export function ButtonControls({ attributes, setAttributes }) {
                 onChange={(checked) => setAttributes({ tooltip: checked ? "yes" : "" })}
                 __nextHasNoMarginBottom
             />
-            {/* Copy to Clipboard Pro adds its options here. */}
-            {applyFilters("copyToClipboard.controls", null, { attributes, setAttributes })}
+            {/* Copy to Clipboard Pro puts its options here. */}
+            {applyFilters("copyToClipboard.controls", <ProPreview />, { attributes, setAttributes })}
         </>
     );
 }

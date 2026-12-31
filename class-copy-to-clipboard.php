@@ -3,11 +3,9 @@ namespace COPYTOCLIPBOARD;
 
 use COPYTOCLIPBOARD\Libs\Assets;
 use COPYTOCLIPBOARD\Libs\Helper;
-use COPYTOCLIPBOARD\Libs\Featured;
 use COPYTOCLIPBOARD\Inc\Classes\Recommended_Plugins;
 use COPYTOCLIPBOARD\Inc\Classes\Settings;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Notifications;
-use COPYTOCLIPBOARD\Inc\Classes\Pro_Upgrade;
 use COPYTOCLIPBOARD\Inc\Classes\Upgrade_Plugin;
 use COPYTOCLIPBOARD\Inc\Classes\Feedback;
 use COPYTOCLIPBOARD\Inc\Classes\Admin_Menu;
@@ -85,7 +83,11 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 				update_option( 'copy_to_clipboard_activation_time', strtotime( 'now' ) );
 			}
 
-			if ( is_null( $current_copy_to_clipboard_version ) ) {
+			if ( self::VERSION !== $current_copy_to_clipboard_version ) {
+				// Up to 1.0.1 a daily job loaded promotions from another server.
+				wp_clear_scheduled_hook( 'copy_to_clipboard_sheet_promo_data_remote_sync' );
+				delete_option( 'copy_to_clipboard_sheet_promo_data' );
+				delete_option( 'copy_to_clipboard_sheet_promo_data_hash' );
 				update_option( self::plugin_version_key(), self::VERSION );
 			}
 
@@ -142,9 +144,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		public function includes() {
 			new Assets();
 			new Recommended_Plugins();
-			new Pro_Upgrade();
 			new Notifications();
-			new Featured();
 			new Feedback();
 			new Admin_Menu();
 			new Shortcode();

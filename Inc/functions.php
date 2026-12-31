@@ -77,3 +77,18 @@ if ( ! function_exists( 'copy_to_clipboard_is_plan' ) ) {
 		return function_exists( 'copy_to_clipboard_license_client' ) && copy_to_clipboard_license_client()->is_plan( $plan );
 	}
 }
+
+if ( ! function_exists( 'copy_to_clipboard_pro_link' ) ) {
+	/**
+	 * Where to get Pro, or to activate it when it is installed without a license
+	 *
+	 * @return array URL and label.
+	 */
+	function copy_to_clipboard_pro_link() {
+		if ( defined( 'COPYTOCLIPBOARD_PRO_SLUG' ) ) {
+			return array( admin_url( 'admin.php?page=' . COPYTOCLIPBOARD_PRO_SLUG . '-license-activation' ), __( 'Activate your license', 'copy-to-clipboard' ) );
+		}
+
+		return array( 'https://pixarlabs.com/copy-to-clipboard', __( 'See the Pro add-on', 'copy-to-clipboard' ) );
+	}
+}

@@ -4,6 +4,11 @@ namespace COPYTOCLIPBOARD\Inc\Classes\Notifications;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Base\User_Data;
 use COPYTOCLIPBOARD\Inc\Classes\Notifications\Model\Notice;
 
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'What_We_Collect' ) ) {
 	/**
 	 * Class for what we collect
@@ -34,17 +39,17 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		 */
 		public function copy_to_clipboard_allow_collect() {
 			check_ajax_referer( 'copy_to_clipboard_allow_collect_nonce' );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( esc_html__( 'You can\'t access this page', 'copy-to-clipboard' ), 403 );
+			}
 
-			$email = get_bloginfo( 'admin_email' );
-
-			$author_obj = get_user_by( 'email', $email );
-			$user_id    = $author_obj->ID;
-			$full_name  = $author_obj->display_name;
-
-			$response = $this->get_collect_data( $user_id, array(
-				'first_name'              => $full_name,
-				'email'                   => $email,
-			) );
+			$user     = wp_get_current_user();
+			$response = $this->send_diagnostic_data(
+				array(
+					'first_name' => $user->display_name,
+					'email'      => $user->user_email,
+				)
+			);
 
 			if ( ! is_wp_error( $response ) && 200 === $response['response']['code'] && 'OK' === $response['response']['message'] ) {
 				wp_send_json_success( 'Thanks for Allow!' );
@@ -83,17 +88,25 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 			<div class="copy-to-clipboard-notice-review-box copy-to-clipboard-wwc">
 				<p>
 				<?php
-				echo sprintf(
-					__( 'Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information.', 'copy-to-clipboard' ),
-					__( 'copy-to-clipboard', 'copy-to-clipboard' )
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %1$s: plugin name */
+						__( 'Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect diagnostic data and usage information.', 'copy-to-clipboard' ),
+						esc_html__( 'copy-to-clipboard', 'copy-to-clipboard' )
+					)
 				);
 				?>
 				 (<?php $this->what_we_collect_link(); ?>)</p>
 				<div class="copy-to-clipboard-wwc-content" style="display:none">
-				<?php echo sprintf(
-					__( 'Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Number of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address etc. No sensitive data is tracked. Learn more about our <a href="%1$s" target="_blank">Privacy Policy</a>, how we handle and collects your data.', 'copy-to-clipboard' ),
-					esc_url( 'https://jeweltheme.com/privacy-policy' )
-				); ?>
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %1$s: URL of the privacy policy */
+						__( 'Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Theme and list of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address. It is sent once to Jewel Theme. The IP address is looked up at icanhazip.com. Learn more about our <a href="%1$s" target="_blank">Privacy Policy</a>, how we handle and collects your data.', 'copy-to-clipboard' ),
+						esc_url( 'https://jeweltheme.com/privacy-policy' )
+					)
+				);
+				?>
 				</div>
 			</div>
 
