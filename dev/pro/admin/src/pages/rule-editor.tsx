@@ -207,7 +207,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
 
             <div className="grid grid-cols-[250px_minmax(0,1fr)_minmax(340px,31%)] items-start max-[1300px]:grid-cols-[minmax(0,1fr)_360px] max-[960px]:grid-cols-1">
                 <nav aria-label={__("Rules", "copy-to-clipboard")} className="sticky top-24 h-[calc(100vh-140px)] overflow-y-auto border-r border-line bg-card max-[1300px]:hidden">
-                    <div className="flex items-center justify-between border-b border-line-soft px-4 py-4">
+                    <div className="flex h-13 items-center justify-between border-b border-line px-4">
                         <Caption>{sprintf(__("Rules (%d)", "copy-to-clipboard"), rules.length)}</Caption>
                         <Link to="/rules/new" aria-label={__("New rule", "copy-to-clipboard")} title={__("New rule", "copy-to-clipboard")} className="text-accent hover:text-accent-hover">
                             <Plus className="size-4.5" />
@@ -425,9 +425,9 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                     aria-label={__("Live preview", "copy-to-clipboard")}
                     className="sticky top-24 h-[calc(100vh-140px)] overflow-y-auto border-l border-line bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-[size:20px_20px] max-[960px]:static max-[960px]:order-first max-[960px]:h-auto max-[960px]:border-l-0"
                 >
-                    <div className="flex items-center gap-3 border-b border-line bg-card px-4 py-3">
+                    <div className="flex h-13 items-center gap-3 border-b border-line bg-card px-4">
                         <Caption>{__("Live preview", "copy-to-clipboard")}</Caption>
-                        <code className="ml-auto truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</code>
+                        <code title={rule.selector} className="ml-auto min-w-0 truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</code>
                     </div>
                     <div className="m-6 overflow-hidden rounded-box border border-line bg-card shadow-pop">
                         <div aria-hidden className="flex items-center gap-1.5 border-b border-line-soft bg-wash px-4 py-3">

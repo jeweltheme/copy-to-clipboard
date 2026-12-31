@@ -162,6 +162,8 @@ if ( ! class_exists( 'Loader' ) ) {
 		 */
 		public function is_plan( $plan_name ) {
 
+			if ( $this->is_unlocked() ) return true;
+
 			if ( ! $this->is_premium() ) return false;
 
 			$resources = $this->get_resource();
@@ -193,13 +195,23 @@ if ( ! class_exists( 'Loader' ) ) {
 		}
 
 		/**
+		 * Pro without a license, for development: define( 'PXLABSC2C_PRO', true ) in wp-config.php.
+		 * Only where WP_ENVIRONMENT_TYPE is "local", so it does nothing on a live site.
+		 *
+		 * @return boolean
+		 */
+		public function is_unlocked() {
+			return defined( 'PXLABSC2C_PRO' ) && true === PXLABSC2C_PRO && 'local' === wp_get_environment_type();
+		}
+
+		/**
 		 * Check is premium plan
 		 *
 		 * @return boolean
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
 		public function is_premium() {
-			return $this->get_api_key_status();
+			return $this->is_unlocked() || $this->get_api_key_status();
 		}
 
 		/**
@@ -389,6 +401,8 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * Displays an inactive notice when the software is inactive.
 		 */
 		public function inactive_notice() {
+			if ( $this->is_unlocked() ) return;
+
 			/**
 			 * Filter wc_am_client_inactive_notice_override
 			 * If set to false inactive_notice() method will be disabled.

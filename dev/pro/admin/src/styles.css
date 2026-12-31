@@ -110,6 +110,53 @@
     }
 }
 
+/* wp-admin keeps room for its own footer, which would push the sticky panels under the header. */
+#wpbody-content:has(#copy-to-clipboard-admin-app) {
+    padding-bottom: 0;
+}
+
+/* The browser's own slider has a grey outline, and number arrows push the number off center. */
+.pxlabsc2c_range {
+    height: 16px;
+    appearance: none;
+    background: linear-gradient(to right, #5754d2 var(--fill), #e4e4e7 var(--fill)) center / 100% 4px no-repeat;
+    border-radius: 2px;
+
+    &::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #5754d2;
+        box-shadow: 0 0 0 1px rgb(9 9 11 / 0.14);
+    }
+
+    &::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #5754d2;
+        box-shadow: 0 0 0 1px rgb(9 9 11 / 0.14);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #5754d2;
+        outline-offset: 2px;
+    }
+}
+
+.pxlabsc2c_number {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+    }
+}
+
 #copy-to-clipboard-admin-app {
     min-height: calc(100vh - 32px);
     margin-left: -20px;

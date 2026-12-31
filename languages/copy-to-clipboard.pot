@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31 12:31+0000\n"
+"POT-Creation-Date: 2026-12-31 12:42+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -133,7 +133,7 @@ msgstr ""
 msgid "Copy to Clipboard Settings"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:34, ../Pro/License/Loader.php:623, ../Pro/License/Loader.php:621
+#: ../Inc/Classes/Settings.php:34, ../Pro/License/Loader.php:637, ../Pro/License/Loader.php:635
 msgid "Settings"
 msgstr ""
 
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Count which texts are copied and on which page, with CSV export"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:103
+#: ../Inc/Classes/Settings.php:103, ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:56
 msgid "Pro"
 msgstr ""
 
@@ -244,6 +244,58 @@ msgstr ""
 
 #: ../Inc/Pxlabsc2c/Pxlabsc2c_Copy.php:96, ../Pro/Rules/Pxlabsc2c_Schema.php:82
 msgid "Copy to clipboard"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:34, ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:35, ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:56, ../Pro/Rules/Pxlabsc2c_Admin_Page.php:42, ../Pro/Rules/Pxlabsc2c_Admin_Page.php:43
+msgid "Copy Rules"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:35
+msgid "(Pro)"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:49
+msgid "Any element"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:49
+msgid "Add copy buttons to code, quotes, coupons or table cells by CSS selector, without editing a post."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:50
+msgid "Your look"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:50
+msgid "Button, icon or cover, in eight positions, with your colors and a live preview. Save looks to use them again."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:51
+msgid "Where you want"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:51
+msgid "Show buttons only on chosen pages, post types, addresses or devices, or to certain users."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:52
+msgid "Six formats"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:52
+msgid "Copy as text, formatted text, HTML, image, JSON or SVG."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:53
+msgid "Copy analytics"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:53
+msgid "See what is copied and on which page, with CSV export and without personal data."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Locked_Page.php:57
+msgid "Copy buttons on your whole site, with one rule"
 msgstr ""
 
 #: ../Inc/Classes/Notifications/Ask_For_Rating.php:27, ../Inc/Classes/Notifications/Subscribe.php:92, ../Inc/Classes/Notifications/What_We_Collect.php:69, ../Inc/Classes/Notifications/What_We_Collect.php:95
@@ -728,7 +780,7 @@ msgstr ""
 msgid "The API Key could not be deactivated. Use the API Key Deactivation tab to manually deactivate the API Key before activating a new API Key. If all else fails, go to Plugins, then deactivate and reactivate this plugin, or if a theme change themes, then change back to this theme, then go to the Settings for this plugin/theme and enter the API Key information again to activate it. Also check the My Account dashboard to see if the API Key for this site was still active before the error message was displayed."
 msgstr ""
 
-#: ../Pro/License/Client.php:540, ../Pro/License/Loader.php:412
+#: ../Pro/License/Client.php:540, ../Pro/License/Loader.php:426
 msgid "The <strong>%1$s</strong> API Key has not been activated, so the %2$s is inactive! %3$sClick here%4$s to activate <strong>%5$s</strong>."
 msgstr ""
 
@@ -748,7 +800,7 @@ msgstr ""
 msgid "API Key"
 msgstr ""
 
-#: ../Pro/License/Client.php:626, ../Pro/License/Loader.php:359, ../Pro/License/Loader.php:743
+#: ../Pro/License/Client.php:626, ../Pro/License/Loader.php:371, ../Pro/License/Loader.php:757
 msgid "Product ID"
 msgstr ""
 
@@ -772,7 +824,7 @@ msgstr ""
 msgid "Deactivated"
 msgstr ""
 
-#: ../Pro/License/Client.php:664, ../Pro/License/Loader.php:510
+#: ../Pro/License/Client.php:664, ../Pro/License/Loader.php:524
 msgid "Activated"
 msgstr ""
 
@@ -784,7 +836,7 @@ msgstr ""
 msgid "The API Key activation could not be completed due to an error on the store server or your server. See the Activation Error section below for details. The activation results were empty."
 msgstr ""
 
-#: ../Pro/License/Client.php:861, ../Pro/License/Loader.php:509
+#: ../Pro/License/Client.php:861, ../Pro/License/Loader.php:523
 msgid "%s activated. "
 msgstr ""
 
@@ -808,80 +860,76 @@ msgstr ""
 msgid "The API Key is missing from the deactivation request."
 msgstr ""
 
-#: ../Pro/License/Loader.php:252
+#: ../Pro/License/Loader.php:264
 msgid "License Activation"
 msgstr ""
 
-#: ../Pro/License/Loader.php:253
+#: ../Pro/License/Loader.php:265
 msgid "License"
 msgstr ""
 
-#: ../Pro/License/Loader.php:349, ../Pro/License/Loader.php:733
+#: ../Pro/License/Loader.php:361, ../Pro/License/Loader.php:747
 msgid "License Key Activation"
 msgstr ""
 
-#: ../Pro/License/Loader.php:354, ../Pro/License/Loader.php:331, ../Pro/License/Loader.php:738, ../Pro/License/Loader.php:715
+#: ../Pro/License/Loader.php:366, ../Pro/License/Loader.php:343, ../Pro/License/Loader.php:752, ../Pro/License/Loader.php:729
 msgid "License Key"
 msgstr ""
 
-#: ../Pro/License/Loader.php:364, ../Pro/License/Loader.php:335, ../Pro/License/Loader.php:748, ../Pro/License/Loader.php:719
+#: ../Pro/License/Loader.php:376, ../Pro/License/Loader.php:347, ../Pro/License/Loader.php:762, ../Pro/License/Loader.php:733
 msgid "License Status"
 msgstr ""
 
-#: ../Pro/License/Loader.php:371, ../Pro/License/Loader.php:623, ../Pro/License/Loader.php:755
+#: ../Pro/License/Loader.php:383, ../Pro/License/Loader.php:637, ../Pro/License/Loader.php:769
 msgid "Activate License"
 msgstr ""
 
-#: ../Pro/License/Loader.php:322
+#: ../Pro/License/Loader.php:334
 msgid "License Key Deactivation"
 msgstr ""
 
-#: ../Pro/License/Loader.php:325
+#: ../Pro/License/Loader.php:337
 msgid "Deactivates an License Key Key so it can be used on another blog."
 msgstr ""
 
-#: ../Pro/License/Loader.php:342, ../Pro/License/Loader.php:621, ../Pro/License/Loader.php:726
+#: ../Pro/License/Loader.php:354, ../Pro/License/Loader.php:635, ../Pro/License/Loader.php:740
 msgid "Deactivate License"
 msgstr ""
 
-#: ../Pro/License/Loader.php:439
+#: ../Pro/License/Loader.php:453
 msgid "Oops! Security nonce is invalid."
 msgstr ""
 
-#: ../Pro/License/Loader.php:535, ../Pro/License/Loader.php:596
+#: ../Pro/License/Loader.php:549, ../Pro/License/Loader.php:610
 msgid "The License Key activation could not be commpleted due to an unknown error possibly on the store server The activation results were empty."
 msgstr ""
 
-#: ../Pro/License/Loader.php:519
+#: ../Pro/License/Loader.php:533
 msgid "Connection failed to the License Key API server. Try again later. There may be a problem on your server preventing outgoing requests, or the store is blocking your request to activate the plugin/theme."
 msgstr ""
 
-#: ../Pro/License/Loader.php:543
+#: ../Pro/License/Loader.php:557
 msgid "License or Product ID is invalid."
 msgstr ""
 
-#: ../Pro/License/Loader.php:562
+#: ../Pro/License/Loader.php:576
 msgid "The License Key is missing from the deactivation request."
 msgstr ""
 
-#: ../Pro/License/Loader.php:581
+#: ../Pro/License/Loader.php:595
 msgid "License Key deactivated. "
 msgstr ""
 
-#: ../Pro/License/Loader.php:605
+#: ../Pro/License/Loader.php:619
 msgid "The License Key is already deactivated."
 msgstr ""
 
-#: ../Pro/License/Loader.php:706
+#: ../Pro/License/Loader.php:720
 msgid "License Deactivation"
 msgstr ""
 
-#: ../Pro/License/Loader.php:709
+#: ../Pro/License/Loader.php:723
 msgid "Deactivates an License Key so it can be used on another blog."
-msgstr ""
-
-#: ../Pro/Rules/Pxlabsc2c_Admin_Page.php:42, ../Pro/Rules/Pxlabsc2c_Admin_Page.php:43
-msgid "Copy Rules"
 msgstr ""
 
 #. translators: %s: the name of the rule that was copied

@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ButtonSample } from "@/components/preview";
 import { Button } from "@/components/ui/button";
 import { Confirm, Modal, useToast } from "@/components/ui/feedback";
@@ -51,8 +51,8 @@ function SizeField({ label, value, min, max, onChange }: { label: string; value:
             <span className="text-[12px] font-medium text-ink-2">{label}</span>
             <div className="flex h-8.5 items-center gap-3">
                 {/* 9999 means fully round; the slider covers what can be told apart. */}
-                <input type="range" aria-label={label} className="w-full min-w-0 cursor-pointer accent-accent" min={min} max={Math.min(max, 100)} value={Math.min(value, 100)} onChange={(event) => set(event.target.value)} />
-                <Input type="number" aria-label={sprintf(__("%s, number", "copy-to-clipboard"), label)} className="w-18 shrink-0 px-2 text-right tabular-nums" min={min} max={max} value={value} onChange={(event) => set(event.target.value)} />
+                <input type="range" aria-label={label} className="pxlabsc2c_range w-full min-w-0 cursor-pointer p-0" style={{ "--fill": `${((Math.min(value, 100) - min) / (Math.min(max, 100) - min)) * 100}%` } as CSSProperties} min={min} max={Math.min(max, 100)} value={Math.min(value, 100)} onChange={(event) => set(event.target.value)} />
+                <Input type="number" aria-label={sprintf(__("%s, number", "copy-to-clipboard"), label)} className="pxlabsc2c_number w-14 shrink-0 px-1 text-center tabular-nums" min={min} max={max} value={value} onChange={(event) => set(event.target.value)} />
             </div>
         </div>
     );

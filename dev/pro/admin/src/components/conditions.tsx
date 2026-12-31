@@ -114,7 +114,7 @@ export function Conditions({ groups, onChange }: { groups: ConditionGroup[]; onC
                                 </div>
                             );
                         })}
-                        <Button variant="ghost" className="self-start" onClick={() => setRules(at, [...group.rules, start("post_type")])}>
+                        <Button variant="outline" className="mt-1 self-start" onClick={() => setRules(at, [...group.rules, start("post_type")])}>
                             <Plus />
                             {__("And", "copy-to-clipboard")}
                         </Button>

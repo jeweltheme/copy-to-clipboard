@@ -107,7 +107,7 @@ export function Section({ title, note, icon, tone, children }: { title: string; 
 
 export const Caption = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (
     <div className="flex min-h-7 items-center justify-between gap-2">
-        <h3 className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-ink-3">{children}</h3>
+        <h3 className="whitespace-nowrap text-[11.5px] font-bold uppercase tracking-[0.05em] text-ink-3">{children}</h3>
         {action}
     </div>
 );
