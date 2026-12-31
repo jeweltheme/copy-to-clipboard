@@ -13,7 +13,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 	/**
 	 * Subscribe Class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Subscribe extends Notice {
 
@@ -24,7 +24,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Construct method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct() {
 			parent::__construct();
@@ -34,7 +34,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Subscribe method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function copy_to_clipboard_subscribe() {
 			check_ajax_referer( 'copy_to_clipboard_subscribe_nonce' );
@@ -66,7 +66,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Notice Header
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function notice_header() {
 			return '';
@@ -75,7 +75,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Notice footer
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function notice_footer() {
 			return '';
@@ -84,7 +84,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Set Title
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function set_title() {
 			printf(
@@ -96,7 +96,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Notice Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function notice_content() {
 			$userdata = \wp_get_current_user();
@@ -119,8 +119,8 @@ if ( ! class_exists( 'Subscribe' ) ) {
 						<?php
 						printf(
 							/* translators: %s: link to the privacy policy */
-							esc_html__( 'Your name and email address are sent to Jewel Theme. %s', 'copy-to-clipboard' ),
-							'<a href="https://jeweltheme.com/privacy-policy" target="_blank" rel="noopener">' . esc_html__( 'Privacy Policy', 'copy-to-clipboard' ) . '</a>'
+							esc_html__( 'Your name and email address are sent to Pixar Labs. %s', 'copy-to-clipboard' ),
+							'<a href="https://pixarlabs.com/privacy-policy" target="_blank" rel="noopener">' . esc_html__( 'Privacy Policy', 'copy-to-clipboard' ) . '</a>'
 						);
 						?>
 					</p>
@@ -132,7 +132,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Rate URL
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function plugin_rate_url() {
 			return 'https://wordpress.org/plugins/' . COPYTOCLIPBOARD_SLUG;
@@ -141,7 +141,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Footer content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function footer_content() {
 			?>
@@ -160,7 +160,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		/**
 		 * Intervals
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function intervals() {
 			return array( 5, 4, 10, 20, 15, 25, 30 );
@@ -172,7 +172,7 @@ if ( ! class_exists( 'Subscribe' ) ) {
 		 * @param [type] $trigger_time .
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function core_script( $trigger_time ) {
 			parent::core_script( $trigger_time );

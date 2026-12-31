@@ -11,7 +11,7 @@ trait User_Data {
 	/**
 	 * Get plugins list
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_plugins_list() {
 		if ( ! function_exists( 'get_plugins' ) ) {
@@ -57,7 +57,7 @@ trait User_Data {
 	/**
 	 * Get Server Info
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_server_info() {
 		global $wpdb;
@@ -87,7 +87,7 @@ trait User_Data {
 	/**
 	 * Get WP Info
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_wp_info() {
 		$wp_data = array();
@@ -112,7 +112,7 @@ trait User_Data {
 	/**
 	 * Get User Counts
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_user_counts() {
 		$user_count          = array();
@@ -134,7 +134,7 @@ trait User_Data {
 	/**
 	 * Get Site Name
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_site_name() {
 		$site_name = get_bloginfo( 'name' );
@@ -155,7 +155,7 @@ trait User_Data {
 	 * Check if Local Server
 	 *
 	 * @return boolean
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function is_local_server() {
 		$host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : 'localhost';
@@ -176,7 +176,7 @@ trait User_Data {
 	/**
 	 * Get IP Address
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_user_ip_address() {
 		$response = wp_remote_get( 'https://icanhazip.com/' );
@@ -200,7 +200,7 @@ trait User_Data {
 	 * @param array $contact Name and email address.
 	 *
 	 * @return array|\WP_Error
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function send_diagnostic_data( $contact ) {
 		$all_plugins = $this->get_plugins_list();
@@ -229,7 +229,7 @@ trait User_Data {
 	 * @param array $data .
 	 *
 	 * @return array|\WP_Error
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function send_to_crm( $data ) {
 		$data = array_merge(

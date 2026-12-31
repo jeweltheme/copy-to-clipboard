@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Feedback
  *
- * @author Jewel Theme <support@jeweltheme.com>
+ * @author Pixar Labs <hello@pixarlabs.com>
  */
 class Feedback {
 
@@ -21,7 +21,7 @@ class Feedback {
 	 * Construct Method
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
     public function __construct(){
         add_action( 'admin_enqueue_scripts' , [ $this,'admin_suvery_scripts'] );
@@ -136,8 +136,8 @@ class Feedback {
             </header>
             <div class="copy-to-clipboard-deactivate-info">
                 <?php echo wp_sprintf( '%1$s %2$s.', esc_html__( 'If you have a moment, please share why you are deactivating', 'copy-to-clipboard' ), esc_html( COPYTOCLIPBOARD ) ); ?>
-                <?php esc_html_e( 'Submitting sends your answer, name and email address to Jewel Theme.', 'copy-to-clipboard' ); ?>
-                <a href="https://jeweltheme.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy Policy', 'copy-to-clipboard' ); ?></a>
+                <?php esc_html_e( 'Submitting sends your answer, name and email address to Pixar Labs.', 'copy-to-clipboard' ); ?>
+                <a href="https://pixarlabs.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy Policy', 'copy-to-clipboard' ); ?></a>
             </div>
             <div class="copy-to-clipboard-deactivate-content-wrapper">
                 <form action="#" class="copy-to-clipboard-deactivate-form-wrapper">

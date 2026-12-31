@@ -12,7 +12,7 @@ if ( ! class_exists( 'Upgrader' ) ) {
 	/**
 	 * Plugin Upgrader Class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Upgrader {
 

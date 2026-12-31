@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Coupon options of the shortcode and block: "reveal" and "link"
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 class Coupon {
 

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * [copy2clip] shortcode, also used to render the block
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 class Shortcode {
 

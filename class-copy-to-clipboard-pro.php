@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Pro add-on, needs the free plugin to be active
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 final class Copy_To_Clipboard_Pro {
 
@@ -58,7 +58,6 @@ final class Copy_To_Clipboard_Pro {
 		if ( copy_to_clipboard_is_premium() ) {
 			new Selectors();
 			new Coupon();
-			new Analytics();
 
 			require_once COPYTOCLIPBOARD_PRO_DIR . 'Pro/Rules/bootstrap.php';
 			pxlabsc2c_start_rules();

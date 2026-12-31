@@ -2,7 +2,7 @@
     "name": "copy-to-clipboard",
     "version": "1.0.2",
     "description": "Text Copy to Clipboard on WordPress way",
-    "author": "Jewel Theme",
+    "author": "Pixar Labs",
     "license": "GPLv3 or later",
     "private": true,
     "engines": {

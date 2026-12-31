@@ -13,7 +13,7 @@ if ( ! class_exists( 'Assets' ) ) {
 	/**
 	 * Assets Class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 * @version     1.0.2
 	 */
 	class Assets {
@@ -21,7 +21,7 @@ if ( ! class_exists( 'Assets' ) ) {
 		/**
 		 * Constructor method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct() {
 			add_action( 'wp_enqueue_scripts', array( $this, 'copy_to_clipboard_enqueue_scripts' ), 100 );
@@ -48,7 +48,7 @@ if ( ! class_exists( 'Assets' ) ) {
 		/**
 		 * Get environment mode
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function get_mode() {
 			return defined( 'WP_DEBUG' ) && WP_DEBUG ? 'development' : 'production';
@@ -121,7 +121,7 @@ if ( ! class_exists( 'Assets' ) ) {
 				)
 			);
 
-			if ( 'toplevel_page_copy-to-clipboard' === $hook ) {
+			if ( get_plugin_page_hookname( \COPYTOCLIPBOARD\Inc\Classes\Admin_Menu::BUILDER, 'copy-to-clipboard' ) === $hook ) {
 				wp_enqueue_style( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'css/copy-to-clipboard-builder.css', array( 'wp-components', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER );
 				wp_enqueue_script( 'copy-to-clipboard-builder', COPYTOCLIPBOARD_ASSETS . 'js/copy-to-clipboard-builder.js', array( 'wp-api-fetch', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'copy-to-clipboard-frontend' ), COPYTOCLIPBOARD_VER, true );
 				wp_add_inline_script( 'copy-to-clipboard-builder', 'window.copy2clipButtons = ' . wp_json_encode( \COPYTOCLIPBOARD\Inc\Classes\Buttons::all() ) . ';', 'before' );

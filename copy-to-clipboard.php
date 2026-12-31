@@ -7,8 +7,8 @@
  * Version:     1.0.2
  * Requires at least: 6.3
  * Requires PHP: 7.4
- * Author:      Jewel Theme
- * Author URI:  https://jeweltheme.com
+ * Author:      Pixar Labs
+ * Author URI:  https://pixarlabs.com
  * Text Domain: copy-to-clipboard
  * Domain Path: /languages
  * License:     GPLv3 or later

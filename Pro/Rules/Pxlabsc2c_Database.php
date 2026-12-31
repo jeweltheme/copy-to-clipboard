@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Pxlabsc2c_Database {
 
 	const CRON    = 'pxlabsc2c_analytics_cleanup';
-	const SOURCES = array( 'injector', 'shortcode', 'block', 'elementor' );
+	const SOURCES = array( 'injector', 'shortcode', 'block', 'elementor', 'automatic' );
 
 	/**
 	 * Construct method

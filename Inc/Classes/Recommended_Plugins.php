@@ -12,7 +12,7 @@ if ( ! class_exists( 'Recommended_Plugins' ) ) {
 	/**
 	 * Recommended Plugins class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Recommended_Plugins extends Recommended {
 

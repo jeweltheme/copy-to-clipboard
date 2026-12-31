@@ -96,6 +96,11 @@
         text-decoration: none;
     }
 
+    /* wp-admin changes link colors in 0.05s, which looks like a flash on something as large as a card. */
+    a {
+        transition: color 0.15s, background-color 0.15s;
+    }
+
     a:focus {
         box-shadow: none;
     }
@@ -110,9 +115,39 @@
     }
 }
 
-/* wp-admin keeps room for its own footer, which would push the sticky panels under the header. */
-#wpbody-content:has(#copy-to-clipboard-admin-app) {
-    padding-bottom: 0;
+/*
+ * Our footer takes the place of WordPress's. The page can be longer than the app when the
+ * admin menu is, so the app is stretched all the way down. The menu floats out of a zero
+ * width column: wp-admin's own margin keeps the room for it, in every width and when folded.
+ */
+body:has(#copy-to-clipboard-admin-app) {
+    #wpwrap,
+    #wpcontent,
+    #wpbody,
+    #wpbody-content {
+        display: flex;
+    }
+
+    #wpcontent,
+    #wpbody,
+    #wpbody-content {
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        height: auto;
+    }
+
+    #wpbody-content {
+        padding-bottom: 0;
+    }
+
+    #adminmenumain {
+        width: 0;
+    }
+
+    #wpfooter {
+        display: none;
+    }
 }
 
 /* The browser's own slider has a grey outline, and number arrows push the number off center. */
@@ -158,7 +193,9 @@
 }
 
 #copy-to-clipboard-admin-app {
-    min-height: calc(100vh - 32px);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     margin-left: -20px;
     background: #f8fafc;
 

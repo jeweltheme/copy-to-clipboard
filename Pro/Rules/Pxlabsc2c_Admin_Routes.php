@@ -1,6 +1,9 @@
 <?php
 namespace Pxlabsc2c\Pro\Rules;
 
+use COPYTOCLIPBOARD\Inc\Classes\Settings;
+use COPYTOCLIPBOARD\Pro\Selectors;
+
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,6 +37,7 @@ class Pxlabsc2c_Admin_Routes {
 		$this->route( '/presets' . $id, array( 'POST' => 'save_preset', 'DELETE' => 'delete_preset' ) );
 		$this->route( '/analytics/summary', array( 'GET' => 'get_summary' ) );
 		$this->route( '/analytics/report', array( 'GET' => 'get_report' ) );
+		$this->route( '/settings', array( 'GET' => 'get_settings', 'POST' => 'save_settings' ) );
 	}
 
 	/**
@@ -61,6 +65,30 @@ class Pxlabsc2c_Admin_Routes {
 	 */
 	public function can_manage() {
 		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * The automatic copy buttons: the options of the free plugin and of Pro together.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function get_settings() {
+		return new \WP_REST_Response( Settings::sanitize( get_option( 'copy_to_clipboard_settings' ) ) + Selectors::sanitize( get_option( Selectors::OPTION ) ) );
+	}
+
+	/**
+	 * Save the automatic copy buttons.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function save_settings( $request ) {
+		$data = (array) $request->get_json_params();
+		update_option( 'copy_to_clipboard_settings', Settings::sanitize( $data ) );
+		update_option( Selectors::OPTION, Selectors::sanitize( $data ) );
+
+		return $this->get_settings();
 	}
 
 	/**

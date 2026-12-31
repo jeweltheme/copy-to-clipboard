@@ -1,11 +1,11 @@
-import { ChevronRight, CircleCheck, CirclePause, ClipboardList, Database, Image, LayoutTemplate, MousePointerClick, Plus, Ticket, Zap } from "lucide-react";
+import { ChevronRight, Database, Image, LayoutTemplate, Plus, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AddRule, Bar, Caption, IconBox, Page, type Tone } from "@/components/shell";
+import { AddRule, Bar, Page } from "@/components/shell";
 import { Button } from "@/components/ui/button";
-import { Card, Chip, Empty, Problem, Skeleton } from "@/components/ui/card";
+import { Card, CardTitle, Chip, Empty, Problem, Skeleton } from "@/components/ui/card";
 import { useRules, useSummary } from "@/lib/api";
-import { __, boot, sprintf } from "@/lib/types";
+import { __, boot } from "@/lib/types";
 import { errorText, number } from "@/lib/utils";
 
 export const Stat = ({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) => (
@@ -16,16 +16,12 @@ export const Stat = ({ label, value, note }: { label: string; value: ReactNode; 
     </Card>
 );
 
-const Tile = ({ tone, icon, label, value, badge, children }: { tone: Tone; icon: ReactNode; label: string; value: ReactNode; badge?: ReactNode; children?: ReactNode }) => (
-    <Card className="flex min-h-48 flex-col">
-        <div className="flex items-start justify-between">
-            <IconBox tone={tone}>{icon}</IconBox>
-            {badge}
-        </div>
-        <p className="mb-auto mt-5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-mute">{label}</p>
-        <div className="mt-4 text-[28px] font-bold leading-tight tabular-nums text-ink">{value}</div>
-        {children}
-    </Card>
+/** A number that opens the screen behind it. */
+const StatLink = ({ to, ...stat }: { to: string; label: string; value: ReactNode }) => (
+    <Link to={to} className="group relative block rounded-card">
+        <Stat {...stat} />
+        <ChevronRight className="absolute right-4 top-1/2 size-4 -translate-y-1/2 text-mute group-hover:text-accent" />
+    </Link>
 );
 
 const Health = ({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) => (
@@ -47,7 +43,7 @@ export function Dashboard() {
     const total = rules.data?.length ?? 0;
     const active = rules.data?.filter((rule) => rule.is_active).length ?? 0;
     const recent = [...(rules.data ?? [])].sort((a, b) => (b.modified ?? "").localeCompare(a.modified ?? "")).slice(0, 5);
-    const pending = <Skeleton className="h-8 w-14" />;
+    const pending = <Skeleton className="h-7.5 w-14" />;
     const https = boot.siteUrl.startsWith("https:");
 
     return (
@@ -61,25 +57,15 @@ export function Dashboard() {
                         <Problem message={errorText(rules.error ?? summary.error)} />
                     </div>
                 )}
-                <div className="grid grid-cols-4 gap-6 max-[1100px]:grid-cols-2 max-[480px]:grid-cols-1">
-                    <Tile tone="accent" icon={<ClipboardList />} label={__("Total rules", "copy-to-clipboard")} value={rules.data ? number(total) : pending} />
-                    <Tile tone="blue" icon={<CircleCheck />} label={__("Active rules", "copy-to-clipboard")} value={rules.data ? number(active) : pending}>
-                        {total > 0 && (
-                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-wash" role="img" aria-label={sprintf(__("%1$d of %2$d rules are active", "copy-to-clipboard"), active, total)}>
-                                <div className="h-full rounded-full bg-[#3b82f6]" style={{ width: `${(active / total) * 100}%` }} />
-                            </div>
-                        )}
-                    </Tile>
-                    <Tile tone="purple" icon={<CirclePause />} label={__("Paused rules", "copy-to-clipboard")} value={rules.data ? number(total - active) : pending} />
-                    <Tile tone="warn" icon={<Ticket />} label={__("License", "copy-to-clipboard")} value="Pro" badge={<Chip tone="ok">{__("Active", "copy-to-clipboard")}</Chip>}>
-                        <span className="mt-1 text-[12px] text-mute">v{boot.version}</span>
-                    </Tile>
+                <div className="grid grid-cols-3 gap-6 max-[600px]:grid-cols-1 max-[600px]:gap-3">
+                    <StatLink to="/rules?status=active" label={__("Active rules", "copy-to-clipboard")} value={rules.data ? number(active) : pending} />
+                    <StatLink to="/rules?status=paused" label={__("Paused rules", "copy-to-clipboard")} value={rules.data ? number(total - active) : pending} />
+                    <StatLink to="/analytics" label={__("Copies, last 30 days", "copy-to-clipboard")} value={summary.data ? number(summary.data.total_30d) : pending} />
                 </div>
 
-                <div className="mt-8 grid grid-cols-[minmax(0,2fr)_minmax(300px,1fr)] gap-8 max-[1100px]:grid-cols-1">
-                    <Card className="px-6 py-6">
-                        <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink">{__("Recent rules", "copy-to-clipboard")}</h2>
-                        <p className="mb-6 text-[12.5px] text-mute">{__("The rules you changed last", "copy-to-clipboard")}</p>
+                <div className="mt-8 grid items-start grid-cols-[minmax(0,2fr)_minmax(300px,1fr)] gap-8 max-[1100px]:grid-cols-1">
+                    <Card>
+                        <CardTitle>{__("Recent rules", "copy-to-clipboard")}</CardTitle>
                         {!rules.data && !rules.error && <Skeleton className="h-40" />}
                         {rules.data?.length === 0 && (
                             <Empty
@@ -94,7 +80,7 @@ export function Dashboard() {
                         <ul className="flex flex-col gap-3">
                             {recent.map((rule) => (
                                 <li key={rule.id}>
-                                    <Link to={`/rules/${rule.id}`} className="flex items-center gap-3 rounded-ctl border border-line-soft bg-page px-4 py-4 hover:border-accent-line">
+                                    <Link to={`/rules/${rule.id}`} className="flex items-center gap-3 rounded-ctl border border-line-soft bg-page px-4 py-4 hover:bg-wash">
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate text-[14px] font-semibold text-ink">{rule.title}</span>
                                             <code className="mt-1 block truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</code>
@@ -114,29 +100,26 @@ export function Dashboard() {
 
                     <div className="flex flex-col gap-6">
                         <Card>
-                            <Caption>{__("Quick actions", "copy-to-clipboard")}</Caption>
-                            <div className="mt-2 grid grid-cols-2 gap-3 text-center text-[12px] font-semibold">
+                            <CardTitle>{__("Quick actions", "copy-to-clipboard")}</CardTitle>
+                            <div className="grid grid-cols-2 gap-3 text-center text-[12px] font-semibold">
                                 <Link to="/rules/new" className="flex flex-col items-center gap-2 rounded-box border border-accent-line bg-accent-soft px-2 py-4 text-accent-ink hover:bg-accent-pale hover:text-accent-ink">
                                     <Plus className="size-5" />
                                     {__("New rule", "copy-to-clipboard")}
                                 </Link>
-                                <a href={boot.dashboardUrl} className="flex flex-col items-center gap-2 rounded-box border border-line bg-card px-2 py-4 text-ink-2 hover:bg-wash">
+                                <a href={boot.builderUrl} className="flex flex-col items-center gap-2 rounded-box border border-line bg-card px-2 py-4 text-ink-2 hover:bg-wash">
                                     <LayoutTemplate className="size-5" />
                                     {__("Shortcode builder", "copy-to-clipboard")}
                                 </a>
                             </div>
                         </Card>
                         <Card>
-                            <Caption>{__("System health", "copy-to-clipboard")}</Caption>
-                            <ul className="mt-2 divide-y divide-line-soft">
+                            <CardTitle>{__("System health", "copy-to-clipboard")}</CardTitle>
+                            <ul className="divide-y divide-line-soft">
                                 <Health icon={<Zap />} label={__("Copy buttons on the site", "copy-to-clipboard")}>
                                     <Chip tone={active ? "ok" : "neutral"}>{active ? __("Active", "copy-to-clipboard") : __("Off", "copy-to-clipboard")}</Chip>
                                 </Health>
                                 <Health icon={<Image />} label={__("Copying images (needs HTTPS)", "copy-to-clipboard")}>
                                     <Chip tone={https ? "ok" : "warn"}>{https ? __("Works", "copy-to-clipboard") : __("As text only", "copy-to-clipboard")}</Chip>
-                                </Health>
-                                <Health icon={<MousePointerClick />} label={__("Copies, last 30 days", "copy-to-clipboard")}>
-                                    <span className="font-semibold tabular-nums text-ink">{summary.data ? number(summary.data.total_30d) : "…"}</span>
                                 </Health>
                                 <Health icon={<Database />} label={__("Copies in all", "copy-to-clipboard")}>
                                     <span className="font-semibold tabular-nums text-ink">{summary.data ? number(summary.data.total_all) : "…"}</span>
@@ -144,8 +127,8 @@ export function Dashboard() {
                             </ul>
                         </Card>
                         <Card>
-                            <Caption>{__("Latest updates", "copy-to-clipboard")}</Caption>
-                            <ul className="mt-1 divide-y divide-line-soft">
+                            <CardTitle>{__("Latest updates", "copy-to-clipboard")}</CardTitle>
+                            <ul className="divide-y divide-line-soft">
                                 {UPDATES.map(([to, title, text]) => (
                                     <li key={to} className="py-3">
                                         <Link to={to} className="group block">

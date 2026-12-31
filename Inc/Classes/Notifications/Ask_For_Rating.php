@@ -12,14 +12,14 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 	/**
 	 * Ask For Rating Class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Ask_For_Rating extends Notice {
 
 		/**
 		 * Notice Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function notice_content() {
 			printf(
@@ -32,7 +32,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Rate Plugin URL
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function plugin_rate_url() {
 			return 'https://wordpress.org/support/plugin/copy-to-clipboard/reviews/#new-post';
@@ -41,7 +41,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Footer content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function footer_content() {
 			?>
@@ -60,7 +60,7 @@ if ( ! class_exists( 'Ask_For_Rating' ) ) {
 		/**
 		 * Intervals
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function intervals() {
 			return array( 7, 11, 15, 15, 10, 20, 25, 30 );

@@ -42,7 +42,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * Construct Method
 		 *
 		 * @param [type] $args .
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct( $args ) {
 			$this->wc_am_api_resources_key = $this->data_key . '_resource_key';
@@ -81,7 +81,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Run Schedule eventds
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function setup_refresh_event() {
 			// Fire refresh event .
@@ -97,7 +97,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Clear Schedule Events
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function clear_refresh_event() {
 			wp_clear_scheduled_hook( self::get_prefixed( 'refresh_event' ) );
@@ -126,7 +126,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Refresh key
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function refresh() {
 			if ( $this->get_api_key_status( true ) ) {
@@ -140,7 +140,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Ger Resources
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function get_resource() {
 			$data = get_option( $this->data_key );
@@ -158,7 +158,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * @param [type] $plan_name .
 		 *
 		 * @return boolean
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function is_plan( $plan_name ) {
 
@@ -188,7 +188,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * check is_free_plan
 		 *
 		 * @return boolean
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function is_free_plan() {
 			return ! $this->get_api_key_status();
@@ -208,7 +208,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * Check is premium plan
 		 *
 		 * @return boolean
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function is_premium() {
 			return $this->is_unlocked() || $this->get_api_key_status();
@@ -218,7 +218,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * Check can use premium code
 		 *
 		 * @return boolean
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function can_use_premium_code() {
 
@@ -249,7 +249,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Load settings
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function load_settings() {
 			// Do not remove this method, This should be empty to override the parent method.
@@ -258,7 +258,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Register Menu
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function register_menu() {
 			$page_title = esc_html__( 'License Activation', 'copy-to-clipboard' );
@@ -296,7 +296,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * license key status
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function get_wc_am_api_key_status() {
 			ob_start();
@@ -307,7 +307,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Configuration page
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function config_page() {
 			$license_status    = $this->get_wc_am_api_key_status();
@@ -435,7 +435,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 *
 		 * @param [type] $key .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function plugin_base_key( $key ) {
 			return md5( $key . '_' . self::$plugin_basename );
@@ -460,7 +460,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 * License Active
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function activate_license() {
 			$this->verify_request();
@@ -562,7 +562,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Deactivate License
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function deactivate_license() {
 			$this->verify_request();
@@ -626,7 +626,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 *
 		 * @param [type] $links .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function license_popup_link( $links ) {
 			$popup_target = self::get_prefixed( 'copy-to-clipboard-popup' );
@@ -645,7 +645,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 *
 		 * @param [type] $text .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function get_prefixed( $text ) {
 			return $text . '__' . dirname( self::$plugin_basename );
@@ -654,7 +654,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * Get Actiavation Status
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function get_activation_status() {
 			return get_option( $this->wc_am_activated_key );
@@ -665,7 +665,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		 *
 		 * @param [type] $hook .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function admin_scripts( $hook = '' ) {
 			wp_enqueue_style( self::get_prefixed( 'copy-to-clipboard-license' ), plugin_dir_url( __FILE__ ) . '/assets/license.css', null, time() );
@@ -682,7 +682,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		/**
 		 * View License Popup
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function view_license_popup() {
 			if ( ! current_user_can( 'manage_options' ) ) {

@@ -212,3 +212,111 @@
     }
 
 }
+
+/* Main page without Pro: the header of the Pro app, dev/pro/admin/src/components/shell.tsx. */
+.pxlabsc2c_main_header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px 16px;
+    min-height: 64px;
+    margin-inline-start: -20px;
+    padding: 8px 24px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08);
+    background: #fff;
+
+    h1 {
+        margin: 0;
+        padding: 0;
+        color: #18181b;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    @media (max-width: 782px) {
+        grid-template-columns: 1fr;
+        margin-inline-start: -10px;
+        padding-inline: 16px;
+    }
+}
+
+.pxlabsc2c_main_title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pxlabsc2c_main_nav {
+    display: flex;
+    gap: 2px;
+
+    a {
+        padding: 6px 12px;
+        border-radius: 9px;
+        color: #52525b;
+        font-size: 12.5px;
+        text-decoration: none;
+
+        &:hover {
+            color: #18181b;
+        }
+
+        &[aria-current] {
+            background: #f4f4f5;
+            color: #18181b;
+            font-weight: 600;
+        }
+    }
+}
+
+.pxlabsc2c_main_card {
+    max-width: 640px;
+    padding: 8px 24px 16px;
+
+    li {
+        margin: 14px 0;
+    }
+}
+
+.pxlabsc2c_main_logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #5754d2;
+    color: #fff;
+}
+
+.pxlabsc2c_main_version {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6b6b74;
+    font-size: 11px;
+}
+
+.pxlabsc2c_main_upgrade {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus {
+        background: #eeeefc;
+        color: #4340b0;
+    }
+}

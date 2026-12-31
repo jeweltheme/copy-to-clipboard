@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Notice Model for Notification
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 abstract class Notice extends Notification {
 
@@ -22,7 +22,7 @@ abstract class Notice extends Notification {
 	/**
 	 * Get Key
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	final public function get_key() {
 		return 'copy_to_clipboard_notice_' . $this->get_id();
@@ -31,7 +31,7 @@ abstract class Notice extends Notification {
 	/**
 	 * Footer content
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function footer_content() {
 		return '';
@@ -40,7 +40,7 @@ abstract class Notice extends Notification {
 	/**
 	 * Notice Header
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function notice_header() { ?>
 		<div class="notice notice-copy-to-clipboard is-dismissible notice-<?php echo esc_attr( $this->color ); ?> copy-to-clipboard-notice-<?php echo esc_attr( $this->get_id() ); ?>">
@@ -52,7 +52,7 @@ abstract class Notice extends Notification {
 	/**
 	 * Notice Content
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function notice_content() {
 	}
@@ -61,7 +61,7 @@ abstract class Notice extends Notification {
 	 * Notice Footer
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function notice_footer() {
 		?>
@@ -77,7 +77,7 @@ abstract class Notice extends Notification {
 	 * @param [type] $trigger_time .
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function core_script( $trigger_time ) {
 		?>

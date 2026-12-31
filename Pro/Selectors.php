@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Automatic copy buttons by CSS selector and post type
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 class Selectors {
 
@@ -47,7 +47,7 @@ class Selectors {
 	 * Add the fields to the settings page of the free plugin
 	 */
 	public function register() {
-		register_setting( Settings::PAGE, self::OPTION, array( 'sanitize_callback' => array( $this, 'sanitize' ) ) );
+		register_setting( Settings::PAGE, self::OPTION, array( 'sanitize_callback' => array( __CLASS__, 'sanitize' ) ) );
 
 		add_settings_field( 'copy_to_clipboard_selectors', esc_html__( 'Other elements', 'copy-to-clipboard' ), array( $this, 'selectors_field' ), Settings::PAGE, Settings::PAGE, array( 'label_for' => 'copy_to_clipboard_selectors' ) );
 		add_settings_field( 'copy_to_clipboard_post_types', esc_html__( 'Show only on', 'copy-to-clipboard' ), array( $this, 'post_types_field' ), Settings::PAGE, Settings::PAGE );
@@ -91,7 +91,7 @@ class Selectors {
 	 *
 	 * @return array
 	 */
-	public function sanitize( $value ) {
+	public static function sanitize( $value ) {
 		$selectors = isset( $value['selectors'] ) ? $value['selectors'] : array();
 		$selectors = is_array( $selectors ) ? $selectors : explode( "\n", $selectors );
 

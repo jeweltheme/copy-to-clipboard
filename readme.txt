@@ -17,7 +17,7 @@ Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, o
 
 **Free features**
 
-* Copy buttons on all code blocks and quotes of your site, switched on with one checkbox under "Copy2Clipboard > Settings"
+* Copy buttons on all code blocks and quotes of your site, switched on with one checkbox in "Copy2Clipboard", tab "Settings"
 * Block and shortcode, with a Builder that shows a live preview
 * Save as many buttons as you need in the Builder and use each with a short shortcode like `[copy2clip id="1"]`: change a saved button once and it changes everywhere
 * Three layouts: field with button, text with button inside a sentence, or button only
@@ -36,7 +36,7 @@ Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, o
 * Copy as text, HTML, image, JSON or SVG, and open a page after copying
 * Copy buttons on any element of your site, by CSS selector and post type
 * Coupons: hide the code until it is copied and open a link, such as your shop, at the same time
-* Analytics: which texts are copied and on which page, with CSV export and without storing visitor data
+* Analytics: how often your buttons are used, by rule, page, source and device, with CSV export and without personal data
 
 The plugin is fully customizable, allowing you to change the button text, button style, and button position to match your website's branding and design. You can also choose whether to include a tooltip or not, which will provide users with a message once they copy the text.
 
@@ -45,27 +45,27 @@ Copy To Clipboard is perfect for bloggers, marketers, and website owners who wan
 == Installation ==
 1. Install the plugin from "Plugins > Add New", or upload the "copy-to-clipboard" folder to `/wp-content/plugins/`.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Add the "Copy To Clipboard" block to your content, or create a shortcode in the "Copy2Clipboard" menu and paste it in.
+3. Add the "Copy To Clipboard" block to your content, or create a shortcode in "Copy2Clipboard > Builder" and paste it in.
 
 ### Liked copy-to-clipboard Plugins?
 Rate us on [WordPress Forum](https://wordpress.org/support/plugin/copy-to-clipboard/reviews/#new-post) 🙂
 
 
 == External services ==
-The plugin works without contacting any server. Only when you choose so, it sends data to Jewel Theme (`bo.jeweltheme.com`), the author of this plugin:
+The plugin works without contacting any server. Only when you choose so, it sends data to Pixar Labs (`bo.jeweltheme.com`), the author of this plugin:
 
 * **Discount form:** the name and email address you enter, when you submit the form.
 * **Deactivation survey:** your answer, name and email address, when you click "Submit & Deactivate". "Skip" sends nothing.
 * **Diagnostic data:** when you click "Allow" in the notice, once: server, PHP, MySQL and WordPress versions, theme, list of plugins, number of users, site language, name and URL, your name and email address, and the IP address of the server. The IP address is looked up at [icanhazip.com](https://icanhazip.com/), a service of [Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
-[Privacy Policy](https://jeweltheme.com/privacy-policy)
+[Privacy Policy](https://pixarlabs.com/privacy-policy)
 
 == Source Code ==
 [Source Code](https://github.com/litonarefin/copy-to-clipboard)
 
 == Support ==
-[Support Forum](https://jeweltheme.com/contact/)
-[Pre-Sale Questions](https://jeweltheme.com/contact/)
+[Support Forum](https://pixarlabs.com/contact)
+[Pre-Sale Questions](https://pixarlabs.com/contact)
 
 == ✋Want More - ==
 
@@ -94,7 +94,7 @@ To add the copy button, simply wrap the text you want to copy in the following s
 
 = How do I add copy buttons to all code blocks? =
 
-Go to "Copy2Clipboard > Settings", check "Code" and save. No post has to be edited.
+Go to "Copy2Clipboard", open the "Settings" tab, switch on code blocks and save. No post has to be edited.
 
 = Which options does the [copy] shortcode have? =
 

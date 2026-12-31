@@ -9,6 +9,7 @@ const NAV: [string, string][] = [
     ["/", __("Dashboard", "copy-to-clipboard")],
     ["/rules", __("Rules", "copy-to-clipboard")],
     ["/analytics", __("Analytics", "copy-to-clipboard")],
+    ["/settings", __("Settings", "copy-to-clipboard")],
 ];
 
 export const AddRule = () => (
@@ -23,7 +24,7 @@ export const AddRule = () => (
 /** Top of every screen: where you are, the other screens, and what can be done here. */
 export function Bar({ title, back, children }: { title: string; back?: string; children?: ReactNode }) {
     return (
-        <header className="sticky top-8 z-50 flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-card px-6 py-2 max-[782px]:static max-[782px]:px-4">
+        <header className="sticky top-8 z-50 flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-card px-6 py-2 min-[1280px]:grid min-[1280px]:grid-cols-[minmax(max-content,1fr)_auto_1fr] max-[782px]:static max-[782px]:px-4">
             <div className="flex min-w-0 items-center gap-3">
                 {back && (
                     <Link to={back} aria-label={__("Back", "copy-to-clipboard")} className="-ml-2 text-ink-3 hover:text-ink">
@@ -55,7 +56,7 @@ export function Bar({ title, back, children }: { title: string; back?: string; c
                     </NavLink>
                 ))}
             </nav>
-            <div className="ml-auto flex flex-wrap items-center gap-3">{children}</div>
+            <div className="ml-auto flex flex-wrap items-center gap-3 min-[1280px]:flex-nowrap min-[1280px]:whitespace-nowrap">{children}</div>
         </header>
     );
 }
@@ -65,7 +66,13 @@ export const Page = ({ children }: { children: ReactNode }) => <main className="
 export const Footer = () => (
     <footer className="sticky bottom-0 z-40 mt-auto flex h-11 items-center gap-3 border-t border-line bg-card px-6 text-[12.5px] text-mute max-[782px]:static max-[782px]:px-4">
         <span className="font-medium text-ink-2">{__("Copy to Clipboard", "copy-to-clipboard")}</span>
-        <a href="https://jeweltheme.com/contact/" target="_blank" rel="noopener" className="ml-auto flex items-center gap-1.5 hover:text-ink">
+        <span className="border-l border-line-strong pl-3">
+            {__("by", "copy-to-clipboard")}{" "}
+            <a href="https://pixarlabs.com" target="_blank" rel="noopener" className="text-accent hover:text-accent-hover">
+                Pixar Labs
+            </a>
+        </span>
+        <a href="https://pixarlabs.com/contact" target="_blank" rel="noopener" className="ml-auto flex items-center gap-1.5 hover:text-ink">
             <LifeBuoy className="size-3.5" />
             {__("Support", "copy-to-clipboard")}
         </a>
@@ -79,9 +86,9 @@ const TONES = {
     purple: "border-[#e9d5ff] bg-[#faf5ff] text-[#9333ea]",
     warn: "border-[#fde68a] bg-warn-soft text-[#b45309]",
 };
-export type Tone = keyof typeof TONES;
+type Tone = keyof typeof TONES;
 
-export const IconBox = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
+const IconBox = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
     <span className={cn("grid size-10 shrink-0 place-items-center rounded-ctl border [&_svg]:size-4.5", TONES[tone])}>{children}</span>
 );
 

@@ -29,6 +29,7 @@ class Pxlabsc2c_Frontend {
 		add_action( 'init', array( $this, 'register_assets' ), 5 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_rules' ) );
 		add_action( 'pxlabsc2c_copy_enqueued', array( __CLASS__, 'enqueue' ) );
+		add_action( 'wp_footer', array( $this, 'count_other_buttons' ), 6 );
 		add_filter( 'pxlabsc2c_copy_attributes', array( $this, 'link' ), 10, 2 );
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar' ), 100 );
 	}
@@ -66,6 +67,15 @@ class Pxlabsc2c_Frontend {
 			),
 		);
 		wp_add_inline_script( self::HANDLE, 'window.pxlabsc2c_config=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+	}
+
+	/**
+	 * Also count copies of the [copy2clip] shortcode, its block and the automatic buttons.
+	 */
+	public function count_other_buttons() {
+		if ( wp_script_is( 'copy-to-clipboard-frontend' ) ) {
+			self::enqueue();
+		}
 	}
 
 	/**

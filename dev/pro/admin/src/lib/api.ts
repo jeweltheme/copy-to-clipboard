@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Preset, Range, Report, Rule, SavedRule } from "./types";
+import type { Preset, Range, Report, Rule, SavedRule, Settings } from "./types";
 
 // wp-api-fetch sends the REST nonce, and renews it when the page has been open for long.
 function request<T>(path: string, method = "GET", data?: unknown) {
@@ -41,3 +41,9 @@ export const useBulkRules = () =>
 
 export const useSavePreset = () => useChange("presets", (preset: Omit<Preset, "id">) => request<Preset>("/presets", "POST", preset));
 export const useDeletePreset = () => useChange("presets", (id: number) => request(`/presets/${id}`, "DELETE"));
+
+export const useSettings = () => useQuery({ queryKey: ["settings"], queryFn: () => request<Settings>("/settings") });
+export const useSaveSettings = () => {
+    const client = useQueryClient();
+    return useMutation({ mutationFn: (settings: Settings) => request<Settings>("/settings", "POST", settings), onSuccess: (saved) => client.setQueryData(["settings"], saved) });
+};

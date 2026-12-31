@@ -15,7 +15,7 @@ if ( ! class_exists( 'Client' ) ) {
 	/**
 	 * Client Class
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Client {
 
@@ -77,7 +77,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 * @param string  $text_domain .
 		 * @param array   $license_menu .
 		 * @param boolean $inactive_notice .
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct( $file, $product_id, $software_version, $plugin_or_theme, $api_url, $software_title = '', $text_domain = '', $license_menu = array(), $inactive_notice = true ) {
 			/*
@@ -565,7 +565,7 @@ if ( ! class_exists( 'Client' ) ) {
 		/**
 		 * Draw option page
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function config_page() {
 			$settings_tabs = array(
@@ -608,7 +608,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 * Register settings
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function load_settings() {
 			global $wp_version;
@@ -648,7 +648,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 * Provides text for api key section
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_api_key_text() {
 		}
@@ -657,7 +657,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 * Returns the API Key status from the WooCommerce API Manager on the server
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_api_key_status() {
 			if ( $this->get_api_key_status( true ) ) {
@@ -759,7 +759,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 * Returns API Key text field
 		 *
 		 * @return void
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_api_key_field() {
 			if ( ! empty( $this->data[ $this->wc_am_api_key_key ] ) ) {
@@ -887,7 +887,7 @@ if ( ! class_exists( 'Client' ) ) {
 		 *
 		 * @param [type] $input .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_license_key_deactivation( $input ) {
 			$activation_status = get_option( $this->wc_am_activated_key );
@@ -942,7 +942,7 @@ if ( ! class_exists( 'Client' ) ) {
 		/**
 		 * Deactivated Text
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_deactivate_text() {
 		}
@@ -951,7 +951,7 @@ if ( ! class_exists( 'Client' ) ) {
 		/**
 		 * Deactivated Textarea
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function wc_am_deactivate_textarea() {
 			echo '<input type="checkbox" id="' . esc_attr( $this->wc_am_deactivate_checkbox_key ) . '" name="' . esc_attr( $this->wc_am_deactivate_checkbox_key ) . '" value="on"';

@@ -11,7 +11,7 @@ trait Date {
 	/**
 	 * Current time
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function current_time() {
 		return current_time( 'Y-m-d' );
@@ -23,7 +23,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 * @param [type] $compare .
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_compare( $date_1, $date_2 = null, $compare = null ) {
 		if ( ! $compare ) {
@@ -53,7 +53,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_diff( $date_1, $date_2 = null ) {
 		if ( ! $date_2 ) {
@@ -70,7 +70,7 @@ trait Date {
 	 *
 	 * @param [type] $date_1 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_is_current( $date_1 ) {
 		return $this->date_compare( $date_1 );
@@ -82,7 +82,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_is_prev( $date_1, $date_2 = null ) {
 		return $this->date_compare( $date_1, $date_2, '<' );
@@ -95,7 +95,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_is_current_or_prev( $date_1, $date_2 = null ) {
 		return $this->date_compare( $date_1, $date_2, '<=' );
@@ -108,7 +108,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_is_next( $date_1, $date_2 = null ) {
 		return $this->date_compare( $date_1, $date_2, '>' );
@@ -120,7 +120,7 @@ trait Date {
 	 * @param [type] $date_1 .
 	 * @param [type] $date_2 .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_is_current_or_next( $date_1, $date_2 = null ) {
 		return $this->date_compare( $date_1, $date_2, '>=' );
@@ -133,7 +133,7 @@ trait Date {
 	 * @param [type] $date .
 	 * @param [type] $days .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function date_increment( $date, $days ) {
 		return gmdate( 'Y-m-d', strtotime( $date . " + $days days" ) );

@@ -13,7 +13,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 	/**
 	 * Class for what we collect
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class What_We_Collect extends Notice {
 
@@ -25,7 +25,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Constructor method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct() {
 			parent::__construct();
@@ -35,7 +35,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Allow collect data
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function copy_to_clipboard_allow_collect() {
 			check_ajax_referer( 'copy_to_clipboard_allow_collect_nonce' );
@@ -61,7 +61,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Title Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function set_title() {
 			printf(
@@ -73,7 +73,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Link for collect data
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function what_we_collect_link() {
 			echo '<a href="!#" class="copy-to-clipboard-wwc-link">' . esc_html__( 'what we collect', 'copy-to-clipboard' ) . '</a>';
@@ -82,7 +82,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Notice Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function notice_content() { ?>
 			<div class="copy-to-clipboard-notice-review-box copy-to-clipboard-wwc">
@@ -102,8 +102,8 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 				echo wp_kses_post(
 					sprintf(
 						/* translators: %1$s: URL of the privacy policy */
-						__( 'Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Theme and list of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address. It is sent once to Jewel Theme. The IP address is looked up at icanhazip.com. Learn more about our <a href="%1$s" target="_blank">Privacy Policy</a>, how we handle and collects your data.', 'copy-to-clipboard' ),
-						esc_url( 'https://jeweltheme.com/privacy-policy' )
+						__( 'Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Theme and list of active and inactive plugins, Local or Production Site, IP Address, Site name and url, Your name and email address. It is sent once to Pixar Labs. The IP address is looked up at icanhazip.com. Learn more about our <a href="%1$s" target="_blank">Privacy Policy</a>, how we handle and collects your data.', 'copy-to-clipboard' ),
+						esc_url( 'https://pixarlabs.com/privacy-policy' )
 					)
 				);
 				?>
@@ -116,7 +116,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Plugin rate url
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function plugin_rate_url() {
 			return '#';
@@ -125,7 +125,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Footer Content
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function footer_content() {
 			?>
@@ -141,7 +141,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		/**
 		 * Intervals
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function intervals() {
 			return array( 7, 10, 15, 20, 15, 25, 30 );
@@ -151,7 +151,7 @@ if ( ! class_exists( 'What_We_Collect' ) ) {
 		 * Core Script
 		 *
 		 * @param [type] $trigger_time .
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function core_script( $trigger_time ) {
 			parent::core_script( $trigger_time );

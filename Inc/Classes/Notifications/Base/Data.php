@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Data abstract class
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 abstract class Data {
 
@@ -22,7 +22,7 @@ abstract class Data {
 	 *
 	 * @param [type] $instance_key .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_notification( $instance_key ) {
 		if ( array_key_exists( $instance_key, $this->notifications ) ) {
@@ -37,7 +37,7 @@ abstract class Data {
 	 *
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_notifications( $type = null ) {
 		$notifications = $this->notifications;
@@ -54,7 +54,7 @@ abstract class Data {
 	 *
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_active_notifications( $type = null ) {
 		$notifications = wp_list_filter( $this->get_notifications( $type ), array( 'is_active' => true ) );
@@ -68,7 +68,7 @@ abstract class Data {
 	 * @param [type] $date .
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_exec_notifications( $date = null, $type = null ) {
 		if ( ! $date ) {
@@ -98,7 +98,7 @@ abstract class Data {
 	 * @param [type] $date .
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function get_upcoming_notifications( $date = null, $type = null ) {
 		if ( ! $date ) {
@@ -127,7 +127,7 @@ abstract class Data {
 	 *
 	 * @param [type] $instance .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function register( $instance ) {
 		if ( ! array_key_exists( $instance->get_id(), $this->notifications ) ) {

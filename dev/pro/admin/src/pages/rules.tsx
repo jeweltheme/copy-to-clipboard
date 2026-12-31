@@ -1,6 +1,6 @@
 import { Copy, Pencil, Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ButtonSample } from "@/components/preview";
 import { AddRule, Bar, Page } from "@/components/shell";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,10 @@ export function Rules() {
     const toast = useToast();
 
     const [search, setSearch] = useState("");
-    const [status, setStatus] = useState<Status>("all");
+    // In the address, so the dashboard can link to one status and a reload keeps it.
+    const [params, setParams] = useSearchParams();
+    const asked = params.get("status");
+    const status: Status = asked === "active" || asked === "paused" ? asked : "all";
     const [page, setPage] = useState(1);
     const [selected, setSelected] = useState<number[]>([]);
     const [deleting, setDeleting] = useState<number[]>([]);
@@ -103,7 +106,7 @@ export function Rules() {
                             className="w-36"
                             aria-label={__("Status", "copy-to-clipboard")}
                             value={status}
-                            onChange={(event) => (setStatus(event.target.value as Status), setPage(1))}
+                            onChange={(event) => (setParams(event.target.value === "all" ? {} : { status: event.target.value }, { replace: true }), setPage(1))}
                             options={[
                                 ["all", __("All status", "copy-to-clipboard")],
                                 ["active", __("Active", "copy-to-clipboard")],

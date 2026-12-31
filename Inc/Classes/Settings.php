@@ -7,42 +7,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Settings page for the copy buttons added automatically
+ * Settings for the copy buttons added automatically
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 class Settings {
 
-	// Settings group, page slug and section. Pro adds its fields to the same ones.
+	// Settings group and section, shown on the main page. Pro adds its fields to the same ones.
 	const PAGE = 'copy-to-clipboard-settings';
 
 	/**
 	 * Construct method
 	 */
 	public function __construct() {
-		add_action( 'admin_menu', array( $this, 'admin_menu' ), 20 );
 		add_action( 'admin_init', array( $this, 'register' ) );
-	}
-
-	/**
-	 * Settings submenu
-	 */
-	public function admin_menu() {
-		add_submenu_page(
-			'copy-to-clipboard',
-			esc_html__( 'Copy to Clipboard Settings', 'copy-to-clipboard' ),
-			esc_html__( 'Settings', 'copy-to-clipboard' ),
-			'manage_options',
-			self::PAGE,
-			array( $this, 'render' )
-		);
 	}
 
 	/**
 	 * Register the option and its fields
 	 */
 	public function register() {
-		register_setting( self::PAGE, 'copy_to_clipboard_settings', array( 'sanitize_callback' => array( $this, 'sanitize' ) ) );
+		register_setting( self::PAGE, 'copy_to_clipboard_settings', array( 'sanitize_callback' => array( __CLASS__, 'sanitize' ) ) );
 
 		add_settings_section(
 			self::PAGE,
@@ -93,7 +78,7 @@ class Settings {
 				echo '<label><input type="checkbox" disabled> ' . esc_html__( 'Posts', 'copy-to-clipboard' ) . '</label><br><label><input type="checkbox" disabled> ' . esc_html__( 'Pages', 'copy-to-clipboard' ) . '</label><p class="description">' . esc_html__( 'Choose the post types that get automatic buttons.', 'copy-to-clipboard' ) . '</p>';
 			},
 			__( 'Analytics', 'copy-to-clipboard' )      => function () {
-				echo '<label><input type="checkbox" disabled> ' . esc_html__( 'Count which texts are copied and on which page, with CSV export', 'copy-to-clipboard' ) . '</label>';
+				echo '<label><input type="checkbox" disabled> ' . esc_html__( 'Count copies by page, source and device, with CSV export', 'copy-to-clipboard' ) . '</label>';
 			},
 		);
 
@@ -116,7 +101,7 @@ class Settings {
 	 *
 	 * @return array
 	 */
-	public function sanitize( $value ) {
+	public static function sanitize( $value ) {
 		return array(
 			'code'   => empty( $value['code'] ) ? 0 : 1,
 			'quotes' => empty( $value['quotes'] ) ? 0 : 1,
@@ -124,10 +109,9 @@ class Settings {
 	}
 
 	/**
-	 * Render the page
+	 * Render the form
 	 */
-	public function render() {
-		echo '<div class="wrap"><h1>' . esc_html__( 'Copy to Clipboard Settings', 'copy-to-clipboard' ) . '</h1>';
+	public static function render() {
 		// Only pages under "Settings" show this on their own.
 		settings_errors();
 		echo '<form method="post" action="options.php">';
@@ -140,7 +124,5 @@ class Settings {
 			list( $url, $label ) = copy_to_clipboard_pro_link();
 			echo '<p>' . esc_html__( 'Options marked "Pro" are part of Copy to Clipboard Pro, a separate add-on. It also has coupons that stay hidden until they are copied.', 'copy-to-clipboard' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></p>';
 		}
-
-		echo '</div>';
 	}
 }

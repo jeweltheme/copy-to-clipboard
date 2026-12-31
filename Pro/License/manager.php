@@ -11,7 +11,7 @@ if ( ! function_exists( 'copy_to_clipboard_license_client' ) ) {
 	/**
 	 * License Client function
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	function copy_to_clipboard_license_client() {
 		global $copy_to_clipboard_license_client;

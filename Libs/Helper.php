@@ -9,14 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
  * Helper Class
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 
 if ( ! class_exists( 'Helper' ) ) {
 	/**
 	 * Helper class
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Helper {
 
@@ -107,7 +107,7 @@ if ( ! class_exists( 'Helper' ) ) {
 		 *
 		 * @param array $attrs .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function wp_kses_atts_map( array $attrs ) {
 			return array_fill_keys( array_values( $attrs ), true );
@@ -118,7 +118,7 @@ if ( ! class_exists( 'Helper' ) ) {
 		 *
 		 * @param [type] $content .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function wp_kses_custom( $content ) {
 			$allowed_tags = wp_kses_allowed_html( 'post' );

@@ -42,6 +42,12 @@ document.addEventListener("pxlabsc2c_copy", ({ target, detail }) => {
     }
 });
 
+// The [copy2clip] shortcode, its block and the automatic buttons (dev/js/copy-to-clipboard-frontend.js).
+document.addEventListener("copy2clip:copied", ({ target }) => {
+    const source = target.parentElement.matches(".copy2clip-auto") ? "automatic" : target.closest(".wp-block-copy-to-clipboard-copy-to-clipboard") ? "block" : "shortcode";
+    track(source, 0, true, { ok: true });
+});
+
 const status = document.createElement("div");
 status.className = "pxlabsc2c_status";
 status.setAttribute("role", "status");

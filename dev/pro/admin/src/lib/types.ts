@@ -77,10 +77,18 @@ export interface Range {
     to?: string;
 }
 
+/** The copy buttons that are added to content without a rule. */
+export interface Settings {
+    code: 0 | 1;
+    quotes: 0 | 1;
+    selectors: string[];
+    post_types: string[];
+}
+
 interface Boot {
     version: string;
     siteUrl: string;
-    dashboardUrl: string;
+    builderUrl: string;
     previewCss: string;
     icons: Record<string, string>;
     defaults: Rule;

@@ -25,6 +25,10 @@ function pxlabsc2c_uninstall_site() {
 
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'pxlabsc2c_events' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
 	delete_option( 'pxlabsc2c_db_version' );
+
+	// Analytics of copied texts, in development versions of 1.0.2 only.
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'copy_to_clipboard_stats' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
+	delete_option( 'copy_to_clipboard_stats_version' );
 }
 
 // The free and Pro version share this data: it stays while the other one is installed.

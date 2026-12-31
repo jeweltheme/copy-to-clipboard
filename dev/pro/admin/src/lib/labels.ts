@@ -81,6 +81,7 @@ export const STYLE_LABELS: Record<string, string> = {
 
 export const COUNT_LABELS: Record<string, string> = {
     injector: __("Copy rules", "copy-to-clipboard"),
+    automatic: __("Automatic buttons", "copy-to-clipboard"),
     shortcode: __("Shortcodes", "copy-to-clipboard"),
     block: __("Blocks", "copy-to-clipboard"),
     elementor: "Elementor",

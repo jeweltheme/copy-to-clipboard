@@ -1,25 +1,42 @@
 <?php
 namespace Pxlabsc2c\Pro\Rules;
 
+use Pxlabsc2c\Pxlabsc2c_Main_Page;
+
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * The Copy Rules screen: mounts the React app.
+ * The React app, on the main page of the plugin.
  */
 class Pxlabsc2c_Admin_Page {
 
-	const PAGE   = 'pxlabsc2c_rules';
 	const HANDLE = 'pxlabsc2c_admin';
 
 	/**
 	 * Construct method
 	 */
 	public function __construct() {
+		add_action( 'pxlabsc2c_main_page', array( $this, 'render' ) );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ), 15 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+	}
+
+	/**
+	 * Screens of the app that have their own menu item. main.tsx marks the open one.
+	 */
+	public function admin_menu() {
+		$screens = array(
+			'/rules/new' => __( 'Add New', 'copy-to-clipboard' ),
+			'/analytics' => __( 'Analytics', 'copy-to-clipboard' ),
+		);
+
+		foreach ( $screens as $route => $title ) {
+			// An address in place of a page slug: WordPress prints it as the link.
+			add_submenu_page( Pxlabsc2c_Main_Page::PAGE, esc_html( $title ), esc_html( $title ), 'manage_options', 'admin.php?page=' . Pxlabsc2c_Main_Page::PAGE . '#' . $route );
+		}
 	}
 
 	/**
@@ -30,21 +47,7 @@ class Pxlabsc2c_Admin_Page {
 	 * @return string
 	 */
 	public static function url( $route = '/' ) {
-		return admin_url( 'admin.php?page=' . self::PAGE . '#' . $route );
-	}
-
-	/**
-	 * Copy Rules submenu
-	 */
-	public function admin_menu() {
-		add_submenu_page(
-			'copy-to-clipboard',
-			esc_html__( 'Copy Rules', 'copy-to-clipboard' ),
-			esc_html__( 'Copy Rules', 'copy-to-clipboard' ),
-			'manage_options',
-			self::PAGE,
-			array( $this, 'render' )
-		);
+		return Pxlabsc2c_Main_Page::url() . '#' . $route;
 	}
 
 	/**
@@ -56,10 +59,11 @@ class Pxlabsc2c_Admin_Page {
 
 	/**
 	 * Load the app on its own screen only
+	 *
+	 * @param string $hook Screen.
 	 */
-	public function enqueue() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the screen.
-		if ( ! isset( $_GET['page'] ) || self::PAGE !== $_GET['page'] ) {
+	public function enqueue( $hook ) {
+		if ( 'toplevel_page_' . Pxlabsc2c_Main_Page::PAGE !== $hook ) {
 			return;
 		}
 
@@ -84,7 +88,7 @@ class Pxlabsc2c_Admin_Page {
 					'styleFields'  => Pxlabsc2c_Schema::STYLE_FIELDS,
 					'postTypes'    => $post_types,
 					'roles'        => array_map( 'translate_user_role', wp_roles()->get_names() ),
-					'dashboardUrl' => admin_url( 'admin.php?page=copy-to-clipboard' ),
+					'builderUrl'   => admin_url( 'admin.php?page=' . \COPYTOCLIPBOARD\Inc\Classes\Admin_Menu::BUILDER ),
 					'previewCss'   => plugins_url( 'Pro/assets/rules.css', COPYTOCLIPBOARD_PRO_FILE ) . '?ver=' . COPYTOCLIPBOARD_PRO_VER,
 				),
 				JSON_HEX_TAG | JSON_HEX_AMP

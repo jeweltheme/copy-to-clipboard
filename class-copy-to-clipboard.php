@@ -16,7 +16,7 @@ use COPYTOCLIPBOARD\Inc\Classes\Buttons;
  * Main Class
  *
  * @copy-to-clipboard
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  * @version     1.0.2
  */
 
@@ -41,7 +41,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * what we collect construct method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function __construct() {
 			$this->includes();
@@ -57,7 +57,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * plugins_loaded method
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function copy_to_clipboard_plugins_loaded() {
 			$this->copy_to_clipboard_activate();
@@ -66,7 +66,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * Version Key
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function plugin_version_key() {
 			return Helper::copy_to_clipboard_slug_cleanup() . '_version';
@@ -75,7 +75,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * Activation Hook
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public static function copy_to_clipboard_activate() {
 			$current_copy_to_clipboard_version = get_option( self::plugin_version_key(), null );
@@ -111,7 +111,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		 *
 		 * @param [type] $classes .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function copy_to_clipboard_body_class( $classes ) {
 			$classes .= ' copy-to-clipboard ';
@@ -140,7 +140,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * Include methods
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function includes() {
 			new Assets();
@@ -154,7 +154,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 			new \Pxlabsc2c\Pxlabsc2c_Copy();
 			new \Pxlabsc2c\Pxlabsc2c_Shortcodes();
 			new \Pxlabsc2c\Pxlabsc2c_Blocks();
-			new \Pxlabsc2c\Pxlabsc2c_Locked_Page();
+			new \Pxlabsc2c\Pxlabsc2c_Main_Page();
 			new \Pxlabsc2c\Elementor\Pxlabsc2c_Elementor();
 		}
 
@@ -162,7 +162,7 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 		/**
 		 * Text Domain
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <hello@pixarlabs.com>
 		 */
 		public function copy_to_clipboard_load_textdomain() {
 			$domain = 'copy-to-clipboard';

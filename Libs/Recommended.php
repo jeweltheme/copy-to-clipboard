@@ -14,7 +14,7 @@ if ( ! class_exists( 'Recommended' ) ) {
 	 * Adds a submenu that links to the WordPress plugin install screen
 	 * filtered by author.
 	 *
-	 * Jewel Theme <support@jeweltheme.com>
+	 * Pixar Labs <hello@pixarlabs.com>
 	 */
 	class Recommended {
 

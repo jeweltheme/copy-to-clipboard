@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Notification Class
  *
- * Jewel Theme <support@jeweltheme.com>
+ * Pixar Labs <hello@pixarlabs.com>
  */
 class Notifications {
 
@@ -42,7 +42,7 @@ class Notifications {
 	/**
 	 * Notification Action
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function notification_action() {
 		check_ajax_referer( 'copy_to_clipboard_notification_nonce' );
@@ -84,7 +84,7 @@ class Notifications {
 	 *
 	 * @param [type] $type .
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function setup_notifications_by_type( $type ) {
 		// $trigger_time should be today .
@@ -117,7 +117,7 @@ class Notifications {
 	/**
 	 * Notification setup
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function setup_notifications() {
 		// They are about the plugin as a whole, other users cannot act on them.
@@ -135,7 +135,7 @@ class Notifications {
 	 * @param [type] $trigger_time .
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <hello@pixarlabs.com>
 	 */
 	public function display_notice( $notice, $trigger_time ) {
 		$notice->notice_header();
