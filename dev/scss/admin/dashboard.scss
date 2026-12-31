@@ -280,6 +280,156 @@
     }
 }
 
+body:has(.pxlabsc2c_main_header) {
+    background: #f8fafc;
+}
+
+.pxlabsc2c_main_heading {
+    margin: 32px 0 12px;
+}
+
+.pxlabsc2c_main_muted {
+    margin-inline-start: 4px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* The rules list of the Pro app: dev/pro/admin/src/pages/rules.tsx. */
+.pxlabsc2c_main_example {
+    max-width: 1280px;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.03);
+
+    table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 16px 12px;
+        text-align: start;
+        vertical-align: middle;
+
+        &:first-child {
+            padding-inline-start: 24px;
+        }
+
+        &:last-child {
+            padding-inline-end: 24px;
+            text-align: end;
+            white-space: nowrap;
+        }
+    }
+
+    th {
+        padding-block: 12px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    strong {
+        display: block;
+        color: #0f172a;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* Not <code>: plugins that add copy labels to code would add them here too. */
+    .pxlabsc2c_main_selector {
+        display: inline-block;
+        margin: 4px 0 0;
+        padding: 2px 8px;
+        border-radius: 5px;
+        background: #f1f5f9;
+        color: #334155;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 12px;
+    }
+
+    svg {
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    td > svg {
+        width: 16px;
+        height: 16px;
+        margin-inline-start: 16px;
+        vertical-align: middle;
+        color: #64748b;
+    }
+}
+
+.pxlabsc2c_main_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+
+    &.is-active,
+    &.is-copy {
+        background: #f0fdf4;
+        color: #15803d;
+    }
+
+    &.is-active {
+        gap: 8px;
+        min-width: 110px;
+        padding-inline: 12px;
+        box-sizing: border-box;
+
+        &::before {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16a34a;
+            content: "";
+        }
+    }
+
+    &.is-style {
+        background: #eeeefc;
+        color: #4340b0;
+    }
+}
+
+.pxlabsc2c_main_blur {
+    display: inline-block;
+    margin-inline-start: 6px;
+    border-radius: 5px;
+    color: #475569;
+    font-weight: 600;
+    text-decoration: none;
+    user-select: none;
+
+    span {
+        filter: blur(3px);
+    }
+}
+
 .pxlabsc2c_main_logo {
     display: grid;
     flex-shrink: 0;

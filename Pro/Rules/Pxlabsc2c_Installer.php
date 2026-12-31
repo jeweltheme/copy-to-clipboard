@@ -38,7 +38,7 @@ class Pxlabsc2c_Installer {
 			// Paused, so nothing changes on the site until it is switched on.
 			Pxlabsc2c_Rules::save(
 				array(
-					'title'     => __( 'Code blocks', 'copy-to-clipboard' ),
+					'title'     => __( 'Code Blocks', 'copy-to-clipboard' ),
 					'selector'  => 'pre',
 					'is_active' => false,
 				)

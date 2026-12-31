@@ -9,12 +9,12 @@ export const VISUAL_STYLES: Options = [
 ];
 
 export const COPY_AS: Options = [
-    ["text", __("Text only", "copy-to-clipboard")],
-    ["text_and_html", __("Smart copy", "copy-to-clipboard")],
-    ["html", __("HTML code", "copy-to-clipboard")],
+    ["text", __("Text Only", "copy-to-clipboard")],
+    ["text_and_html", __("Smart Copy", "copy-to-clipboard")],
+    ["html", __("HTML Code", "copy-to-clipboard")],
     ["image", __("Image", "copy-to-clipboard")],
     ["json", __("Formatted JSON", "copy-to-clipboard")],
-    ["svg", __("SVG code", "copy-to-clipboard")],
+    ["svg", __("SVG Code", "copy-to-clipboard")],
 ];
 
 export const COPY_AS_SHORT: Record<string, string> = {

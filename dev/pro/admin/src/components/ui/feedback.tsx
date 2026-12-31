@@ -52,7 +52,7 @@ export function Modal({ open, onClose, title, description, children }: { open: b
                     <Dialog.Overlay className="fixed inset-0 z-[160000] bg-ink/30 backdrop-blur-[2px]" />
                     <Dialog.Content
                         {...(description ? {} : { "aria-describedby": undefined })}
-                        className="fixed left-1/2 top-1/2 z-[160000] w-105 max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 rounded-card bg-card p-6 shadow-pop focus:outline-none"
+                        className="fixed left-1/2 top-1/2 z-[160000] w-105 max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 wrap-anywhere rounded-card bg-card p-6 shadow-pop focus:outline-none"
                     >
                         <Dialog.Title className="pr-8 text-[15.5px] font-semibold text-ink">{title}</Dialog.Title>
                         {description && <Dialog.Description className="mt-1 text-[12.5px] text-mute">{description}</Dialog.Description>}

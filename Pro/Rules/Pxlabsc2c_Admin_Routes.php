@@ -92,15 +92,20 @@ class Pxlabsc2c_Admin_Routes {
 	}
 
 	/**
-	 * Every rule, with its copies in the last 30 days.
+	 * Every rule, with its copies in the last 30 days and the change from the 30 days before.
 	 *
 	 * @return \WP_REST_Response
 	 */
 	public function get_rules() {
 		$copies = Pxlabsc2c_Database::copies_per_rule( 30 );
+		$before = Pxlabsc2c_Database::copies_per_rule( 30, 30 );
 		$rules  = Pxlabsc2c_Rules::all();
 		foreach ( $rules as $i => $rule ) {
-			$rules[ $i ]['copies_30d'] = isset( $copies[ $rule['id'] ] ) ? $copies[ $rule['id'] ] : 0;
+			$count = isset( $copies[ $rule['id'] ] ) ? $copies[ $rule['id'] ] : 0;
+
+			$rules[ $i ]['copies_30d'] = $count;
+			// Nothing to compare with when there were no copies before.
+			$rules[ $i ]['change_30d'] = empty( $before[ $rule['id'] ] ) ? null : round( ( $count / $before[ $rule['id'] ] - 1 ) * 100, 1 );
 		}
 		return new \WP_REST_Response( $rules );
 	}

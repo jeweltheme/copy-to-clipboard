@@ -83,7 +83,7 @@ export function Dashboard() {
                                     <Link to={`/rules/${rule.id}`} className="flex items-center gap-3 rounded-ctl border border-line-soft bg-page px-4 py-4 hover:bg-wash">
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate text-[14px] font-semibold text-ink">{rule.title}</span>
-                                            <code className="mt-1 block truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</code>
+                                            <span className="mt-1 block truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</span>
                                         </span>
                                         <Chip tone={rule.is_active ? "ok" : "neutral"}>{rule.is_active ? __("Active", "copy-to-clipboard") : __("Paused", "copy-to-clipboard")}</Chip>
                                     </Link>

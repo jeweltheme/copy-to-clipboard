@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31 18:57+0000\n"
+"POT-Creation-Date: 2026-12-31 19:13+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Count copies by page, source and device, with CSV export"
 msgstr ""
 
-#: ../Inc/Classes/Settings.php:88, ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:150
+#: ../Inc/Classes/Settings.php:88, ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:186
 msgid "Pro"
 msgstr ""
 
@@ -250,60 +250,120 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:140
-msgid "Any element"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:140
-msgid "Add copy buttons to code, quotes, coupons or table cells by CSS selector, without editing a post."
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:141
-msgid "Your look"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:141
-msgid "Button, icon or cover, in eight positions, with your colors and a live preview. Save looks to use them again."
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:142
-msgid "Where you want"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:142
-msgid "Show buttons only on chosen pages, post types, addresses or devices, or to certain users."
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:143
-msgid "Six formats"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:143
-msgid "Copy as text, formatted text, HTML, image, JSON or SVG."
-msgstr ""
-
 #: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:144
-msgid "Copy analytics"
+msgid "Status"
 msgstr ""
 
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:144
-msgid "See what is copied and on which page, with CSV export and without personal data."
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:145
+msgid "Rule name / target"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:146
+msgid "Visual style"
 msgstr ""
 
 #: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:147
-msgid "Create a copy button"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:147
-msgid "Set up a button with a live preview, then paste its shortcode into any post, page or widget."
+msgid "Copy as"
 msgstr ""
 
 #: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:148
-msgid "Open the Builder"
+msgid "Location"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:149
+msgid "Activity"
 msgstr ""
 
 #: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:150
+msgid "Actions"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:155
+msgid "Active"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:156, ../Pro/Rules/Pxlabsc2c_Installer.php:41
+msgid "Code Blocks"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:157, ../Inc/Pxlabsc2c/Elementor/Pxlabsc2c_Deal.php:46
+msgid "Button"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:157
+msgid "Preview"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:158
+msgid "Smart Copy"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:159
+msgid "Entire Site"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:160, ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:160
+msgid "See the trend with Pro"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:176
+msgid "Any element"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:176
+msgid "Add copy buttons to code, quotes, coupons or table cells by CSS selector, without editing a post."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:177
+msgid "Your look"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:177
+msgid "Button, icon or cover, in eight positions, with your colors and a live preview. Save looks to use them again."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:178
+msgid "Where you want"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:178
+msgid "Show buttons only on chosen pages, post types, addresses or devices, or to certain users."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:179
+msgid "Six formats"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:179
+msgid "Copy as text, formatted text, HTML, image, JSON or SVG."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:180
+msgid "Copy analytics"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:180
+msgid "See what is copied and on which page, with CSV export and without personal data."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:183
+msgid "Create a copy button"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:183
+msgid "Set up a button with a live preview, then paste its shortcode into any post, page or widget."
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:184
+msgid "Open the Builder"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:186
 msgid "Copy Rules"
+msgstr ""
+
+#: ../Inc/Pxlabsc2c/Pxlabsc2c_Main_Page.php:186
+msgid "Example"
 msgstr ""
 
 #: ../Inc/Classes/Notifications/Ask_For_Rating.php:27, ../Inc/Classes/Notifications/Subscribe.php:92, ../Inc/Classes/Notifications/What_We_Collect.php:69, ../Inc/Classes/Notifications/What_We_Collect.php:95
@@ -552,10 +612,6 @@ msgstr ""
 
 #: ../Inc/Pxlabsc2c/Elementor/Pxlabsc2c_Deal.php:29
 msgid "Deal"
-msgstr ""
-
-#: ../Inc/Pxlabsc2c/Elementor/Pxlabsc2c_Deal.php:46
-msgid "Button"
 msgstr ""
 
 #: ../Inc/Pxlabsc2c/Elementor/Pxlabsc2c_Deal.php:46
@@ -916,33 +972,29 @@ msgid "Add New"
 msgstr ""
 
 #. translators: %s: the name of the rule that was copied
-#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:159
+#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:164
 msgid "%s (Copy)"
 msgstr ""
 
-#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:176
+#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:181
 msgid "Choose rules and an action."
 msgstr ""
 
-#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:259
+#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:264
 msgid "Choose a start date before the end date, at most 400 days apart."
 msgstr ""
 
-#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:310
+#: ../Pro/Rules/Pxlabsc2c_Admin_Routes.php:315
 msgid "That item no longer exists."
 msgstr ""
 
-#: ../Pro/Rules/Pxlabsc2c_Database.php:139
+#: ../Pro/Rules/Pxlabsc2c_Database.php:141
 msgid "Deleted rule"
 msgstr ""
 
 #. translators: %s: rule name
 #: ../Pro/Rules/Pxlabsc2c_Frontend.php:155
 msgid "Edit: %s"
-msgstr ""
-
-#: ../Pro/Rules/Pxlabsc2c_Installer.php:41
-msgid "Code blocks"
 msgstr ""
 
 #: ../Pro/Rules/Pxlabsc2c_Rules.php:86

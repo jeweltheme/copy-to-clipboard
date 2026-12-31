@@ -91,14 +91,16 @@ class Pxlabsc2c_Database {
 	}
 
 	/**
-	 * Successful copies per rule since a time, keyed by rule ID.
+	 * Successful copies per rule in a number of days, keyed by rule ID.
 	 *
-	 * @param int $days How far back.
+	 * @param int $days Length of the period.
+	 * @param int $ago  Days ago that it ended; 0 for until now.
 	 *
 	 * @return array<int,int>
 	 */
-	public static function copies_per_rule( $days = 30 ) {
-		$rows = self::rows( 'rule_id AS name', time() - $days * DAY_IN_SECONDS, time() + 1, "source = 'injector' AND success = 1", 'rule_id', 1000 );
+	public static function copies_per_rule( $days = 30, $ago = 0 ) {
+		$to   = time() + 1 - $ago * DAY_IN_SECONDS;
+		$rows = self::rows( 'rule_id AS name', $to - $days * DAY_IN_SECONDS, $to, "source = 'injector' AND success = 1", 'rule_id', 1000 );
 		return array_column( $rows, 'count', 'name' );
 	}
 

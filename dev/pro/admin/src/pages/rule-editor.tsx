@@ -427,7 +427,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                 >
                     <div className="flex h-13 items-center gap-3 border-b border-line bg-card px-4">
                         <Caption>{__("Live preview", "copy-to-clipboard")}</Caption>
-                        <code title={rule.selector} className="ml-auto min-w-0 truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</code>
+                        <span title={rule.selector} className="ml-auto min-w-0 truncate bg-transparent p-0 font-mono text-[11.5px] text-mute">{rule.selector}</span>
                     </div>
                     <div className="m-6 overflow-hidden rounded-box border border-line bg-card shadow-pop">
                         <div aria-hidden className="flex items-center gap-1.5 border-b border-line-soft bg-wash px-4 py-3">

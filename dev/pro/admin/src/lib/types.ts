@@ -17,6 +17,8 @@ export interface Rule {
     id?: number;
     modified?: string;
     copies_30d?: number;
+    /** Percent, from the 30 days before; null when there were no copies then. */
+    change_30d?: number | null;
     title: string;
     selector: string;
     exclude_selector: string;

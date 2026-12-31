@@ -16,7 +16,7 @@ export const AddRule = () => (
     <Button asChild size="lg" variant="dark">
         <Link to="/rules/new">
             <Plus className="hidden max-[600px]:block" />
-            <span className="max-[600px]:sr-only">{__("Add new rule", "copy-to-clipboard")}</span>
+            <span className="max-[600px]:sr-only">{__("Add New Rule", "copy-to-clipboard")}</span>
         </Link>
     </Button>
 );

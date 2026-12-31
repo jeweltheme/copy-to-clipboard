@@ -1,7 +1,6 @@
-import { Copy, Pencil, Search, Trash2 } from "lucide-react";
+import { Braces, Code, Copy, Image, Pencil, Search, Shapes, Text, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ButtonSample } from "@/components/preview";
 import { AddRule, Bar, Page } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { Card, Chip, Empty, Problem, Skeleton } from "@/components/ui/card";
@@ -13,6 +12,10 @@ import { __, _n, sprintf } from "@/lib/types";
 import { cn, errorText, number } from "@/lib/utils";
 
 const PER_PAGE = 20;
+/** How many names the question before deleting lists. */
+const NAMED = 5;
+const PILL = "gap-1.5 px-2.5 py-1 text-[12px] leading-4";
+const COPY_ICONS: Record<string, typeof Copy> = { text: Text, text_and_html: Copy, html: Code, image: Image, json: Braces, svg: Shapes };
 type Status = "all" | "active" | "paused";
 
 /** The state of a rule, and the switch for it. */
@@ -25,7 +28,7 @@ const StatusSwitch = ({ label, checked, disabled, onChange }: { label: string; c
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-            "inline-flex min-w-24 cursor-pointer items-center gap-2 rounded-full px-3 py-1 text-[12px] font-semibold disabled:cursor-wait disabled:opacity-60",
+            "inline-flex min-w-27.5 cursor-pointer items-center gap-2 rounded-full px-3 py-1 text-[12px] font-semibold disabled:cursor-wait disabled:opacity-60",
             checked ? "bg-ok-soft text-ok-strong hover:bg-[#dcfce7]" : "bg-wash text-ink-3 hover:bg-rule"
         )}
     >
@@ -62,6 +65,10 @@ export function Rules() {
     const rows = shown.slice((current - 1) * PER_PAGE, current * PER_PAGE);
     // Only what can be seen: a rule hidden by the search must not be changed by a bulk action.
     const chosen = selected.filter((id) => rows.some((rule) => rule.id === id));
+
+    const names = (data ?? []).filter((rule) => deleting.includes(rule.id)).map((rule) => rule.title);
+    const more = names.length - NAMED;
+    const listed = names.slice(0, NAMED).join(", ") + (more > 0 ? ` ${sprintf(_n("and %d more", "and %d more", more, "copy-to-clipboard"), more)}` : "");
 
     const fail = (problem: unknown) => toast(errorText(problem), true);
     const run = (what: BulkAction, ids: number[]) =>
@@ -108,7 +115,7 @@ export function Rules() {
                             value={status}
                             onChange={(event) => (setParams(event.target.value === "all" ? {} : { status: event.target.value }, { replace: true }), setPage(1))}
                             options={[
-                                ["all", __("All status", "copy-to-clipboard")],
+                                ["all", __("All Status", "copy-to-clipboard")],
                                 ["active", __("Active", "copy-to-clipboard")],
                                 ["paused", __("Paused", "copy-to-clipboard")],
                             ]}
@@ -154,7 +161,7 @@ export function Rules() {
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[860px] border-collapse text-left text-[12.5px]">
                                 <thead>
-                                    <tr className="bg-page text-[11.5px] uppercase tracking-[0.04em] text-ink-3 [&>th]:px-3 [&>th]:py-3 [&>th]:font-semibold">
+                                    <tr className="bg-page text-[12px] uppercase tracking-[0.05em] text-[#64748b] [&>th]:px-3 [&>th]:py-3 [&>th]:font-semibold [&>th:last-child]:pr-6">
                                         <th className="w-10 pl-4!">
                                             <input
                                                 type="checkbox"
@@ -169,15 +176,17 @@ export function Rules() {
                                         <th>{__("Visual style", "copy-to-clipboard")}</th>
                                         <th>{__("Copy as", "copy-to-clipboard")}</th>
                                         <th>{__("Location", "copy-to-clipboard")}</th>
-                                        <th className="text-right">{__("Activity (30 days)", "copy-to-clipboard")}</th>
+                                        <th title={__("Copies in the last 30 days", "copy-to-clipboard")}>{__("Activity", "copy-to-clipboard")}</th>
                                         <th>
                                             <span className="block text-right">{__("Actions", "copy-to-clipboard")}</span>
                                         </th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {rows.map((rule) => (
-                                        <tr key={rule.id} className="border-t border-line-soft hover:bg-page [&>td]:px-3 [&>td]:py-3 [&>td]:align-middle">
+                                    {rows.map((rule) => {
+                                        const CopyIcon = COPY_ICONS[rule.copy_as] ?? Copy;
+                                        return (
+                                        <tr key={rule.id} className="border-t border-line-soft hover:bg-page [&>td]:px-3 [&>td]:py-4 [&>td]:align-middle [&>td:last-child]:pr-6">
                                             <td className="pl-4!">
                                                 <input
                                                     type="checkbox"
@@ -196,27 +205,44 @@ export function Rules() {
                                                 />
                                             </td>
                                             <td className="max-w-72">
-                                                <Link to={`/rules/${rule.id}`} className="block truncate font-semibold text-ink hover:text-accent">
+                                                <Link to={`/rules/${rule.id}`} className="block truncate text-[14px] font-semibold text-ink hover:text-accent">
                                                     {rule.title}
                                                 </Link>
-                                                <code className="mt-1 inline-block max-w-full truncate rounded-tag bg-wash px-2 py-0.5 font-mono text-[11.5px] text-ink-2">{rule.selector}</code>
+                                                <span className="mt-1 inline-block max-w-full truncate rounded-tag bg-wash px-2 py-0.5 font-mono text-[11.5px] text-ink-2">{rule.selector}</span>
                                             </td>
                                             <td>
                                                 <div className="flex items-center gap-2.5">
-                                                    <Chip tone="accent">{find(VISUAL_STYLES, rule.visual_style)}</Chip>
-                                                    <ButtonSample rule={rule} />
+                                                    <Chip tone="accent" className={PILL}>{find(VISUAL_STYLES, rule.visual_style)}</Chip>
+                                                    <Link to={`/rules/${rule.id}`} aria-label={sprintf(__("Preview %s", "copy-to-clipboard"), rule.title)} className="text-[12px] text-[#64748b] hover:text-accent">
+                                                        {__("Preview", "copy-to-clipboard")}
+                                                    </Link>
                                                 </div>
                                             </td>
                                             <td>
-                                                <Chip tone="ok">{find(COPY_AS, rule.copy_as)}</Chip>
-                                            </td>
-                                            <td>
-                                                <Chip tone={rule.display_conditions.length ? "accent" : "neutral"}>
-                                                    {rule.display_conditions.length ? __("Conditional", "copy-to-clipboard") : __("Entire site", "copy-to-clipboard")}
+                                                <Chip tone="ok" className={PILL}>
+                                                    <CopyIcon className="size-3.5" />
+                                                    {find(COPY_AS, rule.copy_as)}
                                                 </Chip>
                                             </td>
-                                            <td className="text-right tabular-nums text-ink">
-                                                {rule.analytics_enabled ? number(rule.copies_30d ?? 0) : <span className="text-mute">{__("Not counted", "copy-to-clipboard")}</span>}
+                                            <td>
+                                                <Chip tone={rule.display_conditions.length ? "accent" : "neutral"} className={PILL}>
+                                                    {rule.display_conditions.length ? __("Conditional", "copy-to-clipboard") : __("Entire Site", "copy-to-clipboard")}
+                                                </Chip>
+                                            </td>
+                                            <td className="whitespace-nowrap text-[13px] font-medium tabular-nums text-ink">
+                                                {rule.analytics_enabled ? (
+                                                    <>
+                                                        {number(rule.copies_30d ?? 0)}
+                                                        {rule.change_30d != null && (
+                                                            <span title={__("Compared with the 30 days before", "copy-to-clipboard")} className={cn("ml-2 text-[12px] font-semibold", rule.change_30d > 0 ? "text-ok-strong" : "text-mute")}>
+                                                                {rule.change_30d > 0 && "+"}
+                                                                {number(rule.change_30d)}%
+                                                            </span>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <span className="text-mute">{__("Not counted", "copy-to-clipboard")}</span>
+                                                )}
                                             </td>
                                             <td>
                                                 <div className="flex justify-end gap-0.5">
@@ -248,7 +274,8 @@ export function Rules() {
                                                 </div>
                                             </td>
                                         </tr>
-                                    ))}
+                                        );
+                                    })}
                                 </tbody>
                             </table>
                         </div>
@@ -270,8 +297,16 @@ export function Rules() {
             </Page>
             <Confirm
                 open={deleting.length > 0}
-                title={sprintf(_n("Delete %d rule?", "Delete %d rules?", deleting.length, "copy-to-clipboard"), deleting.length)}
-                message={__("Its buttons disappear from the site. This cannot be undone.", "copy-to-clipboard")}
+                title={
+                    names.length === 1
+                        ? sprintf(__("Delete “%s”?", "copy-to-clipboard"), names[0])
+                        : sprintf(_n("Delete %d rule?", "Delete %d rules?", names.length, "copy-to-clipboard"), names.length)
+                }
+                message={
+                    names.length === 1
+                        ? __("Its buttons disappear from the site. This cannot be undone.", "copy-to-clipboard")
+                        : sprintf(__("%s. Their buttons disappear from the site. This cannot be undone.", "copy-to-clipboard"), listed)
+                }
                 confirm={__("Delete", "copy-to-clipboard")}
                 busy={bulk.isPending}
                 onConfirm={() => run("delete", deleting)}

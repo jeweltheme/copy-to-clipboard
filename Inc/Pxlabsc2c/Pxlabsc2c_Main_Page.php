@@ -131,6 +131,42 @@ class Pxlabsc2c_Main_Page {
 	}
 
 	/**
+	 * What a rule looks like in the list of Pro. The blurred trend is part of the example: nothing is counted here.
+	 *
+	 * @param string $url Where to get Pro.
+	 */
+	private static function example( $url ) {
+		?>
+		<div class="pxlabsc2c_main_example">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Status', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Rule name / target', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Visual style', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Copy as', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Location', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Activity', 'copy-to-clipboard' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Actions', 'copy-to-clipboard' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><span class="pxlabsc2c_main_pill is-active"><?php esc_html_e( 'Active', 'copy-to-clipboard' ); ?></span></td>
+						<td><strong><?php esc_html_e( 'Code Blocks', 'copy-to-clipboard' ); ?></strong><span class="pxlabsc2c_main_selector">pre, code.hljs</span></td>
+						<td><span class="pxlabsc2c_main_pill is-style"><?php esc_html_e( 'Button', 'copy-to-clipboard' ); ?></span> <span class="pxlabsc2c_main_muted"><?php esc_html_e( 'Preview', 'copy-to-clipboard' ); ?></span></td>
+						<td><span class="pxlabsc2c_main_pill is-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><?php esc_html_e( 'Smart Copy', 'copy-to-clipboard' ); ?></span></td>
+						<td><span class="pxlabsc2c_main_pill"><?php esc_html_e( 'Entire Site', 'copy-to-clipboard' ); ?></span></td>
+						<td>0 <a class="pxlabsc2c_main_blur" href="<?php echo esc_url( $url ); ?>" title="<?php esc_attr_e( 'See the trend with Pro', 'copy-to-clipboard' ); ?>" aria-label="<?php esc_attr_e( 'See the trend with Pro', 'copy-to-clipboard' ); ?>"><span aria-hidden="true">+2.5%</span></a></td>
+						<td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<?php
+	}
+
+	/**
 	 * First tab: the way to the Builder, and what Pro adds
 	 */
 	private static function dashboard() {
@@ -147,7 +183,9 @@ class Pxlabsc2c_Main_Page {
 		echo '<div class="card pxlabsc2c_main_card"><h2>' . esc_html__( 'Create a copy button', 'copy-to-clipboard' ) . '</h2><p>' . esc_html__( 'Set up a button with a live preview, then paste its shortcode into any post, page or widget.', 'copy-to-clipboard' ) . '</p>';
 		echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=' . \COPYTOCLIPBOARD\Inc\Classes\Admin_Menu::BUILDER ) ) . '">' . esc_html__( 'Open the Builder', 'copy-to-clipboard' ) . '</a></p></div>';
 
-		echo '<div class="card pxlabsc2c_main_card"><h2>' . esc_html__( 'Copy Rules', 'copy-to-clipboard' ) . ' <span class="copy-to-clipboard-badge-pro">' . esc_html__( 'Pro', 'copy-to-clipboard' ) . '</span></h2><ul>';
+		echo '<h2 class="pxlabsc2c_main_heading">' . esc_html__( 'Copy Rules', 'copy-to-clipboard' ) . ' <span class="copy-to-clipboard-badge-pro">' . esc_html__( 'Pro', 'copy-to-clipboard' ) . '</span> <span class="pxlabsc2c_main_muted">' . esc_html__( 'Example', 'copy-to-clipboard' ) . '</span></h2>';
+		self::example( $url );
+		echo '<div class="card pxlabsc2c_main_card"><ul>';
 		foreach ( $features as $title => $text ) {
 			echo '<li><strong>' . esc_html( $title ) . '</strong><br>' . esc_html( $text ) . '</li>';
 		}
