@@ -1,0 +1,46 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "pxlabsc2c/term-title",
+    "version": "1.0.0",
+    "title": "Term Title",
+    "category": "pxlabsc2c",
+    "icon": "category",
+    "description": "The name of a category, tag or other term, with a link to it.",
+    "keywords": [
+        "category",
+        "tag",
+        "taxonomy"
+    ],
+    "attributes": {
+        "taxonomy": {
+            "type": "string",
+            "default": "category"
+        },
+        "termId": {
+            "type": "number",
+            "default": 0
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": true,
+        "color": {
+            "background": true,
+            "text": true,
+            "link": true,
+            "gradients": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true,
+            "textAlign": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "textdomain": "copy-to-clipboard",
+    "editorScript": "pxlabsc2c_blocks"
+}

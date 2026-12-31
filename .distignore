@@ -38,5 +38,6 @@ node_modules
 *.zip
 backup
 vite.config.mjs
+vite.admin.config.mjs
 .gitattributes
 .php-cs-fixer.dist.php

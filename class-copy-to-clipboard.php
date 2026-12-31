@@ -151,6 +151,10 @@ if ( ! class_exists( '\COPYTOCLIPBOARD\Copy_To_Clipboard' ) ) {
 			new Shortcode();
 			new Buttons();
 			new Settings();
+			new \Pxlabsc2c\Pxlabsc2c_Copy();
+			new \Pxlabsc2c\Pxlabsc2c_Shortcodes();
+			new \Pxlabsc2c\Pxlabsc2c_Blocks();
+			new \Pxlabsc2c\Elementor\Pxlabsc2c_Elementor();
 		}
 
 

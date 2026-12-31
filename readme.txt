@@ -1,10 +1,10 @@
 === Copy to Clipboard ===
 Contributors: litonice13
 Tags: clipboard, copy to clip, copy text clipboard, copy code to clipboard
-Requires at least: 5.8
+Requires at least: 6.3
 Tested up to: 7.2
 Stable tag: 1.0.2
-Requires PHP: 5.6
+Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,11 +23,17 @@ Copy To Clipboard plugin add a copy button to any text, paragraph, blockquote, o
 * Three layouts: field with button, text with button inside a sentence, or button only
 * Show a different text than the one that is copied, for example a short name for a long link
 * Colors, texts, button position and tooltip
+* Shortcode `[pxlabsc2c_copy]` with four looks (inline, button, icon and cover) that copies text, HTML, images, JSON or SVG, from the shortcode or from any element of the page. `[copy]`, `[ctc]` and `[copy_inline]` do the same, unless another plugin uses these names
+* Blocks: Copy Button, Copy Icon, Icon, Social Share and Term Title. In a Query Loop, the copy blocks copy each post
+* 16 Elementor widgets: Copy Button, Copy Icon, Email Sample, Email Address, Phone Number, Blockquote, Code Snippet, Message, Wish, Shayari, SMS, Deal, Coupon, AI Prompt Generator, Table and Contact Information
 * Scripts and styles load only on pages with a copy button
 * Announces "Copied" to screen readers
 
 **[Pro features](https://pixarlabs.com/copy-to-clipboard)**
 
+* Copy Rules: add copy buttons to any element by CSS selector, with a live preview, eight positions and your own saved styles
+* Conditions: show the buttons only on chosen pages, post types, addresses or devices, or to signed-in visitors or user roles
+* Copy as text, HTML, image, JSON or SVG, and open a page after copying
 * Copy buttons on any element of your site, by CSS selector and post type
 * Coupons: hide the code until it is copied and open a link, such as your shop, at the same time
 * Analytics: which texts are copied and on which page, with CSV export and without storing visitor data
@@ -90,6 +96,12 @@ To add the copy button, simply wrap the text you want to copy in the following s
 
 Go to "Copy2Clipboard > Settings", check "Code" and save. No post has to be edited.
 
+= Which options does the [copy] shortcode have? =
+
+`text`, `display`, `target`, `copy-as` (text, html, text_and_html, image, json, svg), `preset` (inline, button, icon, cover), `button-text`, `success-text`, `tooltip`, `icon`, `icon-position`, `show-icon`, `color`, `bg`, `hover-bg`, `icon-color`, `class` and `id`. For example:
+
+[copy preset="button" text="SAVE20" button-text="Copy code"]
+
 = Can I customize the button text and style? =
 
 Yes. The Builder in the "Copy2Clipboard" menu sets the texts, colors, button position and tooltip with a live preview and gives you the shortcode. The block has the same options in its sidebar.
@@ -104,6 +116,11 @@ Copy To Clipboard should be compatible with most WordPress themes. However, if y
 
 == Changelog ==
 = 1.0.2 =
+* Added: Shortcodes `[pxlabsc2c_copy]`, `[copy]`, `[ctc]` and `[copy_inline]`
+* Added: Copy Button, Copy Icon, Icon, Social Share and Term Title blocks
+* Added: 16 Elementor widgets
+* Added: Copy Rules with conditions, saved styles and analytics (Pro)
+* Changed: WordPress 6.3 and PHP 7.4 or newer are required
 * Added: Builder to create a shortcode with a live preview
 * Added: Copy To Clipboard block
 * Added: Automatic copy buttons for code and quotes

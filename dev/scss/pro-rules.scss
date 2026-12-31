@@ -1,0 +1,200 @@
+// Buttons, icons and covers added by copy rules. Themes style bare buttons, so everything is set.
+.pxlabsc2c_wrap,
+.pxlabsc2c_host {
+    position: relative;
+}
+
+.pxlabsc2c_wrap--inline {
+    display: inline-block;
+    max-width: 100%;
+}
+
+button.pxlabsc2c_btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--pxlabsc2c-pad-y) var(--pxlabsc2c-pad-x);
+    border: var(--pxlabsc2c-border, 0);
+    border-radius: var(--pxlabsc2c-radius);
+    background: var(--pxlabsc2c-bg);
+    box-shadow: none;
+    color: var(--pxlabsc2c-color);
+    font: 500 var(--pxlabsc2c-size) / 1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    text-indent: 0;
+    text-transform: none;
+    text-shadow: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s, color 0.15s;
+    z-index: 2;
+
+    &:hover {
+        background: var(--pxlabsc2c-hover-bg, var(--pxlabsc2c-bg));
+        color: var(--pxlabsc2c-hover-color, var(--pxlabsc2c-color));
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    // Two classes, so it wins over the rule for .pxlabsc2c_btn above.
+    &.pxlabsc2c_btn--cover {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border-radius: inherit;
+        background: var(--pxlabsc2c-overlay);
+        backdrop-filter: blur(var(--pxlabsc2c-blur));
+
+        &:hover {
+            background: var(--pxlabsc2c-hover-overlay);
+        }
+
+        &:hover .pxlabsc2c_pill {
+            background: var(--pxlabsc2c-hover-bg);
+        }
+
+        &:focus-visible {
+            outline-offset: -4px;
+        }
+
+        // Copied: let the text be read.
+        &[data-pxlabsc2c-state="copied"] {
+            backdrop-filter: none;
+        }
+    }
+}
+
+.pxlabsc2c_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: var(--pxlabsc2c-pad-y) var(--pxlabsc2c-pad-x);
+    border-radius: var(--pxlabsc2c-radius);
+    background: var(--pxlabsc2c-bg);
+    transition: background-color 0.15s;
+}
+
+.pxlabsc2c_icon {
+    display: inline-flex;
+
+    svg {
+        display: block;
+        width: 1.1em;
+        height: 1.1em;
+        fill: none;
+        stroke: currentColor;
+    }
+
+    .pxlabsc2c_btn--icon & svg {
+        width: 1em;
+        height: 1em;
+    }
+}
+
+@each $y in top, bottom {
+    @each $x in left, right {
+        button.pxlabsc2c_btn[data-pxlabsc2c-at="inside_#{$y}_#{$x}"] {
+            position: absolute;
+            #{$y}: 8px;
+            #{$x}: 8px;
+        }
+    }
+}
+
+.pxlabsc2c_row {
+    display: flex;
+    margin: 0 0 8px;
+
+    &[data-pxlabsc2c-at^="outside_after"] {
+        margin: 8px 0 0;
+    }
+
+    &[data-pxlabsc2c-at$="_right"] {
+        justify-content: flex-end;
+    }
+
+    // Beside a word in a sentence, not under it.
+    .pxlabsc2c_wrap--inline > & {
+        display: inline-flex;
+        margin: 0 6px;
+        vertical-align: middle;
+    }
+}
+
+// Tooltip.
+button.pxlabsc2c_btn[data-pxlabsc2c-tip]:not(.pxlabsc2c_btn--cover)::after {
+    content: attr(data-pxlabsc2c-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #18181b;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.15s;
+}
+
+button.pxlabsc2c_btn[data-pxlabsc2c-at*="_top_"]::after {
+    top: calc(100% + 6px);
+    bottom: auto !important;
+}
+
+// Kept inside the box on the side the button is on.
+button.pxlabsc2c_btn[data-pxlabsc2c-at$="_right"]::after {
+    right: 0;
+    left: auto !important;
+    transform: none !important;
+}
+
+button.pxlabsc2c_btn[data-pxlabsc2c-at$="_left"]::after {
+    left: 0 !important;
+    transform: none !important;
+}
+
+button.pxlabsc2c_btn[data-pxlabsc2c-tip]:is(:hover, :focus-visible, [data-pxlabsc2c-state])::after {
+    opacity: 1;
+}
+
+.pxlabsc2c_status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pxlabsc2c_btn,
+    .pxlabsc2c_btn::after,
+    .pxlabsc2c_pill {
+        transition: none !important;
+    }
+}
+
+@media print {
+    [data-pxlabsc2c-ui] {
+        display: none !important;
+    }
+}

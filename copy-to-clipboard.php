@@ -5,6 +5,8 @@
  * Plugin URI:  https://pixarlabs.com/copy-to-clipboard
  * Description: Text Copy to Clipboard on WordPress way
  * Version:     1.0.2
+ * Requires at least: 6.3
+ * Requires PHP: 7.4
  * Author:      Jewel Theme
  * Author URI:  https://jeweltheme.com
  * Text Domain: copy-to-clipboard

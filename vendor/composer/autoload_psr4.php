@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'Pxlabsc2c\\' => array($baseDir . '/Inc/Pxlabsc2c'),
     'COPYTOCLIPBOARD\\Libs\\' => array($baseDir . '/Libs'),
     'COPYTOCLIPBOARD\\Inc\\Admin\\' => array($baseDir . '/Inc/Admin'),
     'COPYTOCLIPBOARD\\Inc\\' => array($baseDir . '/Inc'),

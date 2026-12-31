@@ -1,0 +1,35 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "pxlabsc2c/icon",
+    "version": "1.0.0",
+    "title": "Copy to Clipboard Icon",
+    "category": "pxlabsc2c",
+    "icon": "clipboard",
+    "description": "An aligned icon that copies your text. Shortcodes in the text are run.",
+    "keywords": [
+        "copy",
+        "clipboard",
+        "icon"
+    ],
+    "attributes": {
+        "content": {
+            "type": "string",
+            "default": ""
+        },
+        "alignment": {
+            "type": "string",
+            "default": "left"
+        }
+    },
+    "supports": {
+        "html": false,
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "textdomain": "copy-to-clipboard",
+    "editorScript": "pxlabsc2c_blocks",
+    "style": "pxlabsc2c_copy"
+}

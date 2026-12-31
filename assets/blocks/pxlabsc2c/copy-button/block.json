@@ -1,0 +1,48 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "pxlabsc2c/copy-button",
+    "version": "1.0.0",
+    "title": "Copy Button",
+    "category": "pxlabsc2c",
+    "icon": "clipboard",
+    "description": "A button that copies your text, or the post it is in.",
+    "keywords": [
+        "copy",
+        "clipboard"
+    ],
+    "usesContext": [
+        "postId",
+        "postType",
+        "queryId"
+    ],
+    "attributes": {
+        "content": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonText": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonTextCopied": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": [
+            "left",
+            "center",
+            "right"
+        ],
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "textdomain": "copy-to-clipboard",
+    "editorScript": "pxlabsc2c_blocks",
+    "style": "pxlabsc2c_copy"
+}

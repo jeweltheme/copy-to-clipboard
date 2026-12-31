@@ -11,6 +11,10 @@ class ComposerStaticInitced562d6c0f7e2cdd2f88dddfde1d6dc
     );
 
     public static $prefixLengthsPsr4 = array (
+        'P' => 
+        array (
+            'Pxlabsc2c\\' => 10,
+        ),
         'C' => 
         array (
             'COPYTOCLIPBOARD\\Libs\\' => 21,
@@ -20,6 +24,10 @@ class ComposerStaticInitced562d6c0f7e2cdd2f88dddfde1d6dc
     );
 
     public static $prefixDirsPsr4 = array (
+        'Pxlabsc2c\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Inc/Pxlabsc2c',
+        ),
         'COPYTOCLIPBOARD\\Libs\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Libs',

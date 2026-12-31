@@ -1,0 +1,62 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "pxlabsc2c/social-share",
+    "version": "1.0.0",
+    "title": "Social Share",
+    "category": "pxlabsc2c",
+    "icon": "share",
+    "description": "Links to share the post on WhatsApp, Facebook and X.",
+    "keywords": [
+        "share",
+        "whatsapp",
+        "facebook",
+        "twitter"
+    ],
+    "usesContext": [
+        "postId",
+        "postType",
+        "queryId"
+    ],
+    "attributes": {
+        "label": {
+            "type": "string",
+            "default": "Share on:"
+        },
+        "showLabel": {
+            "type": "boolean",
+            "default": true
+        },
+        "facebook": {
+            "type": "boolean",
+            "default": true
+        },
+        "twitter": {
+            "type": "boolean",
+            "default": true
+        },
+        "whatsapp": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "supports": {
+        "html": false,
+        "color": {
+            "background": true,
+            "text": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true,
+            "textAlign": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "textdomain": "copy-to-clipboard",
+    "editorScript": "pxlabsc2c_blocks",
+    "style": "pxlabsc2c_copy"
+}

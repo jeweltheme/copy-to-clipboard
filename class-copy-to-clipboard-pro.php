@@ -59,6 +59,9 @@ final class Copy_To_Clipboard_Pro {
 			new Selectors();
 			new Coupon();
 			new Analytics();
+
+			require_once COPYTOCLIPBOARD_PRO_DIR . 'Pro/Rules/bootstrap.php';
+			pxlabsc2c_start_rules();
 		}
 	}
 

@@ -12,18 +12,21 @@ const SCRIPTS = {
     frontend: ["dev/js/copy-to-clipboard-frontend.js", "assets/js/copy-to-clipboard-frontend.js"],
     builder: ["dev/builder/index.jsx", "assets/js/copy-to-clipboard-builder.js"],
     block: ["src/blocks/copy-to-clipboard/index.js", "assets/blocks/copy-to-clipboard/index.js"],
+    pxlabsc2cCopy: ["dev/js/pxlabsc2c-copy.js", "assets/js/pxlabsc2c-copy.js"],
+    pxlabsc2cBlocks: ["src/blocks/pxlabsc2c/index.jsx", "assets/blocks/pxlabsc2c/index.js"],
     proEditor: ["dev/pro/editor.jsx", "Pro/assets/editor.js"],
     proFrontend: ["dev/pro/frontend.js", "Pro/assets/frontend.js"],
+    proRules: ["dev/pro/rules/frontend.js", "Pro/assets/rules.js"],
 };
 
 const STYLES = {
     "dev/scss/frontend.scss": "assets/css/copy-to-clipboard-frontend.css",
+    "dev/scss/pxlabsc2c-copy.scss": "assets/css/pxlabsc2c-copy.css",
     "dev/scss/builder.scss": "assets/css/copy-to-clipboard-builder.css",
     "dev/scss/survey.scss": "assets/css/copy-to-clipboard-survey.css",
     "dev/scss/sdk.scss": "assets/css/copy-to-clipboard-admin.css",
+    "dev/scss/pro-rules.scss": "Pro/assets/rules.css",
 };
-
-const BLOCK_JSON = "blocks/copy-to-clipboard/block.json";
 
 // Provided by WordPress at runtime, never bundled. Keep in step with the
 // wp_register_script() dependencies in Libs/Assets.php and Pro/Coupon.php.
@@ -32,6 +35,7 @@ const GLOBALS = {
     "@wordpress/block-editor": "wp.blockEditor",
     "@wordpress/blocks": "wp.blocks",
     "@wordpress/components": "wp.components",
+    "@wordpress/data": "wp.data",
     "@wordpress/element": "wp.element",
     "@wordpress/hooks": "wp.hooks",
     "@wordpress/i18n": "wp.i18n",
@@ -43,16 +47,17 @@ const staticFiles = (isProduction) => ({
     applyToEnvironment: (environment) => environment.name === "frontend",
 
     async buildStart() {
-        this.addWatchFile(path.resolve("src", BLOCK_JSON));
-        for await (const file of fs.glob("dev/scss/**/*.scss")) {
+        for await (const file of fs.glob(["src/blocks/**/block.json", "dev/scss/**/*.scss"])) {
             this.addWatchFile(path.resolve(file));
         }
     },
 
     async closeBundle() {
         await fs.mkdir("assets/css", { recursive: true });
-        await fs.mkdir(path.dirname(`assets/${BLOCK_JSON}`), { recursive: true });
-        await fs.copyFile(`src/${BLOCK_JSON}`, `assets/${BLOCK_JSON}`);
+        for await (const file of fs.glob("blocks/**/block.json", { cwd: "src" })) {
+            await fs.mkdir(path.dirname(path.join("assets", file)), { recursive: true });
+            await fs.copyFile(path.join("src", file), path.join("assets", file));
+        }
 
         for (const [from, to] of Object.entries(STYLES)) {
             const { css } = await sass.compileAsync(from, {

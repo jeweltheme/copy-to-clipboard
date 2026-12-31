@@ -4,7 +4,8 @@
         "psr-4": {
             "COPYTOCLIPBOARD\\Inc\\": "Inc/",
             "COPYTOCLIPBOARD\\Inc\\Admin\\": "Inc/Admin",
-            "COPYTOCLIPBOARD\\Libs\\": "Libs/"
+            "COPYTOCLIPBOARD\\Libs\\": "Libs/",
+            "Pxlabsc2c\\": "Inc/Pxlabsc2c/"
         },
         "files": [
             "Inc/functions.php"

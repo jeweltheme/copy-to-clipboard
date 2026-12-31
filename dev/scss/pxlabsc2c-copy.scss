@@ -1,0 +1,474 @@
+// Copy buttons of shortcodes, blocks and Elementor widgets. Themes style bare buttons, so they are set in full.
+@mixin control {
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    box-shadow: none;
+    font-family: inherit;
+    letter-spacing: normal;
+    text-decoration: none;
+    text-indent: 0;
+    text-shadow: none;
+    text-transform: none;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.pxlabsc2c_icons {
+    display: inline-flex;
+    flex: none;
+
+    svg {
+        display: block;
+        width: 1.1em;
+        height: 1.1em;
+    }
+
+    svg + svg {
+        display: none;
+    }
+
+    [data-pxlabsc2c-state="copied"] > &,
+    [data-pxlabsc2c-state="copied"] .pxlabsc2c_copy_pill > & {
+        svg {
+            display: none;
+        }
+
+        svg + svg {
+            display: block;
+        }
+    }
+}
+
+.pxlabsc2c_copy--inline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--pxlabsc2c-copy-color, inherit);
+    cursor: pointer;
+
+    &:hover {
+        opacity: 0.8;
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.pxlabsc2c_copy--inline.pxlabsc2c_copy--link {
+    color: var(--pxlabsc2c-copy-color);
+}
+
+// A tag before the class, to win over a theme's "button" and "[type=button]" rules.
+button.pxlabsc2c_copy--button,
+span.pxlabsc2c_copy--button {
+    @include control;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--pxlabsc2c-copy-bg, #4f46e5);
+    color: var(--pxlabsc2c-copy-color, #fff);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    &:hover {
+        background: var(--pxlabsc2c-copy-hover-bg, var(--pxlabsc2c-copy-bg, #4338ca));
+        color: var(--pxlabsc2c-copy-color, #fff);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--pxlabsc2c-copy-bg, #4f46e5);
+        outline-offset: 2px;
+    }
+}
+
+button.pxlabsc2c_copy--icon,
+span.pxlabsc2c_copy--icon {
+    @include control;
+    position: relative;
+    display: inline-flex;
+    padding: 7px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: var(--pxlabsc2c-copy-bg, transparent);
+    color: var(--pxlabsc2c-copy-icon-color, var(--pxlabsc2c-copy-color, #4b5563));
+    font-size: 15px;
+    line-height: 1;
+
+    &:hover {
+        background: var(--pxlabsc2c-copy-hover-bg, var(--pxlabsc2c-copy-bg, #f3f4f6));
+        color: var(--pxlabsc2c-copy-icon-color, var(--pxlabsc2c-copy-color, #1f2937));
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.pxlabsc2c_copy--cover {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+button.pxlabsc2c_copy_overlay {
+    @include control;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: rgb(79 70 229 / 0.3);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    &:hover,
+    &:focus-visible,
+    &[data-pxlabsc2c-state] {
+        background: rgb(79 70 229 / 0.3);
+        opacity: 1;
+    }
+
+    // Nothing hovers on a touch screen.
+    @media (hover: none) {
+        opacity: 1;
+        backdrop-filter: none;
+    }
+}
+
+.pxlabsc2c_copy_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--pxlabsc2c-copy-bg, #fff);
+    color: var(--pxlabsc2c-copy-color, #0f172a);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+
+    .pxlabsc2c_copy_overlay:hover & {
+        background: var(--pxlabsc2c-copy-hover-bg, var(--pxlabsc2c-copy-bg, #fff));
+    }
+}
+
+// Tooltip of an icon, and what is said after copying where there is no label to change.
+.pxlabsc2c_copy[data-pxlabsc2c-tooltip]:is(:hover, :focus-visible)::after,
+.pxlabsc2c_copy[data-pxlabsc2c-message]::after {
+    content: attr(data-pxlabsc2c-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 10;
+    width: max-content;
+    max-width: 240px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #18181b;
+    color: #fff;
+    font: 500 12px/1.35 system-ui, sans-serif;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.pxlabsc2c_copy[data-pxlabsc2c-message]::after {
+    content: attr(data-pxlabsc2c-message);
+}
+
+.pxlabsc2c_copy_status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+// Social Share block
+.pxlabsc2c_share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    a,
+    svg {
+        display: block;
+    }
+
+    .pxlabsc2c_icons svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+// Elementor widgets
+.pxlabsc2c_widget {
+    &--inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .pxlabsc2c_actions {
+        margin-top: 16px;
+    }
+
+    .pxlabsc2c_box {
+        padding: 20px 24px;
+        border: 1px solid #e4e4e7;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    blockquote.pxlabsc2c_box {
+        margin: 0;
+
+        cite {
+            display: block;
+            margin-top: 12px;
+            font-style: normal;
+            font-weight: 600;
+        }
+    }
+
+    mark {
+        padding: 0 2px;
+        border-radius: 3px;
+        background: #fef08a;
+        color: inherit;
+    }
+
+    input[type="text"],
+    textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+    }
+}
+
+.pxlabsc2c_code {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #18181b;
+    color: #f4f4f5;
+
+    &_head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.12);
+        font-size: 13px;
+    }
+
+    pre {
+        margin: 0;
+        padding: 16px;
+        overflow: auto;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    .pxlabsc2c_actions {
+        margin: 0;
+        padding: 0 16px 16px;
+    }
+}
+
+.pxlabsc2c_table {
+    &_scroll {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 10px 14px;
+        border: 1px solid #e4e4e7;
+        text-align: start;
+        vertical-align: top;
+    }
+}
+
+.pxlabsc2c_fields {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: center;
+    margin: 0 0 16px;
+
+    dt,
+    dd {
+        margin: 0;
+    }
+
+    dt {
+        font-weight: 600;
+    }
+}
+
+.pxlabsc2c_social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 20px;
+
+    svg {
+        display: block;
+        width: 1em;
+        height: 1em;
+        fill: currentColor;
+    }
+}
+
+.pxlabsc2c_offer {
+    &_head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &_image img {
+        display: block;
+        width: 96px;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    &_text {
+        flex: 1 1 220px;
+
+        > * {
+            margin: 0 0 6px;
+        }
+    }
+
+    details {
+        margin-top: 16px;
+    }
+
+    summary {
+        cursor: pointer;
+    }
+}
+
+.pxlabsc2c_coupon {
+    &_cta {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 6px 6px 6px 16px;
+        border: 2px dashed #c7c5f4;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    &_code {
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+    }
+
+    // Closed, only the end of the code shows, however long it is.
+    &:not(.pxlabsc2c_coupon--open) .pxlabsc2c_coupon_code {
+        display: flex;
+        justify-content: flex-end;
+        width: 68px;
+        overflow: hidden;
+    }
+
+    // Lies over the code, but for its end. Its text sets the width, the negative margin pulls it over the code.
+    a.pxlabsc2c_coupon_reveal {
+        position: relative;
+        order: -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin: -6px -62px -6px -16px;
+        padding: 0 32px 0 20px;
+        white-space: nowrap;
+        border-radius: 6px 0 0 6px;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+        background: var(--pxlabsc2c-copy-bg, #4f46e5);
+        color: var(--pxlabsc2c-copy-color, #fff);
+        font-weight: 600;
+        text-decoration: none;
+        transition: margin 0.2s, padding 0.2s;
+
+        &:hover {
+            margin-right: -54px;
+            padding-right: 24px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -5px;
+        }
+    }
+
+    &--open a.pxlabsc2c_coupon_reveal {
+        display: none;
+    }
+
+    // Under the cover, but for the end of the code that shows beside it.
+    &:not(.pxlabsc2c_coupon--open) .pxlabsc2c_actions {
+        display: none;
+    }
+
+    &:not(.pxlabsc2c_coupon--open) .pxlabsc2c_coupon_cta {
+        justify-content: flex-end;
+    }
+
+    &_cta .pxlabsc2c_actions {
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pxlabsc2c_copy,
+    .pxlabsc2c_copy_overlay,
+    .pxlabsc2c_coupon_reveal {
+        transition: none !important;
+    }
+}
