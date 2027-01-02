@@ -36,14 +36,14 @@ export const COPY_AS_HELP: Record<string, string> = {
 };
 
 export const POSITIONS: Options = [
-    ["inside_top_right", __("Inside, top right", "copy-to-clipboard")],
-    ["inside_top_left", __("Inside, top left", "copy-to-clipboard")],
-    ["inside_bottom_right", __("Inside, bottom right", "copy-to-clipboard")],
-    ["inside_bottom_left", __("Inside, bottom left", "copy-to-clipboard")],
-    ["outside_before_left", __("Before the element, left", "copy-to-clipboard")],
-    ["outside_before_right", __("Before the element, right", "copy-to-clipboard")],
-    ["outside_after_left", __("After the element, left", "copy-to-clipboard")],
-    ["outside_after_right", __("After the element, right", "copy-to-clipboard")],
+    ["inside_top_right", __("Top Right", "copy-to-clipboard")],
+    ["inside_top_left", __("Top Left", "copy-to-clipboard")],
+    ["inside_bottom_right", __("Bottom Right", "copy-to-clipboard")],
+    ["inside_bottom_left", __("Bottom Left", "copy-to-clipboard")],
+    ["outside_before_left", __("Before Left", "copy-to-clipboard")],
+    ["outside_before_right", __("Before Right", "copy-to-clipboard")],
+    ["outside_after_left", __("After Left", "copy-to-clipboard")],
+    ["outside_after_right", __("After Right", "copy-to-clipboard")],
 ];
 
 export const ICONS: Record<string, string[]> = {

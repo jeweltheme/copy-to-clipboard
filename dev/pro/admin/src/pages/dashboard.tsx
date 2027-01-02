@@ -104,7 +104,7 @@ export function Dashboard() {
                             <div className="grid grid-cols-2 gap-3 text-center text-[12px] font-semibold">
                                 <Link to="/rules/new" className="flex flex-col items-center gap-2 rounded-box border border-accent-line bg-accent-soft px-2 py-4 text-accent-ink hover:bg-accent-pale hover:text-accent-ink">
                                     <Plus className="size-5" />
-                                    {__("New rule", "copy-to-clipboard")}
+                                    {__("New Rule", "copy-to-clipboard")}
                                 </Link>
                                 <a href={boot.builderUrl} className="flex flex-col items-center gap-2 rounded-box border border-line bg-card px-2 py-4 text-ink-2 hover:bg-wash">
                                     <LayoutTemplate className="size-5" />

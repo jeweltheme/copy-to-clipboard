@@ -51,7 +51,7 @@ function Form({ saved }: { saved: Values }) {
             <Bar title={TITLE} back="/">
                 <Button type="submit" size="lg" disabled={save.isPending || JSON.stringify(next) === JSON.stringify(saved)}>
                     <Check />
-                    {save.isPending ? __("Saving…", "copy-to-clipboard") : __("Save changes", "copy-to-clipboard")}
+                    {save.isPending ? __("Saving…", "copy-to-clipboard") : __("Save Changes", "copy-to-clipboard")}
                 </Button>
             </Bar>
             <Page>

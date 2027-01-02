@@ -1,6 +1,7 @@
-import { Plus, X } from "lucide-react";
+import { Filter, Plus, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/fields";
 import { __, boot, type Condition, type ConditionGroup } from "@/lib/types";
 
@@ -83,6 +84,23 @@ export function Conditions({ groups, onChange }: { groups: ConditionGroup[]; onC
     const setRules = (at: number, rules: Condition[]) => onChange(rules.length ? groups.map((group, i) => (i === at ? { ...group, rules } : group)) : groups.filter((_, i) => i !== at));
     const addGroup = () => onChange([...groups, { id: `g${Date.now().toString(36)}`, rules: [start("post_type")] }]);
 
+    if (!groups.length) {
+        return (
+            <Empty
+                icon={<Filter strokeWidth={1.5} />}
+                title={__("No conditions set", "copy-to-clipboard")}
+                action={
+                    <Button size="lg" onClick={addGroup}>
+                        <Plus />
+                        {__("Add Condition", "copy-to-clipboard")}
+                    </Button>
+                }
+            >
+                {__("The copy button will appear everywhere. Add conditions to control visibility.", "copy-to-clipboard")}
+            </Empty>
+        );
+    }
+
     return (
         <div className="flex flex-col gap-3">
             {groups.map((group, at) => (
@@ -123,7 +141,7 @@ export function Conditions({ groups, onChange }: { groups: ConditionGroup[]; onC
             ))}
             <Button variant="outline" className="self-start" onClick={addGroup}>
                 <Plus />
-                {groups.length ? __("Or", "copy-to-clipboard") : __("Add a condition", "copy-to-clipboard")}
+                {__("Or", "copy-to-clipboard")}
             </Button>
         </div>
     );

@@ -14,12 +14,41 @@ const SAMPLES: Record<string, string> = {
     image: '<img alt="" width="260" height="120">',
 };
 
+/** What a selector most likely points at. Coupons first: ".coupon-code" is no code block. */
+const TARGETS: [RegExp, string][] = [
+    [/coupon|promo|voucher|discount/i, '<div class="coupon">SAVE20</div>'],
+    [/\bsku\b/i, '<div class="sku">BEANIE-01</div>'],
+    [/\b(td|th)\b/i, "<table><tbody><tr><th>Size</th><td>Medium</td></tr></tbody></table>"],
+    [/\btable\b/i, "<table><tbody><tr><th>Size</th><td>Medium</td></tr><tr><th>Color</th><td>Blue</td></tr></tbody></table>"],
+    [/quote/i, SAMPLES.text_and_html],
+    [/\b(pre|code)\b|hljs|language-/i, SAMPLES.text],
+];
+
+/** An example of what the rule targets. Pictures, SVG and JSON need an element that holds one. */
+function sampleFor({ copy_as, selector }: Rule) {
+    if (["text", "text_and_html", "html"].includes(copy_as)) {
+        for (const part of selector.split(",")) {
+            const target = TARGETS.find(([pattern]) => pattern.test(part));
+            if (target) {
+                return target[1];
+            }
+        }
+    }
+    return SAMPLES[copy_as] ?? SAMPLES.text;
+}
+
 const CSS = `
 :host { display: block; font: 14px/1.6 system-ui, sans-serif; color: #18181b; }
 pre, blockquote, figure { margin: 0; padding: 18px 20px; min-height: 84px; box-sizing: border-box; border-radius: 10px; }
 pre { background: #1e293b; color: #e2e8f0; font: 13px/1.7 ui-monospace, Menlo, monospace; }
 blockquote { border-left: 3px solid #cecdf8; border-radius: 0; background: #fafafa; }
 figure { background: #fafafa; }
+.coupon, .sku { padding: 18px 20px; min-height: 64px; box-sizing: border-box; border-radius: 10px; font: 600 16px/28px ui-monospace, Menlo, monospace; }
+.coupon { border: 2px dashed #cecdf8; background: #fafafa; }
+.sku { background: #fafafa; }
+table { width: 100%; border-collapse: collapse; }
+th, td { height: 56px; padding: 0 16px; border: 1px solid #e4e4e7; text-align: left; }
+th { width: 25%; background: #fafafa; font-weight: 600; }
 img { display: block; border-radius: 10px; }
 `;
 
@@ -53,8 +82,9 @@ export function Preview({ rule }: { rule: Rule }) {
 
     useEffect(() => {
         const stage = shadowOf(host.current!).querySelector("div")!;
-        stage.innerHTML = SAMPLES[rule.copy_as] ?? SAMPLES.text;
-        const element = stage.firstElementChild as HTMLElement;
+        stage.innerHTML = sampleFor(rule);
+        const cell = /\b(td|th)\b/i.test(rule.selector) ? stage.querySelector("td") : null;
+        const element = (cell ?? stage.firstElementChild) as HTMLElement;
         if (element instanceof HTMLImageElement) {
             element.src = samplePicture();
         }

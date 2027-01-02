@@ -1,4 +1,4 @@
-import { Ban, BarChart3, Check, CodeXml, Copy, FileCode, FileText, Globe, Image, Palette, PenTool, Plus, Braces, Target } from "lucide-react";
+import { Ban, BarChart3, Check, CodeXml, Copy, FileCode, FileText, Globe, Image, Palette, PenTool, Plus, Braces, Target, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useBlocker, useNavigate, useParams } from "react-router-dom";
 import { TrendChart } from "@/components/charts";
@@ -7,10 +7,10 @@ import { ButtonSample, Preview } from "@/components/preview";
 import { Bar, Caption, Page, Section } from "@/components/shell";
 import { Presets, StyleFields } from "@/components/style-fields";
 import { Button } from "@/components/ui/button";
-import { Card, Empty, Problem, Skeleton } from "@/components/ui/card";
+import { Card, Chip, Empty, Problem, Skeleton } from "@/components/ui/card";
 import { Confirm, useToast } from "@/components/ui/feedback";
 import { Field, Input, Segmented, Select, Switch, SwitchField } from "@/components/ui/fields";
-import { useReport, useRules, useSaveRule } from "@/lib/api";
+import { useBulkRules, useReport, useRules, useSaveRule } from "@/lib/api";
 import { COPY_AS, COPY_AS_HELP, COPY_AS_SHORT, find, ICONS, POSITIONS, VISUAL_STYLES } from "@/lib/labels";
 import { __, boot, sprintf, type Rule, type SavedRule, type StyleValues, type VisualStyle } from "@/lib/types";
 import { cn, errorText, number } from "@/lib/utils";
@@ -44,16 +44,55 @@ export function RuleEditor() {
     const { id = "new" } = useParams();
     const { data, error } = useRules();
     const isNew = id === "new";
+    const [deleting, setDeleting] = useState<SavedRule | null>(null);
+    const remove = useBulkRules();
+    const toast = useToast();
+    const navigate = useNavigate();
+    const deletesOpen = !!deleting && String(deleting.id) === id;
     const rule = isNew ? { ...boot.defaults, selector: "" } : data?.find((item) => String(item.id) === id);
+
+    // Kept out of the form, which goes away together with its rule.
+    const confirmDelete = (
+        <Confirm
+            open={!!deleting}
+            title={sprintf(__("Delete “%s”?", "copy-to-clipboard"), deleting?.title ?? "")}
+            message={__("Its buttons disappear from the site. This cannot be undone.", "copy-to-clipboard")}
+            confirm={__("Delete", "copy-to-clipboard")}
+            busy={remove.isPending}
+            onConfirm={() =>
+                deleting &&
+                remove.mutate(
+                    { action: "delete", ids: [deleting.id] },
+                    {
+                        onSuccess: () => {
+                            toast(__("Rule deleted", "copy-to-clipboard"));
+                            if (deletesOpen) {
+                                navigate("/rules", { replace: true });
+                            }
+                        },
+                        onError: (problem) => toast(errorText(problem), true),
+                        onSettled: () => setDeleting(null),
+                    }
+                )
+            }
+            onClose={() => setDeleting(null)}
+        />
+    );
 
     if (rule) {
         // A new key per rule, so nothing typed for one ends up in another.
-        return <Form key={id} saved={rule} rules={data ?? []} />;
+        return (
+            <>
+                <Form key={id} saved={rule} rules={data ?? []} deleted={deletesOpen} onDelete={setDeleting} />
+                {confirmDelete}
+            </>
+        );
     }
     return (
         <>
-            <Bar title={__("Copy rule", "copy-to-clipboard")} back="/rules" />
-            <Page>{error ? <Problem message={errorText(error)} /> : data ? <Missing /> : <Skeleton className="h-96 rounded-card" />}</Page>
+            <Bar title={__("Copy Rule", "copy-to-clipboard")} back="/rules" />
+            <Page>{error ? <Problem message={errorText(error)} /> : data && !deletesOpen ? <Missing /> : <Skeleton className="h-96 rounded-card" />}</Page>
+            {confirmDelete}
         </>
     );
 }
@@ -86,30 +125,48 @@ const HeaderSwitch = ({ on, off, checked, onChange, label, tone }: { on: string;
 
 /** Where the button goes, as a drawing of the element with the eight places around and in it. */
 function PositionPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-    const spot = (key: string, className?: string) => (
-        <button
-            key={key}
-            type="button"
-            aria-label={find(POSITIONS, key)}
-            title={find(POSITIONS, key)}
-            aria-pressed={value === key}
-            onClick={() => onChange(key)}
-            className={cn("h-6 w-14 cursor-pointer rounded-tag border", value === key ? "border-accent bg-accent" : "border-line-strong bg-card hover:border-accent hover:bg-accent-soft", className)}
-        />
+    const spot = (key: string) => {
+        const chosen = value === key;
+        return (
+            <button
+                key={key}
+                type="button"
+                aria-pressed={chosen}
+                onClick={() => onChange(key)}
+                className={cn(
+                    "group flex cursor-pointer items-center gap-2 rounded-tag bg-transparent text-[12px] font-medium",
+                    key.endsWith("right") && "flex-row-reverse",
+                    chosen ? "text-accent-ink" : "text-ink-3 hover:text-ink"
+                )}
+            >
+                <span className={cn("grid size-6 shrink-0 place-items-center rounded-tag border", chosen ? "border-accent bg-accent text-white" : "border-line-strong bg-card group-hover:border-accent group-hover:bg-accent-soft")}>
+                    {chosen && <Check className="size-3.5" strokeWidth={3} />}
+                </span>
+                {find(POSITIONS, key)}
+            </button>
+        );
+    };
+    const row = (keys: [string, string], middle?: string) => (
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div className="flex">{spot(keys[0])}</div>
+            <span aria-hidden className="text-[11px] font-semibold uppercase tracking-[0.05em] text-mute">{middle}</span>
+            <div className="flex justify-end">{spot(keys[1])}</div>
+        </div>
     );
     return (
-        <div role="group" aria-label={__("Button position", "copy-to-clipboard")} className="rounded-box border border-line bg-page p-4">
-            <div className="flex justify-between">{["outside_before_left", "outside_before_right"].map((key) => spot(key))}</div>
-            <div className="my-2 grid grid-cols-2 gap-y-6 rounded-ctl border border-dashed border-line-strong bg-card p-2">
-                {["inside_top_left", "inside_top_right", "inside_bottom_left", "inside_bottom_right"].map((key) => spot(key, key.endsWith("right") ? "justify-self-end" : ""))}
+        <div role="group" aria-label={__("Button position", "copy-to-clipboard")} className="flex flex-col gap-3 rounded-box border border-line bg-page p-4">
+            {row(["outside_before_left", "outside_before_right"], __("Outside", "copy-to-clipboard"))}
+            <div className="flex flex-col gap-3 rounded-ctl border border-line bg-card p-3">
+                {row(["inside_top_left", "inside_top_right"])}
+                <span aria-hidden className="text-center text-[11px] font-semibold uppercase tracking-[0.05em] text-mute">{__("Inside", "copy-to-clipboard")}</span>
+                {row(["inside_bottom_left", "inside_bottom_right"])}
             </div>
-            <div className="flex justify-between">{["outside_after_left", "outside_after_right"].map((key) => spot(key))}</div>
-            <p className="mt-3 text-center text-[12px] text-mute">{find(POSITIONS, value)}</p>
+            {row(["outside_after_left", "outside_after_right"], __("Outside", "copy-to-clipboard"))}
         </div>
     );
 }
 
-function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
+function Form({ saved, rules, deleted, onDelete }: { saved: Rule; rules: SavedRule[]; deleted: boolean; onDelete: (rule: SavedRule) => void }) {
     const [rule, setRule] = useState<Rule>(saved);
     const [start, setStart] = useState<Rule>(saved);
     const [tried, setTried] = useState(false);
@@ -122,7 +179,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
 
     const set = (change: Partial<Rule>) => setRule((current) => ({ ...current, ...change }));
     const dirty = JSON.stringify(rule) !== JSON.stringify(start);
-    const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !leaving.current && currentLocation.pathname !== nextLocation.pathname);
+    const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !deleted && !leaving.current && currentLocation.pathname !== nextLocation.pathname);
 
     useEffect(() => {
         if (dirty) {
@@ -178,6 +235,14 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
     const problem = (text: string) => tried && text && <span role="alert" className="text-danger">{text}</span>;
     const hasLabel = rule.visual_style !== "icon";
 
+    // Only the texts that can be seen for this look.
+    const resetTexts = () =>
+        set({
+            success_text: boot.defaults.success_text,
+            ...(hasLabel && { button_text: boot.defaults.button_text }),
+            ...(rule.visual_style !== "cover" && { tooltip_text: boot.defaults.tooltip_text }),
+        });
+
     return (
         <form
             noValidate
@@ -186,7 +251,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                 submit();
             }}
         >
-            <Bar title={rule.id ? __("Edit rule", "copy-to-clipboard") : __("New rule", "copy-to-clipboard")} back="/rules">
+            <Bar title={rule.id ? __("Edit Rule", "copy-to-clipboard") : __("New Rule", "copy-to-clipboard")} back="/rules">
                 <HeaderSwitch
                     tone="accent"
                     label={__("Count copies", "copy-to-clipboard")}
@@ -201,7 +266,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                 </Button>
                 <Button type="submit" size="lg" disabled={save.isPending || (!!rule.id && !dirty)}>
                     <Check />
-                    {save.isPending ? __("Saving…", "copy-to-clipboard") : __("Save changes", "copy-to-clipboard")}
+                    {save.isPending ? __("Saving…", "copy-to-clipboard") : __("Save Changes", "copy-to-clipboard")}
                 </Button>
             </Bar>
 
@@ -209,17 +274,17 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                 <nav aria-label={__("Rules", "copy-to-clipboard")} className="sticky top-24 h-[calc(100vh-140px)] overflow-y-auto border-r border-line bg-card max-[1300px]:hidden">
                     <div className="flex h-13 items-center justify-between border-b border-line px-4">
                         <Caption>{sprintf(__("Rules (%d)", "copy-to-clipboard"), rules.length)}</Caption>
-                        <Link to="/rules/new" aria-label={__("New rule", "copy-to-clipboard")} title={__("New rule", "copy-to-clipboard")} className="text-accent hover:text-accent-hover">
+                        <Link to="/rules/new" aria-label={__("New Rule", "copy-to-clipboard")} title={__("New Rule", "copy-to-clipboard")} className="text-accent hover:text-accent-hover">
                             <Plus className="size-4.5" />
                         </Link>
                     </div>
                     <ul className="flex flex-col gap-1 p-2">
                         {rules.map((item) => (
-                            <li key={item.id}>
+                            <li key={item.id} className="relative">
                                 <Link
                                     to={`/rules/${item.id}`}
                                     aria-current={item.id === rule.id ? "page" : undefined}
-                                    className={cn("flex items-center gap-3 rounded-ctl border px-3 py-2.5", item.id === rule.id ? "border-accent-line bg-accent-soft text-accent-ink hover:text-accent-ink" : "border-transparent text-ink-2 hover:bg-wash")}
+                                    className={cn("flex items-center gap-3 rounded-ctl border py-2.5 pl-3 pr-10", item.id === rule.id ? "border-accent-line bg-accent-soft text-accent-ink hover:text-accent-ink" : "border-transparent text-ink-2 hover:bg-wash")}
                                 >
                                     <span className={cn("size-2 shrink-0 rounded-full", item.is_active ? "bg-ok" : "bg-faint")} title={item.is_active ? __("Active", "copy-to-clipboard") : __("Paused", "copy-to-clipboard")} />
                                     <span className="min-w-0">
@@ -227,6 +292,16 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                                         <span className="block truncate font-mono text-[11.5px] opacity-80">{item.selector}</span>
                                     </span>
                                 </Link>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-mute hover:text-danger"
+                                    aria-label={sprintf(__("Delete %s", "copy-to-clipboard"), item.title)}
+                                    title={__("Delete", "copy-to-clipboard")}
+                                    onClick={() => onDelete(item)}
+                                >
+                                    <Trash2 />
+                                </Button>
                             </li>
                         ))}
                     </ul>
@@ -238,7 +313,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                         <Input className="h-11 text-[18px] font-bold" placeholder={__("Left empty, the selector is used", "copy-to-clipboard")} value={rule.title} onChange={(event) => set({ title: event.target.value })} />
                     </label>
 
-                    <Section tone="accent" icon={<Target />} title={__("Targeting logic", "copy-to-clipboard")} note={__("Which elements on the page get a copy button", "copy-to-clipboard")}>
+                    <Section tone="accent" icon={<Target />} title={__("Targeting Logic", "copy-to-clipboard")} note={__("Which elements on the page get a copy button", "copy-to-clipboard")}>
                         <div>
                             <Field label={__("Target elements (CSS selectors)", "copy-to-clipboard")} help={problem(problems.selector)}>
                                 <span className="relative block">
@@ -270,8 +345,8 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                         </Field>
                     </Section>
 
-                    <Section tone="ok" icon={<Copy />} title={__("Copy as", "copy-to-clipboard")} note={__("What ends up on the clipboard", "copy-to-clipboard")}>
-                        <div role="group" aria-label={__("Copy as", "copy-to-clipboard")} className="grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
+                    <Section tone="ok" icon={<Copy />} title={__("Copy As", "copy-to-clipboard")} note={__("What ends up on the clipboard", "copy-to-clipboard")}>
+                        <div role="group" aria-label={__("Copy As", "copy-to-clipboard")} className="grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
                             {COPY_AS.map(([key, label]) => (
                                 <button
                                     key={key}
@@ -282,7 +357,10 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                                 >
                                     <span className={cn("grid size-7 shrink-0 place-items-center rounded-chip [&_svg]:size-4", rule.copy_as === key ? "bg-[#bbf7d0] text-ok-strong" : "bg-wash text-ink-3")}>{COPY_ICONS[key]}</span>
                                     <span>
-                                        <span className="block font-semibold text-ink">{label}</span>
+                                        <span className="flex flex-wrap items-center gap-x-2 font-semibold text-ink">
+                                            {label}
+                                            {boot.defaults.copy_as === key && <Chip tone="ok" className="bg-[#bbf7d0]">{__("Default", "copy-to-clipboard")}</Chip>}
+                                        </span>
                                         <span className="block text-[11.5px] text-mute">{COPY_AS_SHORT[key]}</span>
                                     </span>
                                 </button>
@@ -327,14 +405,22 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                         </div>
                         {rule.visual_style !== "cover" && (
                             <div>
-                                <Caption>{__("Button position", "copy-to-clipboard")}</Caption>
+                                <Caption action={<Chip tone="accent">{find(POSITIONS, rule.button_position)}</Chip>}>{__("Button position", "copy-to-clipboard")}</Caption>
                                 <div className="mt-1.5">
                                     <PositionPicker value={rule.button_position} onChange={(button_position) => set({ button_position })} />
                                 </div>
                             </div>
                         )}
                         <div>
-                            <Caption>{__("Texts", "copy-to-clipboard")}</Caption>
+                            <Caption
+                                action={
+                                    <Button variant="ghost" aria-label={__("Reset texts", "copy-to-clipboard")} onClick={resetTexts}>
+                                        {__("Reset", "copy-to-clipboard")}
+                                    </Button>
+                                }
+                            >
+                                {__("Texts", "copy-to-clipboard")}
+                            </Caption>
                             <div className="mt-1.5 grid grid-cols-2 gap-4 max-[600px]:grid-cols-1">
                                 {hasLabel && (
                                     <Field label={__("Button label", "copy-to-clipboard")}>
@@ -387,7 +473,7 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                         <div>
                             <Caption
                                 action={
-                                    <Button variant="ghost" onClick={() => set({ style: defaultStyle(rule.visual_style) })}>
+                                    <Button variant="ghost" aria-label={__("Reset colors and sizes", "copy-to-clipboard")} onClick={() => set({ style: defaultStyle(rule.visual_style) })}>
                                         {__("Reset", "copy-to-clipboard")}
                                     </Button>
                                 }
@@ -407,8 +493,8 @@ function Form({ saved, rules }: { saved: Rule; rules: SavedRule[] }) {
                     <Section
                         tone="blue"
                         icon={<Globe />}
-                        title={__("Display conditions", "copy-to-clipboard")}
-                        note={rule.display_conditions.length ? __("All conditions in a group must be true, in at least one group", "copy-to-clipboard") : __("No condition: the button appears on the entire site", "copy-to-clipboard")}
+                        title={__("Display Conditions", "copy-to-clipboard")}
+                        note={rule.display_conditions.length ? __("All conditions in a group must be true, in at least one group", "copy-to-clipboard") : __("Control when and where copy buttons appear on your site", "copy-to-clipboard")}
                     >
                         <Conditions groups={rule.display_conditions} onChange={(display_conditions) => set({ display_conditions })} />
                         {tried && problems.conditions && <p role="alert" className="text-[12px] text-danger">{problems.conditions}</p>}
@@ -478,7 +564,7 @@ function RuleReport({ id }: { id: number }) {
             <p className="mb-3 text-[24px] font-strong tabular-nums text-ink">{number(data.total)}</p>
             {data.total > 0 && <TrendChart data={data.trend} />}
             <Link to="/analytics" className="mt-3 inline-block text-[12px] font-semibold text-accent hover:text-accent-hover">
-                {__("View analytics", "copy-to-clipboard")}
+                {__("View Analytics", "copy-to-clipboard")}
             </Link>
         </div>
     );

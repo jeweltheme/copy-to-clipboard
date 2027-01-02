@@ -22,8 +22,9 @@ export function Chip({ tone = "neutral", className, ...props }: ComponentProps<"
 
 export const Skeleton = ({ className }: { className?: string }) => <div aria-hidden className={cn("animate-pulse rounded-ctl bg-rule/60", className)} />;
 
-export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => (
+export const Empty = ({ title, icon, children, action }: { title: string; icon?: ReactNode; children?: ReactNode; action?: ReactNode }) => (
     <div className="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
+        {icon && <span aria-hidden className="mb-2 text-faint [&_svg]:size-9">{icon}</span>}
         <p className="text-[14px] font-semibold text-ink">{title}</p>
         {children && <p className="max-w-md text-[12.5px] text-mute">{children}</p>}
         {action && <div className="mt-3">{action}</div>}
